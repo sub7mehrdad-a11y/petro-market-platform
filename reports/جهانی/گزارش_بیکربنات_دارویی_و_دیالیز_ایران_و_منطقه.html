@@ -249,8 +249,20 @@
   :root[data-theme="dark"] a, @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) a{ color: var(--copper-400); } }
 </style>
 <style>
+  /* گزارش بلند با جدول‌های ۸ ستونه: عرض بیشتر، پاراگراف تمام‌عرض، سرستون خوانا، جدول در عرض قاب */
+  .wrap{max-width:1180px}
+  main.wrap p, main.wrap li{max-width:none}
   ul.pts{margin:10px 0 14px;padding-inline-start:22px}
-  ul.pts li{margin:6px 0;line-height:2}
+  ul.pts li{margin:6px 0;line-height:2;color:var(--ink-soft)}
+  table{min-width:0;table-layout:auto}
+  thead th{white-space:normal;line-height:1.8;vertical-align:middle;color:#fff}
+  thead th strong, thead th *{color:inherit}
+  th,td{vertical-align:top;line-height:1.9}
+  td{font-size:13.5px}
+  .chart-box img{max-width:100%;height:auto;display:block;margin:0 auto}
+  .kpi .v.long{font-size:17px;line-height:1.8;padding-top:4px}
+  td.num-cell{color:var(--ink);font-family:inherit}
+  .kpi .v{font-family:inherit}
 </style>
 </head>
 <body>
@@ -261,7 +273,7 @@
     <h1>بازار بی‌کربنات سدیم گرید دارویی و دیالیز در ایران و شش بازار منطقه‌ای</h1>
     <p class="lead">نوامبر ۲۰۲۶ • حوزه: مصرف و جریان گرید دارویی؛ تجارت عمومی جوش شیرین خارج از حوزه‌ی این گزارش است.</p>
     <div class="kpi-row">
-      <div class="kpi"><div class="v">۴٬۱۴۴ <small>تن</small></div><div class="l">مصرف محاسبه‌شده‌ی ایران در سال ۱۴۰۵ (میانه، ۴۶٬۷۴۷ بیمار)</div></div><div class="kpi"><div class="v">۳٬۱۲۸ تن (۱۴۰۳) • ۲٬۴۷۸ تن (۱۴۰۴)</div><div class="l">واردات ثبت‌شده‌ی خط دارویی ایران؛ ۱۴۰۳: ۸۴٪ نیاز همان سال، ۱۴۰۴ (سالانه‌شده از ده ماه): ۶۳٪ نیاز همان سال</div></div><div class="kpi"><div class="v">۱٫۱۷ <small>دلار</small></div><div class="l">قیمت واردات هر کیلوگرم گرید دارویی فله به ایران، ۱۴۰۳</div></div><div class="kpi"><div class="v">۱۳٬۳۶۹ <small>تن</small></div><div class="l">مجموع نیاز میانه‌ی ایران و شش بازار منطقه‌ای (ایران ۱۴۰۵؛ سایرین بر پایه‌ی آخرین آمار بیمار منتشرشده)</div></div>
+      <div class="kpi"><div class="v">۴٬۱۴۴ <small>تن</small></div><div class="l">مصرف محاسبه‌شده‌ی ایران در سال ۱۴۰۵ (میانه، ۴۶٬۷۴۷ بیمار)</div></div><div class="kpi"><div class="v long">۳٬۱۲۸ تن (۱۴۰۳) • ۲٬۴۷۸ تن (۱۴۰۴)</div><div class="l">واردات ثبت‌شده‌ی خط دارویی ایران؛ ۱۴۰۳: ۸۴٪ نیاز همان سال، ۱۴۰۴ (سالانه‌شده از ده ماه): ۶۳٪ نیاز همان سال</div></div><div class="kpi"><div class="v">۱٫۱۷ <small>دلار</small></div><div class="l">قیمت واردات هر کیلوگرم گرید دارویی فله به ایران، ۱۴۰۳</div></div><div class="kpi"><div class="v">۱۳٬۳۶۹ <small>تن</small></div><div class="l">مجموع نیاز میانه‌ی ایران و شش بازار منطقه‌ای (ایران ۱۴۰۵؛ سایرین بر پایه‌ی آخرین آمار بیمار منتشرشده)</div></div>
     </div>
   </div>
 </div>
@@ -286,7 +298,7 @@
   <section id="s3">
     <div class="sec-head"><span class="sec-num">۳</span><h2>جدول یکپارچه‌ی کشورها</h2></div>
     <div class="table-wrap"><table>
-<thead><tr><th><strong>کشور</strong></th><th><strong>بیماران همودیالیز</strong></th><th><strong>منبع و سال داده (سطح اعتبار)</strong></th><th><strong>نیاز نظری، کران پایین (تن)</strong></th><th><strong>میانه (تن)</strong></th><th><strong>کران بالا (تن)</strong></th><th><strong>واردات با قیمت بالای ۱٬۰۰۰ دلار در تن (تن)</strong></th><th><strong>نسبت واردات به نیاز میانه‌ی همان سال (فقط ایران)</strong></th></tr></thead><tbody>
+<thead><tr><th>کشور</th><th>بیماران همودیالیز</th><th>منبع و سال داده (سطح اعتبار)</th><th>نیاز نظری، کران پایین (تن)</th><th>میانه (تن)</th><th>کران بالا (تن)</th><th>واردات با قیمت بالای ۱٬۰۰۰ دلار در تن (تن)</th><th>نسبت واردات به نیاز میانه‌ی همان سال (فقط ایران)</th></tr></thead><tbody>
 <tr><td>ایران</td><td class="num-cell">۴۶٬۷۴۷</td><td>۴۲ هزار بیمار: سرپرست مرکز مدیریت پیوند و درمان بیماری‌های وزارت بهداشت، بهمن ۱۴۰۳؛ رشد ۵ تا ۶ درصد در سال: همان مقام (ب)</td><td class="num-cell">۳٬۵۴۸</td><td class="num-cell">۴٬۱۴۴</td><td class="num-cell">۴٬۷۴۰</td><td class="num-cell">۳٬۱۲۸ (۱۴۰۳)؛ ۲٬۴۷۸ (۱۴۰۴)</td><td class="num-cell">۱۴۰۳: ۸۴٪؛ ۱۴۰۴: ۶۳٪</td></tr>
 <tr><td>روسیه</td><td class="num-cell">۵۶٬۳۲۴</td><td>پایش سالانه‌ی مرکز شوماکوف، ۲۰۲۴ (الف)</td><td class="num-cell">۴٬۲۷۵</td><td class="num-cell">۴٬۹۹۳</td><td class="num-cell">۵٬۷۱۱</td><td class="num-cell">۵۰۲</td><td>—</td></tr>
 <tr><td>عربستان سعودی</td><td class="num-cell">۲۰٬۴۴۰</td><td>آمار وزارت بهداشت و سازمان آمار عربستان، سال ۲۰۲۱ (BMC Public Health، ۲۰۲۴) (ب)</td><td class="num-cell">۱٬۵۵۱</td><td class="num-cell">۱٬۸۱۲</td><td class="num-cell">۲٬۰۷۳</td><td class="num-cell">۱٬۲۲۲</td><td>—</td></tr>
@@ -302,7 +314,7 @@
     <div class="sec-head"><span class="sec-num">۳-۱</span><h2>عراق، ازبکستان و امارات</h2></div>
     <h3>عراق: منابع تأمین بازار (تن، سال میلادی)</h3>
     <div class="table-wrap"><table>
-<thead><tr><th><strong>منبع</strong></th><th><strong>۲۰۲۴</strong></th><th><strong>۲۰۲۵</strong></th><th><strong>مبنا و منبع</strong></th></tr></thead><tbody>
+<thead><tr><th>منبع</th><th>۲۰۲۴</th><th>۲۰۲۵</th><th>مبنا و منبع</th></tr></thead><tbody>
 <tr><td>ایران</td><td class="num-cell">۸٬۵۸۲</td><td class="num-cell">۱۳٬۳۷۶</td><td>گمرک ایران؛ صادرات ۱۴۰۲ برابر ۵٬۱۱۸ تن، ۱۴۰۳ برابر ۹٬۷۳۷ تن و ۱۴۰۴ (ده ماه) برابر ۱۲٬۱۵۷ تن</td></tr>
 <tr><td>ترکیه</td><td class="num-cell">۵٬۲۳۸</td><td class="num-cell">۶٬۳۸۷</td><td>گزارش ترکیه به سازمان ملل؛ در سامانه‌ی آمار ترکیه ۴٬۷۵۹ و ۶٬۱۸۷ تن</td></tr>
 <tr><td>چین</td><td class="num-cell">۵۶۲</td><td class="num-cell">۶۰۶</td><td>گزارش چین به سازمان ملل (۲۰۲۲: ثبت نشده؛ ۲۰۲۳: ۸۶ تن)؛ آمار خود گمرک چین بررسی نشد</td></tr>
@@ -325,7 +337,7 @@
   <section id="s4">
     <div class="sec-head"><span class="sec-num">۴</span><h2>ایران: جریان گرید دارویی</h2></div>
     <div class="table-wrap"><table>
-<thead><tr><th><strong>سال شمسی</strong></th><th><strong>واردات خط ۲۸۳۶۳۰۱۰ (تن)</strong></th><th><strong>قیمت واحد (دلار در تن)</strong></th></tr></thead><tbody>
+<thead><tr><th>سال شمسی</th><th>واردات خط ۲۸۳۶۳۰۱۰ (تن)</th><th>قیمت واحد (دلار در تن)</th></tr></thead><tbody>
 <tr><td>۱۴۰۲</td><td class="num-cell">۱٬۱۲۱</td><td class="num-cell">۱٬۱۵۴</td></tr>
 <tr><td>۱۴۰۳</td><td class="num-cell">۳٬۱۲۸</td><td class="num-cell">۱٬۱۶۹</td></tr>
 <tr><td>۱۴۰۴ (ده ماه)</td><td>۲٬۰۶۵ (سالانه‌شده: ۲٬۴۷۸)</td><td class="num-cell">۱٬۲۴۹</td></tr>
@@ -334,7 +346,7 @@
     <p>مبدأ: ترکیه (۸۹٪ در ۱۴۰۳)، سپس امارات (۳۴۲ تن) و در ۱۴۰۲ فرانسه (۸۷ تن با ۹۵۰ دلار در تن).</p>
     <h3>واردات ثبت‌شده‌ی ایران از ترکیه به تفکیک خط تعرفه و گمرک (تن و دلار در تن؛ مبنای ارزش: CIF)</h3>
     <div class="table-wrap"><table>
-<thead><tr><th><strong>خط تعرفه</strong></th><th><strong>گمرک</strong></th><th><strong>۱۴۰۲ (تن)</strong></th><th><strong>قیمت</strong></th><th><strong>۱۴۰۳ (تن)</strong></th><th><strong>قیمت</strong></th><th><strong>۱۴۰۴، ده ماه (تن)</strong></th><th><strong>قیمت</strong></th></tr></thead><tbody>
+<thead><tr><th>خط تعرفه</th><th>گمرک</th><th>۱۴۰۲ (تن)</th><th>قیمت</th><th>۱۴۰۳ (تن)</th><th>قیمت</th><th>۱۴۰۴، ده ماه (تن)</th><th>قیمت</th></tr></thead><tbody>
 <tr><td>۲۸۳۶۳۰۱۰ (گرید دارویی)</td><td>گمرک تهران</td><td class="num-cell">۹۶۳</td><td class="num-cell">۱٬۰۷۸</td><td class="num-cell">۲٬۷۸۶</td><td class="num-cell">۱٬۱۶۳</td><td class="num-cell">۱٬۷۹۸</td><td class="num-cell">۱٬۲۵۱</td></tr>
 <tr><td>۲۸۳۶۳۰۹۰ (سایر)</td><td>گمرک زنجان</td><td class="num-cell">۲٬۷۲۹</td><td class="num-cell">۱٬۰۸۳</td><td class="num-cell">۲٬۴۴۶</td><td class="num-cell">۸۷۴</td><td class="num-cell">۱٬۳۰۲</td><td class="num-cell">۹۰۱</td></tr>
 <tr><td>۲۸۳۶۳۰۹۰ (سایر)</td><td>مناطق ویژه و مرزها</td><td class="num-cell">۳۷۷</td><td class="num-cell">۶۲۶</td><td class="num-cell">۲۷</td><td class="num-cell">۱٬۲۰۵</td><td class="num-cell">۹۴</td><td class="num-cell">۵۴۶</td></tr>
@@ -343,7 +355,7 @@
     <p>خط ۲۸۳۶۳۰۹۰ («سایر») در ایران برای بی‌کربنات سدیم غیر از گرید دارویی غیرتزریقی است؛ با این حال ورود ترکیه از گمرک زنجان با قیمت ۸۷۴ تا ۱٬۰۸۳ دلار در تن ثبت شده که به قیمت خط دارویی (۱٬۰۷۸ تا ۱٬۲۵۱) نزدیک و چند برابر بی‌کربنات معمولی است. گرید و واردکننده‌ی این جریان در آمار مشخص نیست؛ در جمع نیاز تأمین‌شده‌ی دارویی نیامده و در بخش ۴-۱ به‌صورت سناریو بررسی شده است.</p>
     <h3>صادرات همه‌ی منابع به ایران، آمار صادرکنندگان (HS 283630، تن)</h3>
     <div class="table-wrap"><table>
-<thead><tr><th><strong>سال میلادی</strong></th><th><strong>ترکیه</strong></th><th><strong>سایر صادرکنندگان به تفکیک (تن)</strong></th><th><strong>جمع سایرین</strong></th><th><strong>جمع همه</strong></th></tr></thead><tbody>
+<thead><tr><th>سال میلادی</th><th>ترکیه</th><th>سایر صادرکنندگان به تفکیک (تن)</th><th>جمع سایرین</th><th>جمع همه</th></tr></thead><tbody>
 <tr><td>۲۰۲۲</td><td class="num-cell">۲٬۴۴۶</td><td>چین ۱۲۹٫۵۰، هند ۲٫۵۰، اسپانیا ۱٫۸۴</td><td class="num-cell">۱۳۳٫۸۴</td><td class="num-cell">۲٬۵۸۰</td></tr>
 <tr><td>۲۰۲۳</td><td class="num-cell">۲٬۰۲۷</td><td>فرانسه ۰٫۲۰، بلغارستان ۰٫۰۶، اتریش ۰٫۰۴، امارات ۰٫۰۳، لهستان ۰٫۰۰، اسپانیا ۰٫۰۰</td><td class="num-cell">۰٫۳۲</td><td class="num-cell">۲٬۰۲۷</td></tr>
 <tr><td>۲۰۲۴</td><td class="num-cell">۲٬۸۴۶</td><td>آلمان ۱۸٫۳۱، چین ۸٫۴۰، بلغارستان ۱٫۰۵، اسپانیا ۰٫۴۱، هند ۰٫۲۵</td><td class="num-cell">۲۸٫۴۲</td><td class="num-cell">۲٬۸۷۴</td></tr>
@@ -352,7 +364,7 @@
     <p>منبع: آمار صادرات هر کشور گزارش‌دهنده به سازمان ملل (Comtrade) با مقصد ایران. روسیه از ۲۰۲۲ گزارش نمی‌دهد و امارات و چین ممکن است گزارش ناقص داده باشند؛ فقدان یک کشور در جدول به معنای صفر بودن صادرات او نیست. آمار گمرک چین به‌تنهایی از سایت خود آن بررسی نشده است.</p>
     <h3>صادرات ترکیه به ایران، همه‌ی گریدها، به دو روش دریافت</h3>
     <div class="table-wrap"><table>
-<thead><tr><th><strong>سال میلادی</strong></th><th><strong>گزارش ترکیه به سازمان ملل (تن)</strong></th><th><strong>قیمت واحد (دلار در تن)</strong></th></tr></thead><tbody>
+<thead><tr><th>سال میلادی</th><th>گزارش ترکیه به سازمان ملل (تن)</th><th>قیمت واحد (دلار در تن)</th></tr></thead><tbody>
 <tr><td>۲۰۲۲</td><td class="num-cell">۲٬۴۴۶</td><td class="num-cell">۵۴۱</td></tr>
 <tr><td>۲۰۲۳</td><td class="num-cell">۲٬۰۲۷</td><td class="num-cell">۷۷۵</td></tr>
 <tr><td>۲۰۲۴</td><td class="num-cell">۲٬۸۴۶</td><td class="num-cell">۶۶۴</td></tr>
@@ -361,7 +373,7 @@
     <p>پرسش مستقیم از سامانه‌ی آمار ترکیه (TÜİK؛ نظام تجارت ویژه، همه‌ی ماه‌ها و همه‌ی گمرک‌ها، نوامبر ۲۰۲۶) برای ایران ۲۲٫۴ و ۱٬۱۷۱٫۵ و ۶۲۱٫۵ و ۲۵۵٫۷ تن در سال‌های ۲۰۲۲ تا ۲۰۲۵ را نشان می‌دهد؛ گزارش ترکیه به سازمان ملل برای همان سال‌ها ۲٬۴۴۶ و ۲٬۰۲۷ و ۲٬۸۴۶ و ۲٬۷۳۷ تن است. برای عراق اختلاف دو منبع ۳ تا ۱۰ درصد (۵٬۱۸۴ و ۴٬۷۹۲ و ۴٬۷۵۹ و ۶٬۱۸۷ تن در TÜİK در برابر ۵٬۶۰۴ و ۵٬۲۸۹ و ۵٬۲۳۸ و ۶٬۳۸۷ تن) و برای ازبکستان تقریباً صفر است؛ پس اختلاف ایران ویژه‌ی همین مقصد است . علت قطعی تعیین نشد. مبنای این گزارش رقم ترکیه در پایگاه سازمان ملل است، به دو دلیل: سری آن هم‌روش با آمار سایر کشورهای گزارش‌دهنده است </p>
     <p><strong>ناهمخوانی میان دو گمرک.</strong> جمع واردات ثبت‌شده‌ی ایران از «ترکیه» در دو خط ۲۸۳۶۳۰۱۰ و ۲۸۳۶۳۰۹۰ برابر ۴٬۰۶۹ تن در ۱۴۰۲ و ۵٬۲۵۹ تن در ۱۴۰۳ است. صادرات ثبت‌شده‌ی ترکیه به ایران در بازه‌ی متناظر (هر سال شمسی ≈ ۷۵٪ سال میلادی همان سال + ۲۵٪ سال بعد) حدود ۲٬۲۳۱ و ۲٬۸۱۸ تن است؛ یعنی ایران ۱٫۸ و ۱٫۹ برابر ثبت کرده است. اگر همه‌ی کشورها و هر دو خط حساب شود، ایران ۴٬۹۰۱ و ۶٬۵۵۴ تن ثبت کرده و جمع صادرات همه‌ی منابع در آمار صادرکنندگان ۲٬۲۳۹ و ۲٬۸۴۰ تن است (۲٫۲ و ۲٫۳ برابر).</p>
     <div class="table-wrap"><table>
-<thead><tr><th><strong>سال شمسی</strong></th><th><strong>واردات ثبت‌شده‌ی ایران از ترکیه (تن)</strong></th><th><strong>صادرات ترکیه در بازه‌ی متناظر (تن)</strong></th><th><strong>نسبت</strong></th><th><strong>واردات ایران از همه‌ی کشورها (تن)</strong></th><th><strong>صادرات همه‌ی منابع (تن)</strong></th><th><strong>نسبت</strong></th></tr></thead><tbody>
+<thead><tr><th>سال شمسی</th><th>واردات ثبت‌شده‌ی ایران از ترکیه (تن)</th><th>صادرات ترکیه در بازه‌ی متناظر (تن)</th><th>نسبت</th><th>واردات ایران از همه‌ی کشورها (تن)</th><th>صادرات همه‌ی منابع (تن)</th><th>نسبت</th></tr></thead><tbody>
 <tr><td>۱۴۰۲</td><td class="num-cell">۴٬۰۶۹</td><td class="num-cell">۲٬۲۳۱</td><td class="num-cell">۱٫۸</td><td class="num-cell">۴٬۹۰۱</td><td class="num-cell">۲٬۲۳۹</td><td class="num-cell">۲٫۲</td></tr>
 <tr><td>۱۴۰۳</td><td class="num-cell">۵٬۲۵۹</td><td class="num-cell">۲٬۸۱۸</td><td class="num-cell">۱٫۹</td><td class="num-cell">۶٬۵۵۴</td><td class="num-cell">۲٬۸۴۰</td><td class="num-cell">۲٫۳</td></tr>
 </tbody></table></div>
@@ -376,7 +388,7 @@
   <section id="s41">
     <div class="sec-head"><span class="sec-num">۴-۱</span><h2>تراز مصرف و تأمین ایران</h2></div>
     <div class="table-wrap"><table>
-<thead><tr><th><strong>سال شمسی</strong></th><th><strong>بیماران (برآورد)</strong></th><th><strong>مصرف محاسبه‌شده (تن)</strong></th><th><strong>واردات ثبت‌شده‌ی خط دارویی (تن)</strong></th><th><strong>صادرات ثبت‌شده‌ی خط دارویی با قیمت بالا (تن)</strong></th><th><strong>برآورد باقی‌مانده برای تولید داخل (تن)</strong></th></tr></thead><tbody>
+<thead><tr><th>سال شمسی</th><th>بیماران (برآورد)</th><th>مصرف محاسبه‌شده (تن)</th><th>واردات ثبت‌شده‌ی خط دارویی (تن)</th><th>صادرات ثبت‌شده‌ی خط دارویی با قیمت بالا (تن)</th><th>برآورد باقی‌مانده برای تولید داخل (تن)</th></tr></thead><tbody>
 <tr><td>۱۴۰۲</td><td class="num-cell">۳۹٬۸۱۰</td><td>۳٬۰۲۲ تا ۴٬۰۳۷</td><td class="num-cell">۱٬۱۲۱</td><td class="num-cell">۱۴۲</td><td>۲٬۰۴۳ تا ۳٬۰۵۸</td></tr>
 <tr><td>۱۴۰۳</td><td class="num-cell">۴۲٬۰۰۰</td><td>۳٬۱۸۸ تا ۴٬۲۵۹</td><td class="num-cell">۳٬۱۲۸</td><td class="num-cell">۸۳</td><td>۱۴۳ تا ۱٬۲۱۴</td></tr>
 <tr><td>۱۴۰۴ (سالانه‌شده)</td><td class="num-cell">۴۴٬۳۱۰</td><td>۳٬۳۶۳ تا ۴٬۴۹۳</td><td class="num-cell">۲٬۴۷۸</td><td class="num-cell">۲۴</td><td>۹۰۹ تا ۲٬۰۳۹</td></tr>
@@ -388,7 +400,7 @@
   <section id="s5">
     <div class="sec-head"><span class="sec-num">۵</span><h2>قیمت‌های مشاهده‌شده</h2></div>
     <div class="table-wrap"><table>
-<thead><tr><th><strong>مورد</strong></th><th><strong>زمان مشاهده</strong></th><th><strong>قیمت</strong></th><th><strong>منبع</strong></th></tr></thead><tbody>
+<thead><tr><th>مورد</th><th>زمان مشاهده</th><th>قیمت</th><th>منبع</th></tr></thead><tbody>
 <tr><td>واردات ایران، خط ۲۸۳۶۳۰۱۰ (فله، CIF)</td><td class="num-cell">۱۴۰۳</td><td>۱٫۱۷ دلار برای هر کیلوگرم</td><td>گمرک ایران</td></tr>
 <tr><td>واردات ایران، خط ۲۸۳۶۳۰۱۰ (فله، CIF)</td><td>۱۴۰۴ (ده ماه)</td><td>۱٫۲۵ دلار برای هر کیلوگرم</td><td>گمرک ایران</td></tr>
 <tr><td>عربستان، نرخ رسمی بسته‌ی ۶۵۰ گرمی پودر همودیالیز</td><td>نوامبر ۲۰۲۶</td><td>۹٫۰۵ ریال، برابر ۳٫۷۱ دلار برای هر کیلوگرم</td><td>فهرست دارویی سازمان غذا و دارو عربستان</td></tr>
@@ -404,7 +416,7 @@
     <div class="sec-head"><span class="sec-num">۶</span><h2>تولیدکنندگان و زنجیره‌ی عرضه در ایران</h2></div>
     <p>زنجیره‌ی داخلی دو حلقه دارد: <strong>تولید پودر</strong> (ماده‌ی مطابق فارماکوپه) و <strong>پرکردن پودر در کارتریج یا کیسه‌ی بسته‌ی تجاری</strong> که بیمار در هر جلسه کامل مصرف می‌کند. کارتریج (cartridge) محفظه‌ای یک‌بارمصرف است که مستقیم به دستگاه دیالیز وصل می‌شود و کیسه (bag) شکل ساده‌تر همان بسته است.</p>
     <div class="table-wrap"><table>
-<thead><tr><th><strong>شرکت</strong></th><th><strong>نقش</strong></th><th><strong>آنچه تأیید شد</strong></th><th><strong>حجم تولید</strong></th></tr></thead><tbody>
+<thead><tr><th>شرکت</th><th>نقش</th><th>آنچه تأیید شد</th><th>حجم تولید</th></tr></thead><tbody>
 <tr><td>نوافارمد کیمیا</td><td>تولیدکننده‌ی پودر (دو گرید: همودیالیز و دارویی)</td><td>تولید انبوه از ۱۳۹۹؛ گواهی IPEC-PQG GMP در ۱۴۰۰؛ پروانه‌ی ثبت پودر؛ نخستین محموله‌ی صادراتی به ترکیه در ۱۴۰۱ و صادرات به دو شرکت روسی؛ بنا بر مصاحبه‌ی مدیر کارخانه (مرداد ۱۴۰۲) تأمین‌کننده‌ی پودر هر دو قطب کنسرسیوم دیالیز ایران و هلال‌احمر (سها)؛ تمام مواد اولیه از داخل تأمین می‌شود. صادرات ثبت‌شده در گمرک ایران با قیمت بالا (۲۴ تا ۱۴۲٫۵ تن در سال) با این ادعا سازگار است.</td><td>منتشر نشده</td></tr>
 <tr><td>کنسرسیوم دیالیز ایران (برند رنا؛ فارمد)</td><td>سازنده‌ی کارتریج و کیسه (۵۵۰ و ۶۵۰ گرمی)؛ دارای بیش از ۵ کارخانه</td><td>مدیر کارخانه‌ی نوافارمد این شرکت را عضو گروه کنسرسیوم می‌داند. رئیس سازمان غذا و دارو در بازدید (آبان ۱۴۰۲) تولید پودر گرید دارویی در این مجموعه را اعلام و تأمین نیاز مراکز دیالیز را تأیید کرد.</td><td>منتشر نشده</td></tr>
 <tr><td>هلال ایران (برند سها: سوکارت، سوبگ)</td><td>سازنده‌ی کارتریج و کیسه (از جمله مدل ۹۰۰ گرمی برای دیالیز HDF)</td><td>پروانه‌ی ساخت کیسه‌ی ۹۰۰ گرمی؛ خود سهم ۳۰٪ از بازار اقلام دیالیز و تزریقی را اعلام کرده است. این سهم برای مجموع اقلام است، نه فقط بی‌کربنات.</td><td>۱۳۹٬۰۰۰ کیسه در دی ۱۴۰۰ و ۱۱۰٬۰۰۰ کیسه در بهمن ۱۴۰۰ (معادل ۷۶ تا ۹۰ تن پودر در ماه)</td></tr>
