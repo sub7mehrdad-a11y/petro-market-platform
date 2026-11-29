@@ -43,7 +43,9 @@ export default function WhatsAppPanel() {
   }, []);
   useEffect(() => { load(); }, [load]);
 
-  const rows = data?.rows || [];
+  // نام کشور در فهرست از چند منبع می‌آید («Russian Federation» و «Russia» دو گزینه‌ی جدا می‌ساختند) ⇒ یکسان‌سازی
+  const COUNTRY_ALIAS = { "Russian Federation": "Russia", "Türkiye": "Turkey", "Иран": "Iran", "United States of America": "United States", "": "نامشخص" };
+  const rows = useMemo(() => (data?.rows || []).map((r) => ({ ...r, country: COUNTRY_ALIAS[r.country] ?? r.country })), [data]);
   const countries = useMemo(() => [...new Set(rows.map((r) => r.country))].sort((a, b) => a.localeCompare(b)), [rows]);
   const counts = useMemo(() => ({ total: rows.length, new: rows.filter((r) => r.status === "new").length, opened: rows.filter((r) => r.status === "opened").length, sent: rows.filter((r) => r.status === "sent").length }), [rows]);
   const filtered = useMemo(() => {
@@ -97,7 +99,7 @@ export default function WhatsAppPanel() {
       {data && (
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {[["کل شرکت‌ها", counts.total], ["ارسال نشده", counts.new], ["واتساپ باز شد", counts.opened], ["ارسال شد", counts.sent]].map(([l, v]) => (
+            {[["کل فهرست واتساپ (همه‌ی کشورها)", counts.total], ["ارسال نشده", counts.new], ["واتساپ باز شد", counts.opened], ["ارسال شد", counts.sent]].map(([l, v]) => (
               <div key={l} className="rounded-xl border border-border bg-canvas p-3"><div className="text-xs text-text-muted">{l}</div><div className="mt-1 text-2xl font-bold">{fa(v)}</div></div>
             ))}
           </div>
@@ -127,7 +129,7 @@ export default function WhatsAppPanel() {
             <label className="flex items-center gap-1.5"><input type="radio" name="wa-lang" checked={langMode === "local"} onChange={() => setLangMode("local")} /> زبان کشور مقصد ({fa(rows.filter((r) => r.local_lang === "ru").length)} روسی، {fa(rows.filter((r) => r.local_lang === "ar").length)} عربی؛ بقیه انگلیسی)</label>
           </div>
 
-          <p className="text-sm">{fa(filtered.length)} شرکت مطابق این فیلتر</p>
+          <p className="text-sm">{fa(filtered.length)} شرکت مطابق این فیلتر{country !== "همه" ? ` (کشور ${country}؛ از ${fa(rows.length)} شرکت کل فهرست واتساپ)` : ""}</p>
 
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
