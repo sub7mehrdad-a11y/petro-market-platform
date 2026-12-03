@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش امکان‌سنجی واردات فولاد ضدزنگ ۳۰۴ و ۳۱۶ از چین به ایران</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --bg: #F7F3EC;
+    --bg-soft: #FFFFFF;
+    --ink: #16232A;
+    --ink-soft: #4B5A61;
+    --muted: #7C8A90;
+    --line: #E4DDD0;
+    --line-soft: #EDE7DA;
+    --petrol-900: #0B2027;
+    --petrol-700: #123742;
+    --petrol-600: #17414A;
+    --petrol-500: #2A5860;
+    --petrol-300: #7FA3A9;
+    --petrol-100: #D7E2E4;
+    --petrol-50: #EAF1F2;
+    --copper-700: #8B4A1C;
+    --copper-600: #AD5F22;
+    --copper-500: #C9762E;
+    --copper-400: #DA8C42;
+    --copper-300: #EAA659;
+    --copper-100: #FAE4C7;
+    --copper-50: #FDF3E7;
+    --good: #2F7D5A;
+    --good-bg: #E7F3EC;
+    --bad: #B4472C;
+    --bad-bg: #FBEAE4;
+    --card-shadow: 0 1px 2px rgba(11,32,39,0.05), 0 10px 24px -14px rgba(11,32,39,0.35);
+    --hero-ink: #EAF1F2;
+    --hero-ink-soft: #D7E2E4;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #0B2027;
+      --bg-soft: #10262E;
+      --ink: #EAF1F2;
+      --ink-soft: #C4D3D6;
+      --muted: #8FA4A9;
+      --line: #1E3841;
+      --line-soft: #17313A;
+      --petrol-50: #17313A;
+      --petrol-100: #1E3841;
+      --copper-500: #E0954D;
+      --copper-400: #EAA659;
+      --copper-100: #3A2A17;
+      --copper-50: #2A1F13;
+      --good: #6FCB9E;
+      --good-bg: #12332A;
+      --bad: #E38A73;
+      --bad-bg: #3A2019;
+      --card-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 24px -14px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #0B2027;
+    --bg-soft: #10262E;
+    --ink: #EAF1F2;
+    --ink-soft: #C4D3D6;
+    --muted: #8FA4A9;
+    --line: #1E3841;
+    --line-soft: #17313A;
+    --petrol-50: #17313A;
+    --petrol-100: #1E3841;
+    --copper-500: #E0954D;
+    --copper-400: #EAA659;
+    --copper-100: #3A2A17;
+    --copper-50: #2A1F13;
+    --good: #6FCB9E;
+    --good-bg: #12332A;
+    --bad: #E38A73;
+    --bad-bg: #3A2019;
+    --card-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 24px -14px rgba(0,0,0,0.6);
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    direction: rtl;
+    text-align: right;
+    padding-inline: 0;
+    line-height: 1.85;
+    font-size: 16px;
+  }
+  .num{ font-family:"Fira Code","Vazirmatn",monospace; font-variant-numeric: tabular-nums; }
+  img{ max-width:100%; }
+  [hidden]{ display:none !important; }
+
+  .wrap{ max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
+
+  .hero{
+    background:
+      radial-gradient(1100px 420px at 85% -10%, rgba(201,118,46,0.16), transparent 60%),
+      linear-gradient(160deg, var(--petrol-900) 0%, var(--petrol-700) 100%);
+    color: var(--hero-ink);
+    padding-block: 52px 40px;
+    border-bottom: 4px solid var(--copper-500);
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size: 13px; letter-spacing: .04em; font-weight:600;
+    color: var(--copper-300);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1{
+    font-family:"Vazirmatn"; font-weight:800; font-size: clamp(28px,4.2vw,42px);
+    margin: 0 0 12px; text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .hero p.lead{
+    color: var(--hero-ink-soft); font-size: 17px; max-width: 62ch; margin: 0 0 22px;
+  }
+  .hero .meta{ color: var(--petrol-300); font-size: 13.5px; display:flex; gap:18px; flex-wrap:wrap; }
+
+  .kpi-row{
+    display:grid; grid-template-columns: repeat(6, 1fr); gap:10px;
+    margin-top: 30px;
+  }
+  @media (max-width:900px){ .kpi-row{ grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width:520px){ .kpi-row{ grid-template-columns: repeat(2, 1fr); } }
+  .kpi{
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 12px;
+    padding: 14px 12px;
+  }
+  .kpi .v{ font-family:"Fira Code"; font-variant-numeric:tabular-nums; font-weight:600; font-size: 20px; color:#fff; }
+  .kpi .v small{ font-size:12px; font-weight:500; color:var(--petrol-200,#D7E2E4); }
+  .kpi .l{ font-size: 12px; color: var(--petrol-300); margin-top: 4px; }
+  .kpi.good .v{ color: #8FE3BE; }
+  .kpi.bad .v{ color: #F0A98F; }
+
+  main{ padding-block: 44px 30px; }
+  section{ margin-bottom: 46px; }
+  .sec-head{
+    display:flex; align-items:baseline; gap:12px;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 10px; margin-bottom: 18px;
+  }
+  .sec-num{
+    font-family:"Fira Code"; font-weight:600; font-size:13px;
+    color: var(--bg-soft); background: var(--copper-500);
+    border-radius: 7px; padding: 3px 9px; flex-shrink:0;
+  }
+  h2{ font-size: 21px; font-weight:800; margin:0; color: var(--petrol-700); }
+  :root[data-theme="dark"] h2, @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) h2{ color: var(--copper-400); } }
+  h3{ font-size: 16.5px; font-weight:700; margin: 26px 0 10px; color: var(--petrol-600); }
+  p{ margin: 0 0 12px; color: var(--ink-soft); max-width: 74ch; }
+  strong{ color: var(--ink); font-weight:700; }
+
+  .callout{
+    background: var(--petrol-50); border: 1px solid var(--line-soft);
+    border-inline-start: 4px solid var(--petrol-500);
+    border-radius: 10px; padding: 14px 16px; margin: 16px 0;
+  }
+  .callout p{ margin:0; color: var(--ink-soft); max-width: none; }
+  .callout.copper{ border-inline-start-color: var(--copper-500); background: var(--copper-50); }
+  .callout.bad{ border-inline-start-color: var(--bad); background: var(--bad-bg); }
+
+  .cards{ display:grid; grid-template-columns: repeat(2,1fr); gap:14px; margin: 18px 0; }
+  @media (max-width:700px){ .cards{ grid-template-columns: 1fr; } }
+  .card{
+    background: var(--bg-soft); border:1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px; box-shadow: var(--card-shadow);
+  }
+  .card .tag{
+    display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.02em;
+    padding: 3px 10px; border-radius:999px; margin-bottom:10px;
+  }
+  .card .tag.opp{ background: var(--good-bg); color: var(--good); }
+  .card .tag.risk{ background: var(--bad-bg); color: var(--bad); }
+  .card p{ margin:0; font-size: 14.5px; }
+
+  .stat-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:12px; margin: 16px 0 20px; }
+  @media (max-width:800px){ .stat-grid{ grid-template-columns: repeat(2,1fr); } }
+  .stat{
+    background: var(--bg-soft); border:1px solid var(--line); border-radius:12px;
+    padding: 14px 16px; box-shadow: var(--card-shadow);
+  }
+  .stat .v{ font-family:"Fira Code"; font-variant-numeric:tabular-nums; font-size:22px; font-weight:600; color: var(--petrol-700); }
+  :root[data-theme="dark"] .stat .v, @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .stat .v{ color: var(--copper-400); } }
+  .stat .l{ font-size:12.5px; color: var(--muted); margin-top:3px; }
+  .stat .d{ font-size: 12px; margin-top:6px; font-weight:600; }
+  .stat .d.up{ color: var(--good); } .stat .d.down{ color: var(--bad); }
+
+  .chart-box{
+    background: var(--bg-soft); border:1px solid var(--line); border-radius: 14px;
+    padding: 18px 18px 8px; margin: 18px 0; box-shadow: var(--card-shadow);
+  }
+  .chart-box .cap{ font-size:12.5px; color:var(--muted); text-align:center; margin-top:6px; padding-bottom:10px; }
+  .chart-h{ position:relative; width:100%; }
+  .two-col{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap:16px; align-items:stretch; }
+  @media (max-width:820px){ .two-col{ grid-template-columns: 1fr; } }
+
+  .table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius: 12px; margin: 14px 0; box-shadow: var(--card-shadow); }
+  table{ width:100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+  thead th{
+    background: var(--petrol-700); color: #fff; font-weight:700; text-align:right;
+    padding: 10px 12px; white-space: nowrap; font-size: 13px;
+  }
+  tbody td{ padding: 9px 12px; border-top: 1px solid var(--line-soft); color: var(--ink-soft); }
+  tbody tr:nth-child(even){ background: var(--petrol-50); }
+  tbody td:first-child{ font-weight:700; color: var(--ink); }
+  tbody tr.hl td{ background: var(--copper-50); font-weight:700; color: var(--ink); }
+  .num-cell{ font-family:"Fira Code"; font-variant-numeric:tabular-nums; }
+  caption{ caption-side: top; text-align: right; font-size: 12.5px; color: var(--muted); padding: 8px 12px 0; }
+
+  figure{ margin: 16px 0; }
+  figure img{ border-radius: 12px; border: 1px solid var(--line); display:block; box-shadow: var(--card-shadow); }
+  figcaption{ font-size: 12.5px; color: var(--muted); margin-top: 8px; text-align:center; }
+  .map-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .map-grid{ grid-template-columns: 1fr; } }
+
+  .pill-row{ display:flex; gap:10px; flex-wrap:wrap; margin: 14px 0; }
+  .pill{
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    background: var(--bg-soft); border:1px solid var(--line); border-radius: 12px;
+    padding: 12px 20px; min-width: 120px; box-shadow: var(--card-shadow);
+  }
+  .pill .p{ font-family:"Fira Code"; font-size:22px; font-weight:700; }
+  .pill .p.zero{ color: var(--good); } .pill .p.pos{ color: var(--copper-600); }
+  .pill .n{ font-size:12.5px; color:var(--muted); margin-top:2px; }
+
+  footer{
+    border-top:1px solid var(--line); margin-top: 30px; padding-block: 26px 46px;
+    color: var(--muted); font-size: 13px;
+  }
+  footer h3{ color: var(--ink-soft); font-size:13px; margin: 0 0 10px; }
+  footer ol{ margin:0; padding-inline-start: 20px; }
+  footer li{ margin-bottom:6px; }
+
+  a{ color: var(--copper-600); }
+  :root[data-theme="dark"] a, @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) a{ color: var(--copper-400); } }
+</style>
+<style>
+  /* گزارش بلند با جدول‌های ۸ ستونه: عرض بیشتر، پاراگراف تمام‌عرض، سرستون خوانا، جدول در عرض قاب */
+  .wrap{max-width:1180px}
+  main.wrap p, main.wrap li{max-width:none}
+  ul.pts{margin:10px 0 14px;padding-inline-start:22px}
+  ul.pts li{margin:6px 0;line-height:2;color:var(--ink-soft)}
+  table{min-width:0;table-layout:auto}
+  thead th{white-space:normal;line-height:1.8;vertical-align:middle;color:#fff}
+  thead th strong, thead th *{color:inherit}
+  th,td{vertical-align:top;line-height:1.9}
+  td{font-size:13.5px}
+  .chart-box img{max-width:100%;height:auto;display:block;margin:0 auto}
+  .kpi .v.long{font-size:17px;line-height:1.8;padding-top:4px}
+  td.num-cell{color:var(--ink);font-family:inherit}
+  .kpi .v{font-family:inherit}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">پترو طرح پارس &middot; واحد تحقیق و توسعه</span>
+    <h1>گزارش امکان‌سنجی واردات فولاد ضدزنگ ۳۰۴ و ۳۱۶ از چین به ایران</h1>
+    <p class="lead">پترو طرح پارس، واحد تحقیق و توسعه، آذر ۱۴۰۵ (دسامبر ۲۰۲۶)</p>
+    <div class="kpi-row">
+      
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="s1">
+    <div class="sec-head"><span class="sec-num">۱</span><h2>خلاصه اجرایی</h2></div>
+    <p>فولاد ضدزنگ (استیل) گرید ۳۰۴ حدود ۱۸ درصد کروم و ۸ درصد نیکل دارد و پرمصرف‌ترین گرید است. گرید ۳۱۶ افزون بر آن حدود ۲ درصد مولیبدن دارد و در برابر کلرید و اسید مقاوم‌تر است. حرف L در ۳۰۴L و ۳۱۶L یعنی کربن کم (Low Carbon) که جوش‌پذیری را بهتر می‌کند.</p>
+    <ul class="pts"><li>سهم چین از واردات ورق ضدزنگ ایران (کدهای ۷۲۱۹ و ۷۲۲۰) در سال‌های ۱۴۰۲ تا ۱۴۰۴ بین ۶۱٪ و ۶۳٪ وزنی است.</li><li>قیمت پایه مبدأ اندونزی در نوامبر ۲۰۲۶: ۳۰۴ ورق سرد نورد ۲B برابر 2,152.5 دلار و ۳۱۶L برابر 4,252.5 دلار برای هر تن (FOB، یعنی تحویل روی کشتی).</li><li>هزینه تمام‌شده واردات تا ترخیص با نرخ 294,400 تومان برای هر دلار: ۳۰۴ حدود 802,411 و ۳۱۶L حدود 1,509,677 تومان برای هر کیلوگرم.</li><li>قیمت بازار داخلی در ۱۲ آذر ۱۴۰۵: ۳۰۴L حدود 1,272,730 و ۳۱۶L حدود 2,363,640 تومان برای هر کیلوگرم؛ یعنی حدود 59 و 57 درصد بالاتر از تمام‌شده واردات.</li><li>ریسک‌های اصلی: مجوز صادرات هر محموله در چین، محاصره دریایی و محدودیت مسیر حمل، پرداخت و نوسان شدید نرخ ارز.</li></ul>
+  </section>
+  <section id="s2">
+    <div class="sec-head"><span class="sec-num">۲</span><h2>قیمت‌های مرجع</h2></div>
+    <h3>۲-۱ بازار جهانی و چین (نوامبر ۲۰۲۶)</h3>
+    <div class="table-wrap"><table>
+<thead><tr><th>مرجع</th><th>محصول</th><th>قیمت</th><th>شرط قیمت</th></tr></thead><tbody>
+<tr><td>گزارش هفتگی SMM، نوامبر ۲۰۲۶</td><td>۳۰۴ ورق سرد نورد ۲B، مبدأ اندونزی</td><td>2,152.5 دلار/تن</td><td>FOB</td></tr>
+<tr><td>گزارش هفتگی SMM، نوامبر ۲۰۲۶</td><td>۳۱۶L ورق سرد نورد ۲B، مبدأ اندونزی</td><td>4,252.5 دلار/تن</td><td>FOB</td></tr>
+<tr><td>Mysteel، نوامبر ۲۰۲۶</td><td>۳۰۴ کلاف ۲B، ضخامت ۲ و عرض ۱۲۴۰، برند هونگ‌وانگ، وکسی</td><td>14,200 یوان/تن (حدود 2,128 دلار)</td><td>درون انبار، با ۱۳٪ مالیات ارزش افزوده چین</td></tr>
+<tr><td>محاسبه از ردیف بالا</td><td>همان کالا بدون مالیات</td><td>12,566 یوان/تن (حدود 1,883 دلار)</td><td>مبنای صادرات</td></tr>
+</tbody></table></div>
+    <p>توضیح اصطلاحات: ۲B پرداخت سطح مات و صاف ورق سرد نورد است. CIF قیمت همراه بیمه و کرایه تا مقصد است. NPI (آهن خام نیکل‌دار) ماده اولیه اصلی ۳۰۴ است؛ شاخص آن در هفته دوم نوامبر ۲۰۲۶ برابر 133.24 دلار برای هر واحد نیکل بود. قیمت‌های درون انبار چین با مالیات ۱۳٪ نباید با FOB مقایسه مستقیم شوند.</p>
+    <h3>۲-۲ ارزش واحد واردات از چین در گمرک ایران (دلار بر تن)</h3>
+    <div class="table-wrap"><table>
+<thead><tr><th>سال ایرانی</th><th>ورق پهن (۷۲۱۹)</th><th>ورق باریک (۷۲۲۰)</th></tr></thead><tbody>
+<tr><td>۱۴۰۲ (مارس ۲۰۲۳ تا مارس ۲۰۲۴)</td><td class="num-cell">2,578</td><td class="num-cell">2,435</td></tr>
+<tr><td>۱۴۰۳ (مارس ۲۰۲۴ تا مارس ۲۰۲۵)</td><td class="num-cell">2,131</td><td class="num-cell">2,491</td></tr>
+<tr><td>۱۴۰۴، ده ماه (مارس ۲۰۲۵ تا ژانویه ۲۰۲۶)</td><td class="num-cell">2,063</td><td class="num-cell">2,716</td></tr>
+</tbody></table></div>
+    <p>این ارقام از آمار واردات گمرک ایران محاسبه شده و ارزش گمرکی شامل کرایه و بیمه است. کدهای ۷۲۱۹ و ۷۲۲۰ همه گریدها را در بر می‌گیرند.</p>
+    <h3>۲-۳ قیمت بازار داخلی ایران</h3>
+    <p>منبع: وب‌گاه آهن‌آنلاین (ahanonline.com)، صفحه قیمت ورق استیل، به‌روزرسانی ۱۲ آذر ۱۴۰۵. ارقام زیر از جدول همان صفحه برای ضخامت تا ۳ میلی‌متر استخراج شده‌اند.</p>
+    <div class="table-wrap"><table>
+<thead><tr><th>گرید و حالت</th><th>کمترین</th><th>میانه</th><th>بیشترین (تومان/کیلوگرم)</th></tr></thead><tbody>
+<tr><td>۳۰۴L رول</td><td class="num-cell">1,181,820</td><td class="num-cell">1,272,730</td><td class="num-cell">1,318,180</td></tr>
+<tr><td>۳۰۴L شیت</td><td class="num-cell">1,181,820</td><td class="num-cell">1,181,820</td><td class="num-cell">1,300,250</td></tr>
+<tr><td>۳۱۶L رول</td><td class="num-cell">2,181,820</td><td class="num-cell">2,363,640</td><td class="num-cell">2,500,000</td></tr>
+<tr><td>۳۱۶L شیت</td><td class="num-cell">2,190,910</td><td class="num-cell">2,363,640</td><td class="num-cell">2,454,550</td></tr>
+</tbody></table></div>
+    <p>برای مقایسه، سایت‌های دیگر در آبان ۱۴۰۵ برای ۳۱۶L ارقام ۱٫۹۱ میلیون (کانکا، ۷ آبان) و ۲٫۰۵ تا ۲٫۲۷ میلیون تومان (فولاد ایرانیان، ۱۰ آبان) و برای ۳۰۴ حدود ۱٫۱۵ میلیون تومان (مسیحا استیل) داشته‌اند. این سایت‌ها فروشنده‌اند و قیمت آن‌ها شامل سود فروشنده است؛ شمول مالیات ارزش افزوده در جدول آهن‌آنلاین مشخص نشده است.</p>
+  </section>
+  <section id="s3">
+    <div class="sec-head"><span class="sec-num">۳</span><h2>برآورد هزینه تمام‌شده واردات</h2></div>
+    <p>فرض‌ها: حمل تا ایران 230 دلار برای هر تن (میانه ۱۸۰ تا ۲۸۰ دلار برای هر تن، از تقسیم ۴٬۵۰۰ تا ۷٬۰۰۰ دلار هر کانتینر ۴۰ فوتی بر ۲۵ تن)؛ حقوق ورودی ۴٪؛ مالیات بر ارزش افزوده ۱۰٪ بر مجموع ارزش گمرکی و حقوق ورودی؛ نرخ ارز 294,400 تومان (بازار آزاد، ۵ آذر ۱۴۰۵).</p>
+    <div class="table-wrap"><table>
+<thead><tr><th>ردیف (دلار بر تن)</th><th>۳۰۴</th><th>۳۱۶L</th></tr></thead><tbody>
+<tr><td>قیمت FOB</td><td class="num-cell">2,152.5</td><td class="num-cell">4,252.5</td></tr>
+<tr><td>کرایه تا ایران</td><td class="num-cell">230.0</td><td class="num-cell">230.0</td></tr>
+<tr><td>ارزش گمرکی (CIF)</td><td class="num-cell">2382.5</td><td class="num-cell">4482.5</td></tr>
+<tr><td>حقوق ورودی ۴٪</td><td class="num-cell">95.3</td><td class="num-cell">179.3</td></tr>
+<tr><td>مالیات ارزش افزوده ۱۰٪</td><td class="num-cell">247.8</td><td class="num-cell">466.2</td></tr>
+<tr><td>جمع تا ترخیص (دلار/تن)</td><td class="num-cell">2725.6</td><td class="num-cell">5128.0</td></tr>
+<tr><td>تومان بر کیلوگرم</td><td class="num-cell">802,411</td><td class="num-cell">1,509,677</td></tr>
+<tr><td>قیمت داخلی (میانه رول)</td><td class="num-cell">1,272,730</td><td class="num-cell">2,363,640</td></tr>
+<tr><td>اختلاف قیمت داخلی با تمام‌شده</td><td class="num-cell">59٪</td><td class="num-cell">57٪</td></tr>
+<tr><td>اختلاف پس از ۱۲٪ هزینه بندری، حمل داخلی و مالی</td><td class="num-cell">42٪</td><td class="num-cell">40٪</td></tr>
+</tbody></table></div>
+    <p>حساسیت به نرخ ارز (تومان بر کیلوگرم):</p>
+    <div class="table-wrap"><table>
+<thead><tr><th>نرخ دلار</th><th>۲۸۰ هزار</th><th>۲۹۴٬۴۰۰</th><th>۳۱۰ هزار</th></tr></thead><tbody>
+<tr><td>۳۰۴</td><td class="num-cell">763,162</td><td class="num-cell">802,411</td><td class="num-cell">844,930</td></tr>
+<tr><td>۳۱۶L</td><td class="num-cell">1,435,834</td><td class="num-cell">1,509,677</td><td class="num-cell">1,589,674</td></tr>
+</tbody></table></div>
+    <p>نرخ دلار در ۴ تا ۶ آذر ۱۴۰۵ بین 288,700 و 294,400 تومان ثبت شد و در ۱ آذر 268,100 بود؛ بنابراین نتیجه به‌شدت به نرخ ارز در روز خرید وابسته است. هر یک درصد حقوق ورودی حدود 24 دلار بر هر تن تمام‌شده ۳۰۴ می‌افزاید. حقوق ورودی ردیف ۷۲۱۹ در منابع بین ۱ و ۱۰ درصد گزارش شده است و پیش از قرارداد باید با گمرک تأیید شود.</p>
+  </section>
+  <section id="s4">
+    <div class="sec-head"><span class="sec-num">۴</span><h2>شرایط و مقررات واردات</h2></div>
+    <h3>۴-۱ سمت چین</h3>
+    <ul class="pts"><li>از ۱ ژانویه ۲۰۲۶ بر پایه اطلاعیه ۷۹ سال ۲۰۲۵، صادرات حدود ۳۰۰ ردیف تعرفه فولاد منوط به مجوز صادرات است.</li><li>مجوز برای هر محموله جداگانه صادر می‌شود و فروشنده چینی با ارائه قرارداد و گواهی کیفیت متقاضی آن است.</li><li>مؤسسه CRU ارزیابی کرده است که مجوز، صادرات را کاهش می‌دهد اما متوقف نمی‌کند.</li></ul>
+    <h3>۴-۲ ریسک سیاسی، حمل و پرداخت</h3>
+    <p>محاصره دریایی بندرهای ایران از آوریل ۲۰۲۶ برقرار است. حمل ریلی چین به ایران از مسیر قزاقستان، ازبکستان و ترکمنستان تا مرز سرخس ۱۴ تا ۱۷ روز زمان می‌برد و نرخ هر کانتینر ۴۰ فوتی تا ۷٬۰۰۰ دلار گزارش شده است. هر روز تأخیر کامیون در مرز بیش از ۱۰۰ دلار هزینه اضافی دارد. پرداخت از مسیر یوان، سامانه CIPS و تهاتر انجام می‌شود و مخاطرات تحریمی و حقوقی دارد؛ پیش از قرارداد باید مشاوره حقوقی دریافت شود.</p>
+  </section>
+  <section id="s5">
+    <div class="sec-head"><span class="sec-num">۵</span><h2>آمار واردات ایران (گمرک ایران، کدهای ۷۲۱۹ و ۷۲۲۰)</h2></div>
+    <div class="table-wrap"><table>
+<thead><tr><th>دوره</th><th>کل (تن)</th><th>کل (م.دلار)</th><th>از چین (تن)</th><th>از چین (م.دلار)</th><th>سهم چین</th><th>اعلام چین (م.دلار)</th></tr></thead><tbody>
+<tr><td>۱۴۰۲</td><td class="num-cell">122,188</td><td class="num-cell">326.2</td><td class="num-cell">74,523</td><td class="num-cell">191.3</td><td class="num-cell">61.0%</td><td class="num-cell">68.8 (۲۰۲۳)</td></tr>
+<tr><td>۱۴۰۳</td><td class="num-cell">138,905</td><td class="num-cell">314.6</td><td class="num-cell">87,487</td><td class="num-cell">188.2</td><td class="num-cell">63.0%</td><td class="num-cell">75.4 (۲۰۲۴)</td></tr>
+<tr><td>۱۴۰۴ (ده ماه)</td><td class="num-cell">88,767</td><td class="num-cell">191.0</td><td class="num-cell">54,846</td><td class="num-cell">114.7</td><td class="num-cell">61.8%</td><td class="num-cell">58.1 (۲۰۲۵)</td></tr>
+</tbody></table></div>
+    <p>منبع: پوشه آمار ایران (گمرک جمهوری اسلامی ایران) و Trade Map برای آمار اعلامی گمرک چین به سال میلادی. ارزش ثبت‌شده در ایران برای کالای با مبدأ چین ۲ تا ۲٫۸ برابر ارزش اعلامی چین است؛ علل احتمالی ثبت کشور مبدأ در برابر مقصد، ترانزیت از امارات و هنگ‌کنگ و تفاوت تقویم است. مبنای این گزارش اظهار واردات در گمرک ایران است.</p>
+    <h3>۵-۱ تأمین‌کنندگان ورق پهن (۷۲۱۹) در سال ۱۴۰۳</h3>
+    <div class="table-wrap"><table>
+<thead><tr><th>کشور</th><th>تن</th><th>میلیون دلار</th><th>دلار بر تن</th></tr></thead><tbody>
+<tr><td>چین</td><td class="num-cell">82,491</td><td class="num-cell">175.8</td><td class="num-cell">2,131</td></tr>
+<tr><td>امارات</td><td class="num-cell">23,609</td><td class="num-cell">52.3</td><td class="num-cell">2,213</td></tr>
+<tr><td>ترکیه</td><td class="num-cell">11,437</td><td class="num-cell">28.1</td><td class="num-cell">2,459</td></tr>
+<tr><td>تایوان</td><td class="num-cell">5,901</td><td class="num-cell">18.5</td><td class="num-cell">3,128</td></tr>
+<tr><td>اسپانیا</td><td class="num-cell">3,951</td><td class="num-cell">9.9</td><td class="num-cell">2,501</td></tr>
+<tr><td>هنگ‌کنگ</td><td class="num-cell">1,831</td><td class="num-cell">3.3</td><td class="num-cell">1,777</td></tr>
+</tbody></table></div>
+  </section>
+  <section id="s6">
+    <div class="sec-head"><span class="sec-num">۶</span><h2>تأمین‌کنندگان چینی در پنج گروه مستقل (تماس‌های تأییدشده)</h2></div>
+    <p>پنج گروه زیر از نظر مالکیت از هم جدا هستند. هر ردیف از صفحه رسمی خود شرکت یا گروه مادر گرفته شده است (آذر ۱۴۰۵). شماره‌های چین را با پیش‌شماره +86 و بدون صفر ابتدایی کد شهر بگیرید. فروش به ایران مجوز صادرات هر محموله را لازم دارد و بسیاری از این گروه‌ها از راه بازرگانی هنگ‌کنگ یا امارات می‌فروشند.</p>
+    <h3>۶-۱ گروه ۱: چینگ‌شان (Tsingshan)، بزرگ‌ترین تولیدکننده ضدزنگ جهان</h3>
+    <div class="table-wrap"><table>
+<thead><tr><th>شرکت</th><th>وب‌گاه</th><th>تلفن</th><th>نشانی</th><th>نقش</th></tr></thead><tbody>
+<tr><td>Tsingshan Holding Group</td><td>tssgroup.com.cn</td><td class="num-cell">0577-86628888</td><td>ونژو، جه‌جیانگ، لونگ‌شیانگ ۲۶۶۶، ساختمان A</td><td>شرکت مادر</td></tr>
+<tr><td>Tsingtuo Group</td><td>tsingtuo.com</td><td class="num-cell">0593-6600798</td><td>فوآن، فوجیان، منطقه وان‌وو</td><td>تولیدکننده ضدزنگ</td></tr>
+<tr><td>Eternal Tsingshan (永青集团)</td><td>etsingshan.com</td><td class="num-cell">0577-86887118</td><td>ونژو، لونگ‌شیانگ ۲۶۶۶، ساختمان A، طبقه ۴ و ۷</td><td>شرکت گروه</td></tr>
+<tr><td>Shanghai Decent Investment</td><td>decent-china.com</td><td class="num-cell">021-38618086</td><td>شانگهای، جین‌چیائو، جاده جین‌های ۱۲۵۵</td><td>بازوی بازرگانی</td></tr>
+<tr><td>Yongqing Technology (永青科技)</td><td>—</td><td class="num-cell">0577-86850888</td><td>ونژو، لونگ‌شیانگ ۲۶۶۶، ساختمان B، طبقه ۱۷</td><td>شرکت گروه</td></tr>
+<tr><td>Zhejiang Ruipu Technology</td><td>ruipt.com</td><td>13818589783؛ patrickju@ruipt.com</td><td>چینگ‌تیان، لی‌شویی، جه‌جیانگ</td><td>شرکت گروه</td></tr>
+</tbody></table></div>
+    <h3>۶-۲ گروه ۲: چین‌باو (Baowu)</h3>
+    <div class="table-wrap"><table>
+<thead><tr><th>شرکت</th><th>وب‌گاه</th><th>تلفن</th><th>نشانی</th><th>توضیح</th></tr></thead><tbody>
+<tr><td>TISCO (太原钢铁)</td><td>tisco.com.cn</td><td>86-351-2132007؛ دورنگار 86-351-3134170؛ خط خدمات 400-653-1998 و 800-806-1998</td><td>تای‌یوان، شانشی، جیان‌کائوپینگ ۲، کد پستی 030003</td><td>ضدزنگ سرد و گرم نورد؛ صفحه تماس رسمی</td></tr>
+<tr><td>Baosteel Desheng (宝钢德盛)</td><td>baosteel-desheng.com</td><td class="num-cell">86-591-6258-6086</td><td>منطقه صنعتی جین‌گانگ، لوئوآن، فوژو، فوجیان</td><td>تماس از ثبت BSI؛ وب‌گاه باز نشد؛ فروش به کره و روسیه</td></tr>
+</tbody></table></div>
+    <h3>۶-۳ گروه ۳: یونگ‌جین (Yongjin Technology Group)</h3>
+    <p>تولیدکننده خصوصی ورق و نوار سرد نورد ضدزنگ (باریک دقیق و پهن) با کارخانه در لانشی (جه‌جیانگ)، نان‌تونگ و جینگ‌جیانگ (جیانگسو)، فوآن (فوجیان)، یانگ‌جیانگ (گوانگ‌دونگ) و جیایوگوآن (گانسو). تماس از صفحه رسمی yjgf.com/contact-us.</p>
+    <div class="table-wrap"><table>
+<thead><tr><th>واحد</th><th>نشانی</th><th>تلفن</th><th>ایمیل</th></tr></thead><tbody>
+<tr><td>ستاد، لانشی، جه‌جیانگ</td><td>لانشی، لینگ‌دونگ، گِنگ‌تویفان ۹۹۹</td><td>0579-88988686؛ فروش 0579-88988999 و 0579-88988815؛ آقای ye موبایل 13858982996</td><td>yongjinkeji@yjgf.com</td></tr>
+<tr><td>کارخانه فوجیان</td><td>فوآن، وان‌وو، شانگ‌یانگ ۱۹۹</td><td class="num-cell">0593-6298199</td><td>—</td></tr>
+<tr><td>کارخانه جیانگ‌سو (نان‌تونگ)</td><td>نان‌تونگ، جاده شی‌وانگ ۱۱۱</td><td class="num-cell">0513-80604999</td><td>—</td></tr>
+<tr><td>کارخانه گوانگ‌دونگ</td><td>یانگ‌جیانگ، پارک بندری، هایگانگ سان‌هِنگ ۹</td><td class="num-cell">86-662-8891999</td><td>—</td></tr>
+</tbody></table></div>
+    <h3>۶-۴ گروه ۴: هونگ‌وانگ (Hongwang Holding Group)</h3>
+    <p>بزرگ‌ترین تولیدکننده خصوصی ورق ضدزنگ سرد نورد چین، با ستاد در فوشان. محصولات: کلاف و ورق سری ۲۰۰، ۳۰۰ و ۴۰۰؛ پرداخت 2D و 2B؛ عرض ۵۱۰ تا ۱۵۵۰ میلی‌متر. تماس صادرات از وب‌گاه رسمی hongwangstainless.com.</p>
+    <div class="table-wrap"><table>
+<thead><tr><th>واحد</th><th>وب‌گاه</th><th>تماس</th><th>نشانی</th></tr></thead><tbody>
+<tr><td>Hongwang Holding Group (دفتر صادرات)</td><td>hongwangstainless.com</td><td>تلفن 400-689-0089؛ واتس‌اپ +86 136 0005 2004؛ ایمیل export@hongwang.cn</td><td>ستاد، جاده جین‌چنگ ۳، نان‌های، فوشان، گوانگ‌دونگ</td></tr>
+<tr><td>Guangdong Hongwang Metal New Material</td><td>hwhgsteel.com</td><td>—</td><td>جاده گانگ‌تیه دونگ‌ار ۲، جیوجیانگ، فوشان</td></tr>
+<tr><td>Jiangsu Hongwang New Material (وکسی)</td><td>hwhgsteel.com</td><td>—</td><td>وکسی، شی‌شان، ساختمان A دونگ‌تینگ جینگ‌شی (اتاق ۲۱۰۵ تا ۲۱۰۸)</td></tr>
+</tbody></table></div>
+    <h3>۶-۵ گروه ۵: دلونگ (Jiangsu Delong Nickel Industry)</h3>
+    <p>تولیدکننده با زنجیره کامل ضدزنگ سری ۳۰۰ (از جمله ۳۱۶L) و کارخانه در شیانگ‌شوی (جیانگسو). تماس از صفحه «تماس با ما» وب‌گاه رسمی dlnis.com.</p>
+    <div class="table-wrap"><table>
+<thead><tr><th>واحد</th><th>وب‌گاه</th><th>تماس</th><th>نشانی</th></tr></thead><tbody>
+<tr><td>Jiangsu Delong Nickel Industry</td><td>dlnis.com</td><td>تلفن 0086 515 81181999؛ دورنگار 0086 515 81181999؛ آقای Zhang (مسئول تماس)، موبایل 0086 18616988866؛ ایمیل sales@dlnis.com</td><td>پارک ساحلی صنعتی، شیانگ‌شوی، یانچنگ، جیانگسو، کد پستی 224631</td></tr>
+</tbody></table></div>
+    <p>تولیدکنندگان بزرگ دیگر بازار که تماس رسمی‌شان در این بررسی از وب‌گاه خودشان قابل‌تأیید نبود: Lisco (Angang Lianzhong) و Zhangjiagang Pohang (PZSS). برای هر دو باید تماس را مستقیماً از شرکت گرفت.</p>
+    <h3>۶-۶ هزینه حمل داخلی تا مراکز مصرف (برآورد)</h3>
+    <p>نرخ حمل جاده‌ای ۰٫۰۴ تا ۰٫۰۷ دلار برای هر تن در کیلومتر فرض شده است؛ این نرخ از منبع مستند گرفته نشده و باید با شرکت حمل‌ونقل تطبیق شود. فاصله‌ها جاده‌ای و تقریبی‌اند.</p>
+    <div class="table-wrap"><table>
+<thead><tr><th>مسیر</th><th>فاصله (کیلومتر)</th><th>هزینه (دلار بر تن)</th></tr></thead><tbody>
+<tr><td>سرخس تا تهران</td><td class="num-cell">1,000</td><td>40 تا 70</td></tr>
+<tr><td>بندرعباس تا تهران</td><td class="num-cell">1,300</td><td>52 تا 91</td></tr>
+<tr><td>بندر انزلی تا تهران</td><td class="num-cell">370</td><td>15 تا 26</td></tr>
+</tbody></table></div>
+  </section>
+  <section id="s7">
+    <div class="sec-head"><span class="sec-num">۷</span><h2>ارزیابی نهایی</h2></div>
+    <ul class="pts"><li>از نظر قیمت، چین رقابتی‌ترین منبع است: سهم ۶۱ تا ۶۳ درصدی و ارزش واحد پایین‌تر از ترکیه و تایوان.</li><li>اختلاف قیمت داخلی با تمام‌شده واردات حدود 59٪ (۳۰۴) و 57٪ (۳۱۶L) است و پس از ۱۲٪ هزینه‌های جانبی نیز حدود 42٪ و 40٪ می‌ماند.</li><li>مجوز هر محموله در چین را فروشنده می‌گیرد؛ قرارداد باید زمان تحویل را به صدور آن مشروط کند.</li><li>برای هر قرارداد دو مسیر حمل جایگزین و بیمه مستند لازم است.</li><li>گواهی ترکیب شیمیایی (MTC) هر محموله برای ۳۱۶L باید دریافت شود، زیرا آمار گمرکی ۳۰۴ و ۳۱۶ را جدا نمی‌کند.</li></ul>
+  </section>
+  <section id="sx">
+    <div class="sec-head"><h2>منابع</h2></div>
+    <ul class="pts"><li>آهن‌آنلاین، قیمت ورق استیل، ۱۲ آذر ۱۴۰۵: ahanonline.com</li><li>کانکا گروپ (۷ آبان ۱۴۰۵): kankagroup.com؛ فولاد ایرانیان (۱۰ آبان ۱۴۰۵): fooladiranian.com؛ مسیحا استیل: masihasteel.com</li><li>تبدیل، نرخ دلار ۵ آذر ۱۴۰۵: tabdeal.org</li><li>SMM و Mysteel (نوامبر ۲۰۲۶)؛ Trade Map؛ آمار گمرک جمهوری اسلامی ایران</li><li>صفحه تماس گروه چینگ‌شان: tssgroup.com.cn/contact/contact-us؛ صفحه تماس TISCO: tisco.com.cn/news/368668؛ ثبت BSI شرکت Baosteel Desheng</li><li>حمل ریلی: Bloomberg Law (مه ۲۰۲۶)، Interfax و Trend (سپتامبر ۲۰۲۶)، Caspian Post؛ توقف مرزی: خبرگزاری مهر (مرداد ۱۴۰۵)</li></ul>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>پترو طرح پارس &middot; واحد تحقیق و توسعه &middot; آذر ۱۴۰۵ (دسامبر ۲۰۲۶)</p>
+</footer>
+
+</body>
+</html>
