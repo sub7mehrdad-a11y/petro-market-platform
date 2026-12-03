@@ -58,7 +58,7 @@ function getDispatcher() {
 // contents: برای گفت‌وگوی چندنوبتی [{role:"user"|"model", parts:[{text}]}] (اگر نباشد، یک نوبت از input ساخته می‌شود).
 // generationConfig: مثلاً {temperature, maxOutputTokens, responseMimeType} — اختیاری؛ بدون آن رفتار قبلی حفظ می‌شود.
 // retries: تعداد تلاش دوباره برای خطای گذرا (۴۲۹/۵۰۳ «تقاضای زیاد»، قطع اتصال، مهلت)، با فاصله‌ی ۴ و ۱۰ و ۲۰ ثانیه. پیش‌فرض صفر (رفتار قبلی).
-const TRANSIENT_RE = /\b(429|500|502|503|504)\b|ECONNRESET|UND_ERR|EPIPE|اتصال برقرار نشد|مهلت مجاز/;
+const TRANSIENT_RE = /\b(429|500|502|503|504|52\d)\b|ECONNRESET|UND_ERR|EPIPE|اتصال برقرار نشد|مهلت مجاز/;
 export async function generateContent(opts) {
   const retries = Math.max(0, Number(opts.retries) || 0);
   for (let attempt = 0; ; attempt++) {
