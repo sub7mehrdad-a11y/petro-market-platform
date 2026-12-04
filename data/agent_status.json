@@ -1,42 +1,42 @@
 {
   "price": {
-    "ok": false,
-    "exit_code": 1,
+    "ok": true,
+    "exit_code": 0,
     "timed_out": false,
-    "started_at": "2026-12-03T05:23:49.588020+00:00",
-    "finished_at": "2026-12-03T05:54:29.035935+00:00",
-    "output_tail": "[OK] fetched https://www.echemi.com/productsInformation/pd20150901033-sodium-bicarbonate.html (6000 chars)\n[OK] fetched https://www.chemanalyst.com/Pricing-data/sodium-bicarbonate-1186 (6000 chars)\n[OK] fetched https://www.procurementresource.com/resource-center/sodium-bicarbonate-price-trends (6000 chars)\n[OK] fetched https://tradingeconomics.com/commodity/soda-ash (6000 chars)\n[OK] fetched https://www.chemanalyst.com/Pricing-data/soda-ash-76 (6000 chars)\n[OK] fetched https://www.procurementresource.com/resource-center/soda-ash-price-trends (6000 chars)\n[RETRY] http://board.himtrade.ru/\n[WARN] failed to fetch http://board.himtrade.ru/: <urlopen error [Errno -2] Name or service not known>\n[OK] fetched https://flagma.ru/ (137 chars)\n[OK] fetched https://www.soda.ru/ru/ (1579 chars)\n[WARN] تلاش 1/3 ناموفق: TimeoutError: فراخوانی مدل بعد از 240 ثانیه پاسخ نداد\n[WARN] تلاش 2/3 ناموفق: TimeoutError: فراخوانی مدل بعد از 240 ثانیه پاسخ نداد\n[WARN] تلاش 3/3 ناموفق: TimeoutError: فراخوانی مدل بعد از 240 ثانیه پاسخ نداد\n[ERROR] هر ۳ تلاش شکست خورد: فراخوانی مدل بعد از 240 ثانیه پاسخ نداد\n"
+    "started_at": "2026-12-04T06:10:19.553032+00:00",
+    "finished_at": "2026-12-04T06:12:09.868030+00:00",
+    "output_tail": "[OK] fetched https://www.echemi.com/productsInformation/pd20150901033-sodium-bicarbonate.html (6000 chars)\n[OK] fetched https://www.chemanalyst.com/Pricing-data/sodium-bicarbonate-1186 (6000 chars)\n[OK] fetched https://www.procurementresource.com/resource-center/sodium-bicarbonate-price-trends (6000 chars)\n[OK] fetched https://tradingeconomics.com/commodity/soda-ash (6000 chars)\n[OK] fetched https://www.chemanalyst.com/Pricing-data/soda-ash-76 (6000 chars)\n[OK] fetched https://www.procurementresource.com/resource-center/soda-ash-price-trends (6000 chars)\n[RETRY] http://board.himtrade.ru/\n[WARN] failed to fetch http://board.himtrade.ru/: <urlopen error [Errno -2] Name or service not known>\n[OK] fetched https://flagma.ru/ (137 chars)\n[OK] fetched https://www.soda.ru/ru/ (1579 chars)\n[DEDUP] ('sodium bicarbonate', 'Germany', 'CIF'): 2 رکورد هم‌پوشان → نگه‌داشتن ChemAnalyst (2026-Q3)\n[INFO] 1 رکورد هم‌پوشان در همین اجرا حذف شد.\n[OK] 16/20 رکورد با عدد واقعی ثبت شد.\n"
   },
   "news": {
-    "ok": false,
-    "exit_code": 124,
-    "timed_out": true,
-    "started_at": "2026-12-03T05:54:29.066929+00:00",
-    "finished_at": "2026-12-03T06:24:29.257927+00:00",
-    "output_tail": "[OK] fetched https://www.dailysabah.com/business (7428 chars)\n[OK] fetched https://tradingeconomics.com/commodity/soda-ash (6757 chars)\n[OK] fetched https://chemxplore.com/countries/turkey (6412 chars)\n[OK] fetched https://www.chemeurope.com/en/news/ (12000 chars)\n[OK] fetched https://oilprice.com/Latest-Energy-News/World-News/ (12000 chars)\n[OK] fetched https://www.freightos.com/freightos-baltic-index/ (12000 chars)\n[OK] fetched https://www.drewry.co.uk/world-container-index (12000 chars)\n[OK] fetched https://tradingeconomics.com/commodity/baltic (10028 chars)\n[OK] fetched https://rupec.ru/ (3944 chars)\n[OK] fetched https://rccnews.ru/ (3819 chars)\n[OK] fetched https://www.soda.ru/ru/ (1579 chars)\n[OK] fetched https://www.rzd-partner.ru/ (8246 chars)\n[OK] fetched https://trans.ru/ (3421 chars)\n[OK] fetched https://flagma.ru/ (137 chars)\n[RETRY] http://board.himtrade.ru/\n[WARN] failed to fetch http://board.himtrade.ru/: <urlopen error [Errno -2] Name or service not known>\n[OK] fetched https://www.caixinglobal.com/ (12000 chars)\n[OK] fetched https://www.scmp.com/business (7500 chars)\n[OK] fetched https://www.globaltimes.cn/ (5619 chars)\n[OK] fetched http://www.news.cn/english/ (4252 chars)\n[OK] fetched http://english.customs.gov.cn/newsroom/news (2044 chars)\n[OK] fetched https://economic.mfa.ir/ (12000 chars)\n[OK] RSS Container News: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS The Loadstar: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS Splash247: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS Hellenic Shipping News: 12 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS gCaptain: 12 آیتم خوانده شد، 5 آیتم مرتبط\n\n[TIMEOUT] ربات «news» بعد از 900 ثانیه پاسخ نداد (تلاش 2).\n"
+    "ok": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "started_at": "2026-12-04T06:12:09.903461+00:00",
+    "finished_at": "2026-12-04T06:13:31.125099+00:00",
+    "output_tail": "[OK] fetched https://www.dailysabah.com/business (7410 chars)\n[OK] fetched https://tradingeconomics.com/commodity/soda-ash (6798 chars)\n[OK] fetched https://chemxplore.com/countries/turkey (6310 chars)\n[OK] fetched https://www.chemeurope.com/en/news/ (12000 chars)\n[OK] fetched https://oilprice.com/Latest-Energy-News/World-News/ (12000 chars)\n[OK] fetched https://www.freightos.com/freightos-baltic-index/ (12000 chars)\n[OK] fetched https://www.drewry.co.uk/world-container-index (12000 chars)\n[OK] fetched https://tradingeconomics.com/commodity/baltic (10252 chars)\n[OK] fetched https://rupec.ru/ (3932 chars)\n[OK] fetched https://rccnews.ru/ (3819 chars)\n[OK] fetched https://www.soda.ru/ru/ (1579 chars)\n[OK] fetched https://www.rzd-partner.ru/ (9489 chars)\n[OK] fetched https://trans.ru/ (3344 chars)\n[OK] fetched https://flagma.ru/ (137 chars)\n[RETRY] http://board.himtrade.ru/\n[WARN] failed to fetch http://board.himtrade.ru/: <urlopen error [Errno -2] Name or service not known>\n[OK] fetched https://www.caixinglobal.com/ (12000 chars)\n[OK] fetched https://www.scmp.com/business (7247 chars)\n[OK] fetched https://www.globaltimes.cn/ (5705 chars)\n[OK] fetched http://www.news.cn/english/ (4418 chars)\n[OK] fetched http://english.customs.gov.cn/newsroom/news (2044 chars)\n[OK] fetched https://economic.mfa.ir/ (12000 chars)\n[OK] RSS Container News: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS The Loadstar: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS Splash247: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS Hellenic Shipping News: 12 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS gCaptain: 12 آیتم خوانده شد، 5 آیتم مرتبط\n[INFO] مدل 3 آیتم برگرداند.\n[OK] ثبت شد [صنعت جوش شیرین و رقبا]: خاتمه مناقشات حقوقی پتنت میان شرکت سولوی و گروه وی‌سودا\n[OK] ثبت شد [ترانزیت، کرایه‌ی حمل و لجستیک]: افزایش ۷ درصدی شاخص جهانی کرایه کانتینری دروکری در پی رشد نرخ‌های آسیا-اروپا\n[OK] ثبت شد [انرژی، ارز و ژئوپلیتیک]: افت ۲ درصدی قیمت نفت برنت در پی افزایش ذخایر خام آمریکا\n[OK] مجموعاً 3 خبر تازه‌ی 2026-12-04 ذخیره شد.\n"
   },
   "turkey": {
-    "ok": false,
-    "exit_code": 124,
-    "timed_out": true,
-    "started_at": "2026-12-03T06:24:29.286124+00:00",
-    "finished_at": "2026-12-03T06:54:29.448034+00:00",
-    "output_tail": "--- منابع شرکتی ---\n[OK] fetched https://www.wesoda.com/media/ (2449 chars)\n[OK] fetched https://www.wesoda.com/investors/ (2573 chars)\n[OK] fetched https://www.etisoda.com/ (2036 chars)\n[OK] fetched https://www.kazansoda.com/ (2059 chars)\n--- منابع لجستیک/اقتصاد ---\n[OK] fetched https://www.utikad.org.tr/en (5000 chars)\n[OK] fetched https://www.hurriyetdailynews.com/index/economy (3486 chars)\n[OK] fetched https://www.dailysabah.com/business (5000 chars)\n\n[TIMEOUT] ربات «turkey» بعد از 900 ثانیه پاسخ نداد (تلاش 2).\n"
+    "ok": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "started_at": "2026-12-04T06:13:31.162685+00:00",
+    "finished_at": "2026-12-04T06:14:33.433201+00:00",
+    "output_tail": "--- منابع شرکتی ---\n[OK] fetched https://www.wesoda.com/media/ (2449 chars)\n[OK] fetched https://www.wesoda.com/investors/ (2573 chars)\n[OK] fetched https://www.etisoda.com/ (2036 chars)\n[OK] fetched https://www.kazansoda.com/ (2059 chars)\n--- منابع لجستیک/اقتصاد ---\n[OK] fetched https://www.utikad.org.tr/en (5000 chars)\n[OK] fetched https://www.hurriyetdailynews.com/index/economy (3468 chars)\n[OK] fetched https://www.dailysabah.com/business (5000 chars)\n\n[OK] رصد ترکیه 2026-12-04 ذخیره شد — 0 خبر شرکتی، 3 خبر لجستیکی.\n"
   },
   "china": {
     "ok": true,
     "exit_code": 0,
     "timed_out": false,
-    "started_at": "2026-12-02T00:11:13.112073+00:00",
-    "finished_at": "2026-12-02T00:12:00.062954+00:00",
-    "output_tail": "--- منابع شرکتی ---\n[OK] fetched https://www.shandong-haihua.net/news.html (5000 chars)\n[OK] fetched http://en.haihua.com.cn/product_1/4.html (5000 chars)\n[OK] fetched http://www.en.chinayuhuagroup.com/ (4895 chars)\n--- منابع لجستیک/اقتصاد صادراتی ---\n[OK] fetched https://www.globaltimes.cn/business/ (5000 chars)\n[OK] fetched https://gcaptain.com/tag/container-freight-rates/ (5000 chars)\n[OK] fetched https://www.container-news.com/ (5000 chars)\n\n[OK] رصد چین 2026-12-02 ذخیره شد — 3 خبر شرکتی، 2 خبر لجستیکی.\n"
+    "started_at": "2026-12-04T06:14:33.468596+00:00",
+    "finished_at": "2026-12-04T06:15:31.193941+00:00",
+    "output_tail": "--- منابع شرکتی ---\n[OK] fetched https://www.shandong-haihua.net/news.html (5000 chars)\n[OK] fetched http://en.haihua.com.cn/product_1/4.html (5000 chars)\n[OK] fetched http://www.en.chinayuhuagroup.com/ (4895 chars)\n--- منابع لجستیک/اقتصاد صادراتی ---\n[OK] fetched https://www.globaltimes.cn/business/ (5000 chars)\n[OK] fetched https://gcaptain.com/tag/container-freight-rates/ (5000 chars)\n[OK] fetched https://www.container-news.com/ (5000 chars)\n\n[OK] رصد چین 2026-12-04 ذخیره شد — 2 خبر شرکتی، 3 خبر لجستیکی.\n"
   },
   "transit": {
     "ok": true,
     "exit_code": 0,
     "timed_out": false,
-    "started_at": "2026-12-02T00:12:00.095561+00:00",
-    "finished_at": "2026-12-02T00:12:07.345499+00:00",
+    "started_at": "2026-12-04T06:15:31.233337+00:00",
+    "finished_at": "2026-12-04T06:15:39.895620+00:00",
     "output_tail": "[OK] amintara50: 11 پست استخراج شد\n[OK] jadeh_app: 8 پست استخراج شد\n\n[DONE] 19 پست (10 با قیمت صریح) در /home/runner/work/petro-market-platform/petro-market-platform/data/transit_log.json ذخیره شد.\n"
   }
 }
