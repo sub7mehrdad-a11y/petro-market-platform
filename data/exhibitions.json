@@ -936,5 +936,35 @@
     "date": "سالانه، ژانویه (دوره ۲۰۲۶: ۲۶ تا ۲۸ ژانویه)",
     "id": "exhibition-93",
     "website": "www.hospitalityservices.com.lb"
+  },
+  {
+    "country": "تانزانیا",
+    "source_file": "لیست_نمایشگاههای_تجاری_تانزانیا.xlsx",
+    "name": "Dar es Salaam International Trade Fair (DITF)",
+    "focus": "تجارت عمومی",
+    "location": "Dar es Salaam، تانزانیا",
+    "date": "ژوئن تا ژوئیه ۲۰۲۷",
+    "id": "exhibition-94",
+    "date_status": "تأییدنشده (از سایت برگزارکننده)"
+  },
+  {
+    "country": "تانزانیا",
+    "source_file": "لیست_نمایشگاههای_تجاری_تانزانیا.xlsx",
+    "name": "Agro & Poultry Africa",
+    "focus": "کشاورزی، دام و طیور",
+    "location": "Dar es Salaam، تانزانیا",
+    "date": "ژانویه ۲۰۲۷",
+    "id": "exhibition-95",
+    "date_status": "تأییدنشده (از سایت برگزارکننده)"
+  },
+  {
+    "country": "تانزانیا",
+    "source_file": "لیست_نمایشگاههای_تجاری_تانزانیا.xlsx",
+    "name": "Food Pack East Africa",
+    "focus": "صنایع غذایی و بسته‌بندی",
+    "location": "Dar es Salaam، تانزانیا",
+    "date": "ژانویه ۲۰۲۷",
+    "id": "exhibition-96",
+    "date_status": "تأییدنشده (از سایت برگزارکننده)"
   }
 ]

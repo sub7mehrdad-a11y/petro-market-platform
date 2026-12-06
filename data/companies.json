@@ -28546,5 +28546,60 @@
     "website": "https://www.averroesco.com",
     "source_note": "لیست شرکت‌های هدف کویت (گزارش آبان ۱۴۰۵) · تماس تأییدشده از سایت رسمی (2026-11-16) · جست‌وجوی پلتفرم‌ها و سایت رسمی · https://www.averroesco.com/contact.php",
     "id": "company-2294"
+  },
+  {
+    "country": "تانزانیا",
+    "english_name": "Medical Stores Department (MSD)",
+    "industry": "تأمین دارو و تجهیزات پزشکی دولتی (دیالیز)",
+    "target_grade": "دارویی",
+    "address": "Dar es Salaam",
+    "website": "https://www.msd.go.tz",
+    "source_note": "لیست شرکت‌های هدف تانزانیا (گزارش آذر ۱۴۰۵) · راستی‌آزمایی: وب‌سایت رسمی بازدید شد؛ تماس از صفحه‌ی تماس سایت باید توسط تیم بازرگانی تکمیل شود",
+    "id": "company-2295"
+  },
+  {
+    "country": "تانزانیا",
+    "english_name": "Bakhresa Group",
+    "industry": "صنایع غذایی، آرد و نانوایی",
+    "target_grade": "خوراکی – نانوایی",
+    "address": "Dar es Salaam",
+    "website": "https://www.bakhresa.com",
+    "source_note": "لیست شرکت‌های هدف تانزانیا (گزارش آذر ۱۴۰۵) · راستی‌آزمایی: وب‌سایت رسمی بازدید شد؛ صفحه‌ی Contact بررسی شد",
+    "id": "company-2296"
+  },
+  {
+    "country": "تانزانیا",
+    "english_name": "Brenntag Tanzania",
+    "industry": "توزیع مواد شیمیایی",
+    "target_grade": "صنعتی – توزیع مواد شیمیایی",
+    "address": "Dar es Salaam",
+    "source_note": "لیست شرکت‌های هدف تانزانیا (گزارش آذر ۱۴۰۵) · راستی‌آزمایی: تلفن و ایمیل در وب‌سایت شرکت نمایش داده نشد",
+    "id": "company-2297"
+  },
+  {
+    "country": "تانزانیا",
+    "english_name": "Silverlands Tanzania",
+    "industry": "خوراک دام و طیور",
+    "target_grade": "دام و طیور",
+    "address": "Iringa / Dar es Salaam",
+    "source_note": "لیست شرکت‌های هدف تانزانیا (گزارش آذر ۱۴۰۵) · راستی‌آزمایی: فقط ایمیل حریم خصوصی در سایت دیده شد؛ تماس تجاری تأیید نشد",
+    "id": "company-2298"
+  },
+  {
+    "country": "تانزانیا",
+    "english_name": "Chemi & Cotex Industries (Simba Chef)",
+    "industry": "شوینده و محصولات خانگی، بی‌کربنات و بکینگ پودر",
+    "target_grade": "خانگی – بی‌کربنات و بکینگ پودر",
+    "address": "Dar es Salaam",
+    "source_note": "لیست شرکت‌های هدف تانزانیا (گزارش آذر ۱۴۰۵) · راستی‌آزمایی: تأیید نشده؛ وب‌سایت خطای گواهی داشت و باز نشد",
+    "id": "company-2299"
+  },
+  {
+    "country": "تانزانیا",
+    "english_name": "International Tanfeeds",
+    "industry": "خوراک دام",
+    "target_grade": "دام و طیور",
+    "source_note": "لیست شرکت‌های هدف تانزانیا (گزارش آذر ۱۴۰۵) · راستی‌آزمایی: تأیید نشده؛ وب‌سایت رسمی بررسی نشد",
+    "id": "company-2300"
   }
 ]
