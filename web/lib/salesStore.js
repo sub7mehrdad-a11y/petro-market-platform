@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { applyPaidRule } from "./salesFormat";
 
 // ذخیره‌ی گزارش فروش تیم بازرگانی.
 //
@@ -42,10 +43,12 @@ export const salesAiEnabled = () => process.env.SALES_AI_ENABLED === "true";
 
 const dataFile = () => path.join(getSalesDir(), "sales_snapshots.json");
 
-export function readSalesSnapshots() {
+// raw:true فقط برای نوشتن (ذخیره/حذف) است تا مرحله‌ی خام فایل (firm) دست‌نخورده بماند؛ بقیه همیشه قاعده‌ی «پرداخت‌دار» را می‌بینند.
+export function readSalesSnapshots({ raw = false } = {}) {
   try {
     const parsed = JSON.parse(fs.readFileSync(dataFile(), "utf-8"));
-    return Array.isArray(parsed.snapshots) ? parsed.snapshots.sort((a, b) => a.as_of.localeCompare(b.as_of)) : [];
+    const snaps = Array.isArray(parsed.snapshots) ? parsed.snapshots.sort((a, b) => a.as_of.localeCompare(b.as_of)) : [];
+    return raw ? snaps : snaps.map((s) => ({ ...s, rows: applyPaidRule(s.rows) }));
   } catch {
     return [];
   }
@@ -61,7 +64,7 @@ export function writeAtomic(file, text) {
 export function saveSalesSnapshot({ asOf, rows, filename, uploadedBy, rawBuffer, warningCount }) {
   const problem = salesStorageProblem();
   if (problem) throw new Error(problem);
-  const snaps = readSalesSnapshots();
+  const snaps = readSalesSnapshots({ raw: true });
   const prev = snaps.find((s) => s.as_of === asOf);
   const snap = {
     as_of: asOf,
@@ -85,7 +88,7 @@ export function saveSalesSnapshot({ asOf, rows, filename, uploadedBy, rawBuffer,
 export function deleteSalesSnapshot(asOf) {
   const problem = salesStorageProblem();
   if (problem) throw new Error(problem);
-  const snaps = readSalesSnapshots();
+  const snaps = readSalesSnapshots({ raw: true });
   const next = snaps.filter((s) => s.as_of !== asOf);
   if (next.length === snaps.length) return false;
   writeAtomic(dataFile(), JSON.stringify({ snapshots: next }, null, 1));

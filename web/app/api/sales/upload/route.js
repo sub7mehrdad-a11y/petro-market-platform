@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import { parseSalesXlsx } from "@/lib/salesParse";
-import { parseDateCell, todayIso } from "@/lib/salesFormat";
+import { applyPaidRule, parseDateCell, todayIso } from "@/lib/salesFormat";
 import { readSalesSnapshots, salesStorageProblem, saveSalesSnapshot } from "@/lib/salesStore";
 
 // آپلود فایل تجمعی «Sales Report» — دو مرحله: بدون save=1 فقط پیش‌نمایش/اعتبارسنجی (چیزی ذخیره نمی‌شود)،
@@ -43,7 +43,8 @@ export async function POST(request) {
   const snaps = readSalesSnapshots();
   const existing = snaps.find((s) => s.as_of === asOf);
   const prev = [...snaps].filter((s) => s.as_of < asOf).pop();
-  const count = (stage) => parsed.rows.filter((r) => r.stage === stage);
+  const eff = applyPaidRule(parsed.rows); // فقط PI دارای پرداخت «قطعی» است
+  const count = (stage) => eff.filter((r) => r.stage === stage);
   const tons = (rs) => Math.round(rs.reduce((s, r) => s + r.tons, 0) * 10) / 10;
   const preview = {
     as_of: asOf,
@@ -51,6 +52,7 @@ export async function POST(request) {
     firm: { deals: count("firm").length, tons: tons(count("firm")) },
     quote: { deals: count("quote").length, tons: tons(count("quote")) },
     unknown: { deals: count("unknown").length, tons: tons(count("unknown")) },
+    excluded_unpaid: { deals: count("firm_unpaid").length, tons: tons(count("firm_unpaid")) },
     skipped_empty: parsed.skipped_empty,
     errors: parsed.errors,
     warnings: parsed.warnings,

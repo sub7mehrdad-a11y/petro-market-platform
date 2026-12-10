@@ -95,7 +95,7 @@ function UploadPanel({ onSaved }) {
         <div className="mt-4 space-y-3 text-sm">
           {preview.rows != null && (
             <div className="rounded-lg bg-canvas p-3 leading-7">
-              گزارش <b>{preview.as_of}</b>: <b>{fa(preview.rows)}</b> ردیف دارای حجم — سفارش قطعی (PI issued): <b>{fa(preview.firm.deals)}</b> ردیف / <b>{fa(preview.firm.tons, 1)}</b> تن؛
+              گزارش <b>{preview.as_of}</b>: <b>{fa(preview.rows)}</b> ردیف دارای حجم — سفارش قطعی (PI issued و دارای پرداخت): <b>{fa(preview.firm.deals)}</b> ردیف / <b>{fa(preview.firm.tons, 1)}</b> تن؛ خارج از محاسبات (PI بدون پرداخت): <b>{fa(preview.excluded_unpaid?.deals ?? 0)}</b> ردیف / {fa(preview.excluded_unpaid?.tons ?? 0, 1)} تن؛
               پیشنهاد (Just quoted): <b>{fa(preview.quote.deals)}</b> / {fa(preview.quote.tons, 1)} تن؛ وضعیت نامشخص: {fa(preview.unknown.deals)}.
               {preview.skipped_empty > 0 && <span className="text-text-muted"> ({fa(preview.skipped_empty)} ردیف خالی/بدون حجم نادیده گرفته شد.)</span>}
               {preview.will_replace && <span className="text-warning"> ⚠ جایگزین گزارش قبلی همین تاریخ ({fa(preview.will_replace.rows)} ردیف) می‌شود.</span>}
@@ -183,7 +183,7 @@ export default function ReportsClient() {
             <Kpi label="۳۰ روز اخیر" value={`${fa(w30.last.tons)} تن`} sub={`قبلش ${fa(w30.prev.tons)} تن`} delta={w30.tons_pct} />
             <Kpi label="میانگین وزنی قیمت" value={price(s.firm_totals.avg_price)} sub={s.price.fob_avg != null ? `FOB/FCA ${price(s.price.fob_avg)} (${s.price.fob_vs_ref_pct > 0 ? "+" : ""}${fa(s.price.fob_vs_ref_pct, 1)}٪ از مرجع ${s.ref_price})` : `مرجع ${s.ref_price} FOB`} />
             <Kpi label="پایپ‌لاین (Just quoted)" value={`${fa(s.pipeline.tons)} تن`} sub={`${fa(s.pipeline.deals)} پیشنهاد · ${fa(s.pipeline.stale_over_45d.deals)} مانده بیش از ۴۵ روز`} />
-            <Kpi label="منتظر پرداخت (Yet to pay)" value={`${fa(s.receivables.unpaid_tons)} تن`} sub={`${fa(s.receivables.unpaid_deals)} سفارش · ${usd(s.receivables.unpaid_usd)}`} tone={s.receivables.unpaid_deals ? "text-warning" : undefined} />
+            <Kpi label="خارج از محاسبات (PI بدون پرداخت)" value={`${fa(s.payments.excluded.tons)} تن`} sub={`${fa(s.payments.excluded.deals)} سفارش · فقط سفارش‌های دارای پرداخت قطعی‌اند`} />
           </div>
 
           <section className="card p-5">
@@ -254,7 +254,7 @@ export default function ReportsClient() {
               { label: "سهم", render: (r) => `${fa(r.share_tons, 1)}٪` },
               { label: "سفارش", render: (r) => fa(r.deals) },
             ]} />
-            <Table title="سن بدهی پرداخت‌نشده (از تاریخ PI)" rows={s.receivables.aging} note={`پرداخت‌شده ${fa(s.receivables.paid_tons)} تن · پیش‌پرداخت‌گرفته ${fa(s.receivables.partial_tons)} تن · وضعیت نامشخص ${fa(s.receivables.unknown_tons)} تن`} cols={[
+            <Table title="وضعیت پرداخت (فقط سفارش‌های دارای پرداخت در محاسبات‌اند)" rows={s.payments.rows} note={`تسویه‌شده ${fa(s.payments.paid_tons)} تن · پیش‌پرداخت‌گرفته ${fa(s.payments.partial_tons)} تن؛ PI بدون پرداخت (Yet to pay یا خالی) در هیچ محاسبه‌ای نیست`} cols={[
               { label: "بازه", render: (r) => r.label }, { label: "سفارش", render: (r) => fa(r.deals) },
               { label: "تن", render: (r) => fa(r.tons, 1) }, { label: "دلار", render: (r) => usd(r.revenue_usd) },
             ]} />

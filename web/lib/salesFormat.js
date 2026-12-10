@@ -123,6 +123,14 @@ export function normalizePayment(v) {
   return "unknown";
 }
 
+// قاعده‌ی پلتفرم (به‌درخواست کاربر، ۲۰۲۶-۱۲-۰۹): ثبت و حسابداری قرارداد دیگر کار پلتفرم نیست؛ فقط سفارش‌هایی که
+// پرداخت داشته‌اند (تسویه‌شده «Done» یا پیش‌پرداخت‌گرفته) «قطعی» هستند و در محاسبات می‌آیند. PI صادرشده‌ی بدون پرداخت
+// («Yet to pay» یا خالی) stage="firm_unpaid" می‌شود و در هیچ محاسبه‌ای (جمع، روند، قیمت، کشور، مشتری، قرارداد) نیست.
+export const PAID_STATUSES = ["paid", "partial"];
+export function applyPaidRule(rows) {
+  return (rows || []).map((r) => (r.stage === "firm" && !PAID_STATUSES.includes(r.payment_status) ? { ...r, stage: "firm_unpaid" } : r));
+}
+
 export function extractIncoterm(v) {
   const m = String(v ?? "").toUpperCase().match(/\b(FCA|FOB|CIF|CFR|CPT|DAP|DDP|EXW)\b/);
   return m ? m[1] : "";

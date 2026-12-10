@@ -156,7 +156,7 @@ assert.equal(R.readScores().find((r) => r.kind === "version" && r.forecaster ===
 // ------------------------------------------------------------------ منبع محرمانه: فروش داخلی (ایران)
 F.ensureRound("2026-09", { now: t("2026-09-02T07:00:00Z") });
 const qi = "2026-09:iran_food_fob";
-const firm = (extra) => ({ stage: "firm", grade: "خوراکی", incoterm: "FOB", currency: "USD", buyer: "راز", country: "عراق", ...extra });
+const firm = (extra) => ({ stage: "firm", payment_status: "paid", grade: "خوراکی", incoterm: "FOB", currency: "USD", buyer: "راز", country: "عراق", ...extra });
 Sales.saveSalesSnapshot({ asOf: "2026-09-08", rows: [firm({ tons: 200, price: 245, date: "2026-09-03" }), firm({ tons: 50, price: 100, date: "2026-09-04", stage: "quote" })] });
 Sales.saveSalesSnapshot({ asOf: "2026-11-10", rows: [
   firm({ tons: 100, price: 240, date: "2026-10-12" }),

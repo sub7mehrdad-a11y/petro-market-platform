@@ -132,8 +132,10 @@ store.saveSalesSnapshot({ asOf: "2026-10-28", rows: (await parseSalesXlsx(snap1F
 const snap2File = await makeFile([
   R({ "File NO": 1, Company: "Alpha Trading", "Final destination": "Iraq", "PI date": new Date(Date.UTC(2026, 9, 5)), "Proposal offer": "PI issued", Grade: "Food", "Order volume(mt)": 25, "Net price(per ton)": 260, "Delivery terms": "FCA(SHZ)", "payment Status": "Done" }),
   R({ "File NO": 2, Company: "Beta Co", "Final destination": "Armenia", "PI date": new Date(Date.UTC(2026, 9, 12)), "Proposal offer": "PI issued", Grade: "Food", "Order volume(mt)": 30, "Net price(per ton)": 245, "Delivery terms": "FOB", "payment Status": "Done", Plant: "MHD" }),
-  R({ "File NO": 3, Company: "Gamma LLC", "Final destination": "Uzbekistan", "PI date": new Date(Date.UTC(2026, 8, 1)), "Proposal offer": "PI issued", Grade: "Food", "Order volume(mt)": 50, "Net price(per ton)": 255, "Delivery terms": "DAP" }),
-  R({ "File NO": 4, Company: "Delta Inc", "Final destination": "Iraq", "PI date": new Date(Date.UTC(2026, 10, 2)), "Proposal offer": "PI issued", Grade: "Feed", "Order volume(mt)": 20, "Net price(per ton)": 200, "Delivery terms": "FCA(MHD)", "payment Status": "Yet to pay", Plant: "MHD" }),
+  R({ "File NO": 3, Company: "Gamma LLC", "Final destination": "Uzbekistan", "PI date": new Date(Date.UTC(2026, 8, 1)), "Proposal offer": "PI issued", Grade: "Food", "Order volume(mt)": 50, "Net price(per ton)": 255, "Delivery terms": "DAP", "payment Status": "Prepayment received" }),
+  R({ "File NO": 4, Company: "Delta Inc", "Final destination": "Iraq", "PI date": new Date(Date.UTC(2026, 10, 2)), "Proposal offer": "PI issued", Grade: "Feed", "Order volume(mt)": 20, "Net price(per ton)": 200, "Delivery terms": "FCA(MHD)", "payment Status": "Done", Plant: "MHD" }),
+  R({ "File NO": 6, Company: "Zeta Ltd", "Final destination": "Jordan", "PI date": new Date(Date.UTC(2026, 10, 3)), "Proposal offer": "PI issued", Grade: "Food", "Order volume(mt)": 15, "Net price(per ton)": 250, "Delivery terms": "FOB", "payment Status": "Yet to pay" }),
+  R({ "File NO": 7, Company: "Eta Ltd", "Final destination": "Jordan", "PI date": new Date(Date.UTC(2026, 10, 3)), "Proposal offer": "PI issued", Grade: "Food", "Order volume(mt)": 12, "Net price(per ton)": 250, "Delivery terms": "FOB" }),
   R({ Company: "Eps Ltd", "Final destination": "Jordan", "PI date": new Date(Date.UTC(2026, 8, 10)), "Proposal offer": "Just quoted", Grade: "Food", "Order volume(mt)": 10, "Net price(per ton)": 260, "Delivery terms": "DAP" }),
 ]);
 const parsed2 = await parseSalesXlsx(snap2File);
@@ -160,10 +162,16 @@ assert.equal(s.weekly[s.weekly.length - 1].tons, 20);
 assert.equal(s.window30.last.tons, 50);
 assert.equal(s.window30.prev.tons, 25);
 assert.equal(s.window30.tons_pct, 100);
-assert.equal(s.receivables.unpaid_tons, 20);
-assert.equal(s.receivables.aging[0].deals, 1, "بدهی تا ۳۰ روز");
-assert.equal(s.since_last.new_firm.deals, 2, "سفارش 3 (تبدیل پیشنهاد) و 4 جدید");
-assert.equal(s.since_last.new_firm.tons, 70);
+// قاعده‌ی پرداخت‌دار: PI بدون پرداخت («Yet to pay» و خالی) هیچ‌جای محاسبات نیست و فقط شمارش شفاف می‌شود
+assert.deepEqual(s.payments.excluded, { deals: 2, tons: 27, usd: 6750 });
+assert.equal(s.payments.paid_tons, 75);
+assert.equal(s.payments.partial_tons, 50);
+assert.equal(s.quality.firm_unpaid_excluded, 2);
+assert.ok(!s.alerts.some((a) => /Yet to pay/.test(a.text)), "هشدار بدهی پرداخت‌نشده دیگر وجود ندارد");
+assert.ok(!s.by_country.some((c) => c.key === "اردن"), "کشور فقط‌دارای PI بدون پرداخت در محاسبات نیست");
+assert.equal(s.concentration.buyer_count, 4, "مشتری بدون پرداخت شمرده نمی‌شود");
+assert.equal(s.since_last.new_firm.deals, 3, "سفارش 1 (با پرداخت قطعی شد)، 3 (تبدیل پیشنهاد) و 4 جدید");
+assert.equal(s.since_last.new_firm.tons, 95);
 assert.equal(s.since_last.newly_paid.deals, 1);
 assert.ok(s.alerts.some((a) => /زیر قیمت مرجع/.test(a.text)), "فروش FCA با ۲۰۰ دلار زیر مرجع");
 assert.ok(s.alerts.some((a) => /Just quoted/.test(a.text)), "پیشنهاد بیش از ۴۵ روز مانده");

@@ -24,11 +24,11 @@ assert.equal(L.customerKeyOf("Limited Liability Company «RBS»"), L.customerKey
 assert.notEqual(L.customerKeyOf("Beta Co"), L.customerKeyOf("Gamma"));
 
 // --- عکس گزارش فروش ساختگی ---
-const row = (o) => ({ stage: "firm", currency: "USD", incoterm: "FCA", payment_status: "unknown", payment_terms: "100%Cash in advance", tons: 0, price: null, amount: null, ...o });
+const row = (o) => ({ stage: "firm", currency: "USD", incoterm: "FCA", payment_status: "partial", payment_terms: "100%Cash in advance", tons: 0, price: null, amount: null, ...o });
 const rows = [
   row({ file_no: "1", doc_no: "P1", buyer: "Alpha Trading LLC", country: "عراق", date: "2026-09-01", tons: 100, price: 250, amount: 25000, payment_status: "paid" }),
-  row({ file_no: "2", doc_no: "P2", buyer: "ALPHA TRADING", country: "عراق", date: "2026-10-01", tons: 40, price: 260, amount: 10400, payment_status: "unpaid" }),
-  row({ file_no: "3", doc_no: "P3", buyer: "Beta Co", country: "ارمنستان", date: "2026-10-20", tons: 20, price: 250, amount: 5000, payment_status: "unpaid", payment_terms: "Credit" }),
+  row({ file_no: "2", doc_no: "P2", buyer: "ALPHA TRADING", country: "عراق", date: "2026-10-01", tons: 40, price: 260, amount: 10400, payment_status: "partial" }),
+  row({ file_no: "3", doc_no: "P3", buyer: "Beta Co", country: "ارمنستان", date: "2026-10-20", tons: 20, price: 250, amount: 5000, payment_status: "partial", payment_terms: "Credit" }),
   row({ file_no: "4", doc_no: "P4", buyer: "Gamma", country: "روسیه", date: "2026-10-25", tons: 10 }), // بدون قیمت/مبلغ
   row({ file_no: "5", doc_no: "P5", buyer: "Delta", country: "امارات", date: "2026-10-26", tons: 5, price: 200, amount: 1000, currency: "EUR" }),
   row({ stage: "quote", file_no: "9", buyer: "Quote Only", country: "اردن", date: "2026-10-01", tons: 50, price: 250, amount: 12500 }),

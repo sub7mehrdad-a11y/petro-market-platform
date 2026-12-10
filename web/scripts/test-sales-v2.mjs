@@ -15,7 +15,7 @@ const LS = await import("../lib/salesLedgerStore.js");
 const { buildLoadingList } = await import("../lib/salesLoading.js");
 const SC = await import("../lib/salesCountry.js");
 
-const row = (o) => ({ row: 0, source: "sheet", file_no: null, doc_no: null, date: "2026-10-01", stage: "firm", buyer: "X", contact: null, country: "روسیه", grade: "Food grade", tons: 25, price: 250, currency: "USD", amount: 6250, incoterm: "FCA", delivery_terms: "FCA", plant: "Shiraz", port: null, payment_terms: "100% advance", payment_status: "unpaid", production_done: false, loaded: false, ...o });
+const row = (o) => ({ row: 0, source: "sheet", file_no: null, doc_no: null, date: "2026-10-01", stage: "firm", buyer: "X", contact: null, country: "روسیه", grade: "Food grade", tons: 25, price: 250, currency: "USD", amount: 6250, incoterm: "FCA", delivery_terms: "FCA", plant: "Shiraz", port: null, payment_terms: "100% advance", payment_status: "partial", production_done: false, loaded: false, ...o });
 const rows = [
   row({ file_no: "F-1", buyer: "Alpha LLC", tons: 100, price: 240, amount: 24000, date: "2026-09-01" }),
   row({ file_no: "F-2", buyer: "Beta Co", country: "عراق", tons: 50, price: 260, amount: 13000, date: "2026-09-10", payment_status: "paid" }),

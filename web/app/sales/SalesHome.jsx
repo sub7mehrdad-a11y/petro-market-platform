@@ -27,7 +27,6 @@ export default function SalesHome() {
 
   const s = data?.summary;
   const w30 = s?.window30;
-  const t = data?.accounts_totals;
   const alerts = [...(data?.contract_alerts || []).map((a) => ({ level: a.level, text: a.text })), ...(s?.alerts || [])];
   const rows = useMemo(() => (countries?.table || []).filter((r) => allCountries || r.has_sales), [countries, allCountries]);
 
@@ -43,8 +42,6 @@ export default function SalesHome() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="text-base font-bold text-text">ورود به قراردادها و حسابداری ←</div>
           <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-text-muted">
-            {t && <span>مانده‌ی دریافتنی <b className="text-text">{usd(t.outstanding)}</b></span>}
-            {t && t.overdue > 0 && <span>سررسیدگذشته <b className="text-danger">{usd(t.overdue)}</b></span>}
             {loading && <span>در صف بارگیری <b className="text-text">{fa(loading.totals.queued_tons, 0)} تن</b></span>}
             {data?.platform_contracts && <span>{fa(data.platform_contracts.active)} قرارداد ثبت‌شده در پلتفرم</span>}
           </div>
@@ -61,16 +58,8 @@ export default function SalesHome() {
               <Kpi label="۳۰ روز اخیر" value={`${fa(w30.last.tons)} تن`} sub={`قبلش ${fa(w30.prev.tons)} تن`} delta={w30.tons_pct} />
               <Kpi label="میانگین وزنی قیمت" value={price(s.firm_totals.avg_price)} sub={s.price.fob_avg != null ? `FOB/FCA ${price(s.price.fob_avg)}` : `مرجع ${s.ref_price} FOB`} />
               <Kpi label="پایپ‌لاین (پیشنهادهای باز)" value={`${fa(s.pipeline.tons)} تن`} sub={`${fa(s.pipeline.deals)} پیشنهاد`} />
-              <Kpi label="منتظر پرداخت" value={`${fa(s.receivables.unpaid_tons)} تن`} sub={`${fa(s.receivables.unpaid_deals)} سفارش · ${usd(s.receivables.unpaid_usd)}`} tone={s.receivables.unpaid_deals ? "text-warning" : undefined} />
+              <Kpi label="خارج از محاسبات (PI بدون پرداخت)" value={`${fa(s.payments.excluded.tons)} تن`} sub={`${fa(s.payments.excluded.deals)} سفارش · فقط سفارش‌های دارای پرداخت قطعی‌اند`} />
             </div>
-            {t && (
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                <Kpi label="دریافت‌شده" value={usd(t.collected)} sub={`${fa(t.collection_pct, 1)}٪ از ${usd(t.invoiced)}`} />
-                <Kpi label="مانده‌ی دریافتنی" value={usd(t.outstanding)} sub={`${fa(t.contracts)} قرارداد`} tone={t.outstanding ? "text-warning" : undefined} />
-                <Kpi label="سررسیدگذشته" value={usd(t.overdue)} sub={`${fa(t.overdue_contracts)} قرارداد`} tone={t.overdue ? "text-danger" : undefined} />
-                <Kpi label="دریافتی ۳۰ روز اخیر" value={usd(t.collected_last_30d)} />
-              </div>
-            )}
           </section>
 
           <section className="card p-5">

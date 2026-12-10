@@ -115,22 +115,18 @@ export function summarizeSales(snapshots, opts = {}) {
   const belowRefRecent = fobRows.filter((r) => r.date && r.date > addDays(asOf, -30) && r.price < ref * 0.9);
 
   // ---- پرداخت و سن بدهی
-  const unpaid = firm.filter((r) => r.payment_status === "unpaid");
-  const aged = (min, max) => unpaid.filter((r) => r.date && daysBetween(r.date, asOf) >= min && daysBetween(r.date, asOf) < max);
-  const receivables = {
-    unpaid_tons: round(sum(unpaid, (r) => r.tons), 1),
-    unpaid_usd: round(sum(unpaid.filter((r) => r.currency === "USD" && r.amount != null), (r) => r.amount)),
-    unpaid_deals: unpaid.length,
+  // فقط سفارش‌های دارای پرداخت «قطعی»‌اند (applyPaidRule)؛ PI بدون پرداخت (firm_unpaid) از همه‌ی محاسبات خارج است و اینجا فقط شمارش شفاف می‌شود.
+  const excludedUnpaid = rows.filter((r) => r.stage === "firm_unpaid");
+  const payments = {
+    rows: [
+      { label: "تسویه‌شده (Done)", ...agg(firm.filter((r) => r.payment_status === "paid")) },
+      { label: "پیش‌پرداخت‌گرفته", ...agg(firm.filter((r) => r.payment_status === "partial")) },
+      { label: "خارج از محاسبات (PI بدون پرداخت)", ...agg(excludedUnpaid) },
+    ],
     paid_tons: round(sum(firm.filter((r) => r.payment_status === "paid"), (r) => r.tons), 1),
     partial_tons: round(sum(firm.filter((r) => r.payment_status === "partial"), (r) => r.tons), 1),
-    unknown_tons: round(sum(firm.filter((r) => r.payment_status === "unknown"), (r) => r.tons), 1),
-    aging: [
-      { label: "تا ۳۰ روز", ...agg(aged(0, 31)) },
-      { label: "۳۱ تا ۶۰ روز", ...agg(aged(31, 61)) },
-      { label: "بیش از ۶۰ روز", ...agg(aged(61, 100000)) },
-    ],
+    excluded: { deals: excludedUnpaid.length, tons: round(sum(excludedUnpaid, (r) => r.tons), 1), usd: round(sum(excludedUnpaid.filter((r) => r.currency === "USD" && r.amount != null), (r) => r.amount)) },
   };
-  const unpaidOver30 = aged(31, 100000);
 
   // ---- تولید/بارگیری (سفارش قطعی)
   const production = {
@@ -181,9 +177,6 @@ export function summarizeSales(snapshots, opts = {}) {
   if (belowRefRecent.length) {
     alerts.push({ level: "warn", text: `${belowRefRecent.length} سفارش FOB/FCA در ۳۰ روز اخیر بیش از ۱۰٪ زیر قیمت مرجع ${ref} دلار بسته شده است.` });
   }
-  if (unpaidOver30.length) {
-    alerts.push({ level: "warn", text: `${unpaidOver30.length} سفارش بیش از ۳۰ روز از PI گذشته و هنوز «Yet to pay» است (${round(sum(unpaidOver30, (r) => r.tons), 1)} تن).` });
-  }
   if (top1 != null && top1 >= 40 && buyers.length > 1) alerts.push({ level: "warn", text: `بزرگ‌ترین مشتری ${top1}٪ تناژ سفارش‌ها را دارد (ریسک تمرکز).` });
   if (byCountry[0] && byCountry[0].share_tons >= 60 && byCountry.length > 1) {
     alerts.push({ level: "warn", text: `${byCountry[0].share_tons}٪ تناژ فقط به ${byCountry[0].key} رفته است (وابستگی به یک بازار).` });
@@ -211,8 +204,8 @@ export function summarizeSales(snapshots, opts = {}) {
     buyers: buyers.slice(0, 15),
     concentration: { top1_share: top1, top3_share: top3, hhi, buyer_count: buyers.length },
     price: { fob_avg: fobAvg, fob_vs_ref_pct: fobAvg ? round(((fobAvg - ref) / ref) * 100, 1) : null, below_ref_recent: belowRefRecent.length },
-    receivables, production, pipeline, since_last: sinceLast, alignment, alerts,
-    quality: { rows: rows.length, firm: firm.length, quote: quotes.length, unknown: unknown.length, firm_no_price: noPrice, firm_no_date: noDate },
+    payments, production, pipeline, since_last: sinceLast, alignment, alerts,
+    quality: { rows: rows.length, firm: firm.length, firm_unpaid_excluded: excludedUnpaid.length, quote: quotes.length, unknown: unknown.length, firm_no_price: noPrice, firm_no_date: noDate },
   };
 }
 
@@ -220,7 +213,7 @@ export function summarizeSales(snapshots, opts = {}) {
 export function salesContextForBrain(s) {
   if (!s || s.empty) return null;
   const L = [];
-  L.push(`تاریخ گزارش: ${s.as_of}. «سفارش قطعی» یعنی PI صادرشده؛ «پیشنهاد» یعنی Just quoted و هنوز سفارش نیست. قیمت مرجع ${s.ref_price} دلار FOB.`);
+  L.push(`تاریخ گزارش: ${s.as_of}. «سفارش قطعی» یعنی PI صادرشده که پرداخت داشته است (تسویه یا پیش‌پرداخت)؛ «پیشنهاد» یعنی Just quoted و هنوز سفارش نیست. قیمت مرجع ${s.ref_price} دلار FOB.`);
   L.push(`سفارش قطعی از ابتدای سال: ${s.firm_totals.tons} تن، ${s.firm_totals.revenue_usd} دلار، میانگین وزنی قیمت ${s.firm_totals.avg_price}، ${s.firm_totals.deals} سفارش، ${s.firm_totals.countries} کشور، ${s.firm_totals.buyers} مشتری.`);
   L.push(`۳۰ روز اخیر: ${s.window30.last.tons} تن (${s.window30.last.deals} سفارش، قیمت ${s.window30.last.avg_price ?? "—"}) در برابر ۳۰ روز قبل از آن ${s.window30.prev.tons} تن (${s.window30.prev.deals} سفارش، قیمت ${s.window30.prev.avg_price ?? "—"}).`);
   L.push("هفته‌های اخیر (هفته | تن | دلار | قیمت | سفارش):");
@@ -230,7 +223,7 @@ export function salesContextForBrain(s) {
   L.push("به تفکیک شرایط تحویل: " + s.by_incoterm.map((g) => `${g.key} ${g.tons} تن`).join("؛ "));
   L.push(`تمرکز مشتری (بدون نام): بزرگ‌ترین ${s.concentration.top1_share}٪، سه مشتری برتر ${s.concentration.top3_share}٪، HHI ${s.concentration.hhi}.`);
   if (s.price.fob_avg != null) L.push(`میانگین وزنی قیمت FOB/FCA/EXW: ${s.price.fob_avg} (${s.price.fob_vs_ref_pct}٪ نسبت به مرجع).`);
-  L.push(`پرداخت: منتظر پرداخت ${s.receivables.unpaid_tons} تن (${s.receivables.unpaid_deals} سفارش، ${s.receivables.unpaid_usd} دلار)؛ پرداخت‌شده ${s.receivables.paid_tons} تن؛ سن بدهی: ` + s.receivables.aging.map((a) => `${a.label} ${a.deals} سفارش/${a.tons} تن`).join("، ") + ".");
+  L.push(`پرداخت: همه‌ی سفارش‌های قطعی پرداخت داشته‌اند (تسویه‌شده ${s.payments.paid_tons} تن، پیش‌پرداخت‌گرفته ${s.payments.partial_tons} تن)؛ ${s.payments.excluded.deals} سفارش PI بدون پرداخت (${s.payments.excluded.tons} تن) از محاسبات خارج است.`);
   L.push(`تولید/بارگیری: تولیدشده ${s.production.produced_tons} از ${s.production.firm_tons} تن؛ بارگیری‌شده ${s.production.loaded_tons} تن.`);
   L.push(`پیشنهادهای باز: ${s.pipeline.tons} تن در ${s.pipeline.deals} پیشنهاد؛ بالای ۴۵ روز مانده ${s.pipeline.stale_over_45d.deals} پیشنهاد/${s.pipeline.stale_over_45d.tons} تن. کشورها: ` + s.pipeline.by_country.map((c) => `${c.key} ${c.tons}`).join("، ") + ".");
   if (s.alignment) {
