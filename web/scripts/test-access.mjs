@@ -32,6 +32,13 @@ assert.ok(redirected(call("/brain/learning", team)));
 assert.ok(redirected(call("/brain/skill", team)));
 assert.equal(call("/api/brain/backtest", team).status, 403);
 assert.equal(call("/api/brain/ai-health", team).status, 403);
+// گزارش‌های محرمانه‌ی آرشیو: فقط بازرگانی (حتی مدیر مشاهده‌گر نه)
+assert.equal(call("/api/private-reports").status, 401);
+assert.ok(redirected(call("/private-reports/pr-abc123", viewer)));
+assert.equal(call("/api/private-reports", viewer).status, 403);
+assert.equal(call("/api/private-reports/pr-abc123", viewer).status, 403);
+assert.equal(call("/api/private-reports", team).status, 200);
+assert.equal(call("/private-reports/pr-abc123", team).status, 200);
 // مدیر مغز
 assert.equal(call("/brain/learning", owner).status, 200);
 assert.equal(call("/api/brain/backtest", owner).status, 200);

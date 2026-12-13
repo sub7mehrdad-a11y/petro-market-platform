@@ -22,7 +22,8 @@ const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/auth/logout"];
 
 // مسیرهایی که فقط نقش «بازرگانی» بهشون دسترسی داره — نقش «مشاهده‌گر»
 // (مثلاً مدیران) حتی با لاگین معتبر هم از این‌ها رد می‌شه.
-const COMMERCIAL_ONLY_PREFIXES = ["/outreach", "/api/outreach", "/sales", "/api/sales", "/brain", "/api/brain"];
+// /private-reports: گزارش‌های محرمانه‌ی آرشیو (اعداد فروش/هزینه) — مثل خود فروش فقط بازرگانی.
+const COMMERCIAL_ONLY_PREFIXES = ["/outreach", "/api/outreach", "/sales", "/api/sales", "/brain", "/api/brain", "/private-reports", "/api/private-reports"];
 
 // بخش‌های «آموزش مغز» (مهارت‌سنجی، یادگیری، پیش‌بینی، بازبینی، حافظه) فقط برای مدیر مغز (BRAIN_ADMINS؛ پیش‌فرض «admin»).
 // همکاران بازرگانی فقط «مغز پلتفرم» (/ask) و «تحلیل فروش» را می‌بینند.

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { sourceDateFa, gregorianFa, jalaliFa } from "@/lib/dateFormat";
+import PrivateReportsSection from "../components/PrivateReportsSection";
 
 const COUNTRIES = ["ایران", "برزیل", "ترکیه", "چین", "هند", "کنیا", "اردن", "عراق", "سایر"];
 const PRODUCTS = ["جوش شیرین", "روغن حرارتی سنتزی", "سود پرک", "آمونیوم سولفات", "سایر"];
@@ -85,6 +86,7 @@ export default function ArchivePage() {
 
   return (
     <div className="space-y-8">
+      <PrivateReportsSection />
       <section className="card p-5">
         <h1 className="text-xl font-bold mb-4">آپلود گزارش بازار</h1>
         <form onSubmit={handleUpload} className="grid gap-3 sm:grid-cols-2">
