@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  getCountries, getCountrySummary, getCountryProfile, getTradeMapForCountry, getImportSuppliers,
+  getCountries, getCountrySummary, getCountryProfile, getMarketAnalysis, getTradeMapForCountry, getImportSuppliers,
   getIranExports, getIranExportToCountry, getPerCapitaConsumption, getCompetitorForCountry,
   getMarketShareHistory, getUnionsForCountry, getCountryPopulation,
 } from "@/lib/data";
@@ -15,6 +15,7 @@ import PrintButton from "../../components/PrintButton";
 import InteractiveMapFrame from "../../components/InteractiveMapFrame";
 import CountryStatStrip from "../../components/CountryStatStrip";
 import CountryEconomicProfile from "../../components/CountryEconomicProfile";
+import MarketAnalysisCard from "../../components/MarketAnalysisCard";
 import SupplierBreakdown from "../../components/SupplierBreakdown";
 import MarketShareTrend from "../../components/MarketShareTrend";
 import ExportTrend from "../../components/ExportTrend";
@@ -214,6 +215,7 @@ export default async function CountryPage({ params }) {
       )}
 
       <CountryEconomicProfile profile={econProfile} />
+      <MarketAnalysisCard data={getMarketAnalysis(country)} />
 
       {unions.length > 0 && (
         <section className="card p-5">

@@ -111,6 +111,9 @@ china_watch = first_list(load("china_watch_log.json", []))
 iran_exports = load("iran_exports.json", {})
 per_capita = load("per_capita_consumption.json", {})
 exh_reports = load("exhibition_reports.json", [])
+# تحلیل جامع بازار صادرات (فقط بخش‌های غیرمحرمانه؛ scripts/ingest_market_analysis.py). نبودنش رفتار قبلی را نگه می‌دارد.
+_ma = load("market_analysis.json", {}) or {}
+market_analysis = _ma.get("countries", {})
 _manifest = os.path.join(BASE, "reports", "manifest.json")
 reports_manifest = json.load(open(_manifest, encoding="utf-8")) if os.path.exists(_manifest) else []
 
@@ -118,7 +121,7 @@ TODAY = datetime.date.fromisoformat(os.environ["BRAIN_TODAY"]) if os.environ.get
 
 # نسخه‌ی روش ساخت خلاصه‌ی جامع. هر وقت منطق امتیاز/برچسب عوض شد بالا ببر: توصیه‌ی هفته‌ای که با نسخه‌ی قدیمی ساخته شده
 # (brain_briefing.py) بدون انتظار برای ۶ روز، با اولین اجرای بعدی دوباره ساخته می‌شود.
-DIGEST_VERSION = "s1-2026-11-06"
+DIGEST_VERSION = "s2-2026-12-13"
 
 
 # ---------------------------------------------------------------- پرونده‌ی بازار (اصلاح ۸)
@@ -244,6 +247,16 @@ def score_country(country, prof):
     notes["market_size"] = f"واردات حدود {fmt(tons)} تن ({tsrc})" if tons else "حجم واردات نامشخص"
     if not tons:
         gaps.append("حجم واردات")
+    # تحلیل جامع بازار صادرات: بازار بزرگ به‌تنهایی پتانسیل ایران نیست (برزیل/هند: چین ارزان‌تر و مسیر پرریسک)؛ بخشی از
+    # امتیاز اندازه از «پتانسیل قابل‌جذب برای ایران» (جریان فعلی + سهم قابل‌جذب از رقبا × دسترسی) می‌آید.
+    ma = market_analysis.get(country) or {}
+    mcfg = cfg.get("market_analysis") or {}
+    ip = ma.get("iran_potential_t")
+    if mcfg and tons and ip is not None:
+        size_iran = log_scale(ip, mcfg["iran_potential_log_min_tons"], mcfg["iran_potential_log_max_tons"])
+        bw = mcfg["blend_iran_potential"]
+        comp["market_size"] = (1 - bw) * comp["market_size"] + bw * size_iran
+        notes["market_size"] += f"؛ پتانسیل قابل‌جذب ایران ≈ {fmt(ip)} تن (تحلیل جامع بازار صادرات)"
 
     # اصلاح ۴: ارزش واحد واردات سطح قیمت CIF-محور مقصد را نشان می‌دهد، نه قیمت فوب؛ عدد دور از همتاها «مشکوک» و خنثی می‌شود
     uv = imp.get("unit_value_usd")
@@ -288,6 +301,15 @@ def score_country(country, prof):
         neutral.add("proximity")
     elif "هوایی" in (ksrc or ""):
         flags.append("distance_estimated")
+    acc = ma.get("access") or {}
+    if mcfg and acc.get("factor") is not None:
+        comp["proximity"] = comp["proximity"] * acc["factor"] if km is not None else acc["factor"] * 0.3
+        notes["proximity"] += f"؛ ضریب دسترسی مسیر {acc['factor']:g} ({acc.get('basis')}؛ برآورد از نوع مسیر)"
+        neutral.discard("proximity")
+    blocked = ma.get("status") == "blocked"
+    if blocked:
+        flags.append("blocked")
+        notes["proximity"] += f"؛ بازار مسدود: {ma.get('blocked_reason') or 'ممنوعیت'}"
 
     g = imp.get("growth_qty_5y_pct")
     gc = cfg["growth"]
@@ -310,6 +332,8 @@ def score_country(country, prof):
         flags.append("from_competitor_doc")
 
     total = sum(comp[k] * w[k] for k in w) * 100
+    if blocked:
+        total = 0.0  # بازار بسته است (مثل امارات): در رتبه‌بندی فرصت نیست
     return round(total, 1), comp, notes, {"tons": tons, "km": km, "unit_value": uv, "shares": shares, "flags": flags, "gaps": gaps, "neutral": neutral}
 
 
@@ -324,6 +348,7 @@ WEAK = {
 FLAG_FA = {
     "unit_value_suspect": "ارزش واحد مشکوک", "shares_from_text": "سهم از متن پرونده", "distance_estimated": "فاصله برآوردی هوایی",
     "dual_role": "بازار و رقیب هم‌زمان", "from_competitor_doc": "پرونده از سند رقیب (بدون پروفایل کشور)",
+    "blocked": "مسدود (ممنوعیت تجاری/مانع سیاسی؛ امتیاز صفر)",
 }
 
 
@@ -599,6 +624,43 @@ def legend_section():
     ]
 
 
+def market_analysis_section():
+    """بخش ۱۰: تحلیل جامع بازار صادرات (سطح بازار؛ بدون فروش/هزینه‌ی شرکت). فقط اگر data/market_analysis.json باشد."""
+    if not market_analysis:
+        return []
+    L = ["", "## ۱۰. تحلیل جامع بازار صادرات (تحقیق و توسعه، آذر ۱۴۰۵)"]
+    L.append(f"- منبع: {_ma.get('source')}. دوره‌ها: {_ma.get('periods')}. اعداد فروش، قیمت فروش و هزینه‌ی شرکت در این خلاصه نیست (محرمانه).")
+    for f in _ma.get("findings", []):
+        L.append(f"- یافته: {f}")
+    L.append("- جدول کشورها (واردات | جریان ایران | پتانسیل واردات از ایران | ضریب دسترسی | هرفیندال | بازار خوراکی/دامی/صنعتی/خرده‌فروشی | نیاز دارویی | وضعیت):")
+    order = sorted(market_analysis.items(), key=lambda kv: -(kv[1].get("iran_potential_t") or 0))
+    for name, v in order:
+        gm = v.get("grade_market_t") or {}
+        acc = v.get("access") or {}
+        parts = [
+            f"واردات {fmt(v.get('total_imports_t'))} تن",
+            f"جریان ایران {fmt(v.get('iran_flow_t'))}",
+            f"پتانسیل از ایران {fmt(v.get('iran_potential_t'))}",
+            f"دسترسی {acc['factor']:g}" if acc.get("factor") is not None else "دسترسی نامشخص",
+            f"هرفیندال {fmt(v.get('supplier_hhi'))}",
+            "گرید " + "/".join(fmt(gm.get(k)) for k in ("food", "feed", "industrial", "retail")),
+            f"دارویی {fmt(v.get('pharma_need_t'))}",
+        ]
+        shelf = v.get("retail_shelf_usd_per_kg")
+        if shelf:
+            parts.append("قفسه " + "–".join(f"{x:g}" for x in shelf) + " دلار/کیلو")
+        if v.get("market_price_usd_t") is not None:
+            parts.append(f"قیمت بازار {fmt(v['market_price_usd_t'])}، انتقال {fmt(v.get('transport_usd_t'))} دلار/تن")
+        if v.get("status") == "blocked":
+            parts.append(f"مسدود: {v.get('blocked_reason')}")
+        elif v.get("group"):
+            parts.append(f"گروه {v['group']} ({v.get('strategy')})")
+        if v.get("imports_note"):
+            parts.append("توجه: " + v["imports_note"])
+        L.append(f"  - {name}: " + "؛ ".join(parts))
+    return L
+
+
 def build_digest(scored, radar):
     recent = recent_news()
     L = []
@@ -649,6 +711,7 @@ def build_digest(scored, radar):
     L.append(f"- کل شرکت‌ها: {tot_c}؛ ایمیل معرفی ارسال‌شده تا امروز (طبق لاگ مخزن): {len(sent_log)}.")
     top = collections.Counter(c.get("country") for c in companies).most_common(12)
     L.append("- بیشترین شرکت به تفکیک کشور: " + "، ".join(f"{k} {v}" for k, v in top))
+    L += market_analysis_section()
     return "\n".join(L) + "\n"
 
 

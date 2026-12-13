@@ -18,6 +18,7 @@ const LABEL = {
 const FLAG_FA = {
   unit_value_suspect: "ارزش واحد مشکوک", shares_from_text: "سهم از متن پرونده", distance_estimated: "فاصله برآوردی هوایی",
   dual_role: "بازار و رقیب هم‌زمان", from_competitor_doc: "پرونده از سند رقیب (بدون پروفایل کشور)",
+  blocked: "مسدود (ممنوعیت تجاری/مانع سیاسی؛ امتیاز صفر)",
 };
 
 const trunc = (s, n) => {

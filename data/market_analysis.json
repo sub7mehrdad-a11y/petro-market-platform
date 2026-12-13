@@ -1,0 +1,549 @@
+{
+  "_comment": "بخش‌های غیرمحرمانه‌ی «تحلیل جامع بازار صادرات جوش شیرین» (تحقیق و توسعه، آذر ۱۴۰۵). ساخته‌شده با scripts/ingest_market_analysis.py. فروش/قیمت فروش/هزینه/سود/مشتری عمداً نیست (مخزن عمومی است).",
+  "version": "2026-12",
+  "source": "تحلیل جامع بازار صادرات جوش شیرین (گزارش محرمانه‌ی مدیریتی، تحقیق و توسعه‌ی بازار سپهران شیمی، آذر ۱۴۰۵)",
+  "periods": "واردات کشورها ۲۰۲۵؛ جریان ایران: گمرک ایران ده‌ماهه‌ی ۱۴۰۴ سالانه‌شده (×۱۲/۱۰)",
+  "method": {
+    "iran_capture": {
+      "gap_usd_over": 20,
+      "share_if_rival_dearer": 0.35,
+      "share_if_within": 0.1,
+      "share_if_cheaper": 0.0
+    },
+    "access_factor": {
+      "land": 1.0,
+      "rail_multi_or_gulf_risk": 0.7,
+      "sea_long_hormuz_risk": 0.5,
+      "blocked": 0.0
+    },
+    "grade_share_avg_pct": {
+      "food": 32.4,
+      "retail": 23.4,
+      "feed": 16.4,
+      "industrial": 18.4
+    },
+    "industrial_price_factor": 0.8,
+    "dialysis_kg_per_patient_year": 88.6,
+    "hhi_note": "کران پایین؛ تأمین‌کنندگان کوچک پراکنده فرض شده‌اند"
+  },
+  "findings": [
+    "امارات: به‌دلیل ممنوعیت تجارت با ایران از مرداد ۱۴۰۵ بازار بسته است و پتانسیل واردات از ایران صفر گرفته شد؛ تناژ باید به مقصدهای جایگزین (عمان، قطر، کویت، عربستان) منتقل شود.",
+    "برزیل و هند (و کنیا) از بزرگ‌ترین بازارهای واردات‌اند ولی چین/هند ارزان‌ترند و مسیر برای ایران دریایی و پرریسک است؛ بازار بزرگ به‌تنهایی پتانسیل در دسترس ایران نیست.",
+    "پتانسیل واردات از ایران (جریان فعلی + سهم قابل‌جذب از رقبا) در روسیه و عراق با فاصله‌ی زیاد از دیگران در صدر است؛ سپس ازبکستان، افغانستان، عربستان و آذربایجان.",
+    "قاعده‌ی سهم قابل‌جذب از هر رقیب: اگر قیمتش بیش از ۲۰ دلار بالاتر از قیمت رسیده‌ی کالای ایران (CIF) باشد ۳۵٪ حجمش؛ در بازه‌ی ±۲۰ دلار ۱۰٪؛ اگر ارزان‌تر باشد صفر؛ سپس در ضریب دسترسی مسیر (۱ مرز زمینی، ۰٫۷ ریل/چندکشوری/خلیج فارس پرریسک، ۰٫۵ دریایی بلند، ۰ مسدود) ضرب می‌شود.",
+    "تمرکز تأمین‌کنندگان (هرفیندال): روسیه (۷٬۸۷۵)، قزاقستان (۶٬۵۵۱)، عراق (۵٬۴۶۶) و تانزانیا (۶٬۳۶۳) متمرکزند؛ بازار ازبکستان (۱٬۶۱۷)، اردن، کویت و قرقیزستان پراکنده‌اند. ارقام کران پایین‌اند، چون تأمین‌کنندگان کوچک پراکنده فرض شده‌اند.",
+    "در قزاقستان و قرقیزستان قیمت واقعی رقبای فله (حدود ۳۰۵ تا ۳۵۱ دلار) و هزینه‌ی انتقال زیاد، گرید فله را جذاب نمی‌کند؛ میانگین بالای واردات این دو کشور از بسته‌بندی خرده‌فروشی برندهای روسی ناشی است.",
+    "گرید دامی از نظر استاندارد کمتر از خوراکی نیست (هم‌قیمت)؛ گرید صنعتی حدود ۸۰٪ قیمت خوراکی معامله می‌شود و در مقصدهای دور قیمتش جوابگوی انتقال نیست.",
+    "گرید دارویی/دیالیز: نیاز سالانه = بیماران همودیالیز × ۸۸٫۶ کیلوگرم؛ قیمت‌های گمرکی کالای دارویی‌نما از ۱٬۰۰۰ دلار بر تن آغاز می‌شود (چند برابر خوراکی)؛ نیاز از واردات همین کد جدا و با سهم گریدهای دیگر جمع نمی‌شود؛ ورود نیازمند فارماکوپه (EP/USP)، GMP و ثبت محصول در هر کشور است.",
+    "بسته‌بندی خرده‌فروشی: بیشترین ارزش قفسه در عربستان است؛ در روسیه و قزاقستان قیمت قفسه پایین و رقابت برندهای محلی شدید است؛ ارزش قفسه درآمد شرکت نیست."
+  ],
+  "countries": {
+    "عراق": {
+      "total_imports_t": 21000,
+      "iran_flow_t": 13995,
+      "iran_potential_t": 14694,
+      "supplier_hhi": 5466.0,
+      "grade_market_t": {
+        "food": 6804,
+        "feed": 3444,
+        "industrial": 3864,
+        "retail": 4914
+      },
+      "pharma_need_t": 950,
+      "dialysis_patients": 10721.0,
+      "retail_shelf_usd_per_kg": [
+        1.3,
+        3.9
+      ],
+      "market_price_usd_t": 290.0,
+      "transport_usd_t": 30.0,
+      "achievable_fob_usd_t": 246.0,
+      "route": "مهران تا بغداد حدود ۱۵۰ کیلومتر جاده‌ای (بیشترین ترددِ شلمچه به بصره)",
+      "direct_km_from_iran": 920.0,
+      "access": {
+        "class": "land",
+        "factor": 1.0,
+        "basis": "مرز زمینی مهران تا بغداد",
+        "inferred": true
+      },
+      "status": "open",
+      "strategy": "ادامه و تقویت",
+      "group": "اولویت اول",
+      "confidence": "متوسط"
+    },
+    "عربستان سعودی": {
+      "total_imports_t": 31365,
+      "iran_potential_t": 3981,
+      "supplier_hhi": 2911.0,
+      "grade_market_t": {
+        "food": 11762,
+        "feed": 7057,
+        "industrial": 5489,
+        "retail": 4234
+      },
+      "pharma_need_t": 1811,
+      "dialysis_patients": 20440.0,
+      "retail_shelf_usd_per_kg": [
+        6.7,
+        11.7
+      ],
+      "market_price_usd_t": 375.0,
+      "transport_usd_t": 58.0,
+      "achievable_fob_usd_t": 298.0,
+      "route": "بوشهر تا دمام ۲۸۱ کیلومتر دریایی؛ دمام تا ریاض ۴۳۲ کیلومتر جاده‌ای",
+      "direct_km_from_iran": 1180.0,
+      "access": {
+        "class": "sea_gulf",
+        "factor": 0.7,
+        "basis": "بوشهر تا دمام در خلیج فارس (ریسک جنگی)",
+        "inferred": true
+      },
+      "status": "open",
+      "strategy": "توسعه‌ی هدفمند",
+      "group": "اولویت دوم",
+      "confidence": "بالا"
+    },
+    "امارات": {
+      "total_imports_t": 12674,
+      "iran_flow_t": 960,
+      "iran_potential_t": 0,
+      "supplier_hhi": 2230.0,
+      "grade_market_t": {
+        "food": 3549,
+        "feed": 1267,
+        "industrial": 3295,
+        "retail": 2788
+      },
+      "pharma_need_t": 284,
+      "dialysis_patients": 3200.0,
+      "retail_shelf_usd_per_kg": [
+        2.8,
+        6.7
+      ],
+      "market_price_usd_t": 309.0,
+      "transport_usd_t": 50.0,
+      "achievable_fob_usd_t": 244.0,
+      "route": "بندرعباس تا جبل‌علی ۳۲۱ کیلومتر دریایی",
+      "direct_km_from_iran": 800.0,
+      "access": {
+        "class": "blocked",
+        "factor": 0.0,
+        "basis": "ممنوعیت تجارت با ایران از مرداد ۱۴۰۵",
+        "inferred": true
+      },
+      "status": "blocked",
+      "blocked_reason": "ممنوعیت تجارت با ایران از مرداد ۱۴۰۵",
+      "strategy": "احتیاط / مسدود",
+      "group": "مسدود",
+      "confidence": "بالا"
+    },
+    "کویت": {
+      "total_imports_t": 1600,
+      "iran_potential_t": 82,
+      "supplier_hhi": 1584.0,
+      "grade_market_t": {
+        "food": 560,
+        "feed": 352,
+        "industrial": 288,
+        "retail": 320
+      },
+      "pharma_need_t": 191,
+      "dialysis_patients": 2156.0,
+      "retail_shelf_usd_per_kg": [
+        4.7,
+        18.4
+      ],
+      "market_price_usd_t": 364.0,
+      "transport_usd_t": 48.0,
+      "achievable_fob_usd_t": 298.0,
+      "route": "خرمشهر تا شویخ حدود ۱۹۹ کیلومتر",
+      "direct_km_from_iran": 660.0,
+      "access": {
+        "class": "multi_country",
+        "factor": 0.7,
+        "basis": "خرمشهر تا شویخ از خاک عراق",
+        "inferred": true
+      },
+      "imports_note": "۱٬۶۰۰ تن برآورد مصرف مدلی است (پروفایل کویت: واردات ثبت‌شده‌ی ۲۰۲۵ ۱٬۲۱۳ تن)؛ بخشی از کالا در امارات و عربستان ترخیص می‌شود.",
+      "status": "open",
+      "strategy": "توسعه‌ی هدفمند",
+      "group": "اولویت سوم",
+      "confidence": "متوسط"
+    },
+    "هند": {
+      "total_imports_t": 42455,
+      "iran_potential_t": 2246,
+      "supplier_hhi": 3655.0,
+      "grade_market_t": {
+        "food": 13755,
+        "feed": 6963,
+        "industrial": 7812,
+        "retail": 9934
+      },
+      "market_price_usd_t": 327.0,
+      "transport_usd_t": 60.0,
+      "achievable_fob_usd_t": 251.0,
+      "route": "بندرعباس تا نهاوا شِوا حدود ۱٬۹۵۰ کیلومتر دریایی",
+      "direct_km_from_iran": 2620.0,
+      "access": {
+        "class": "sea_long",
+        "factor": 0.5,
+        "basis": "بندرعباس تا نهاوا شِوا دریایی بلند",
+        "inferred": true
+      },
+      "status": "open",
+      "strategy": "بازار رقیب / بدون برنامه",
+      "group": "اولویت چهارم",
+      "confidence": "بالا"
+    },
+    "برزیل": {
+      "total_imports_t": 68313,
+      "iran_potential_t": 1926,
+      "supplier_hhi": 3083.0,
+      "grade_market_t": {
+        "food": 22133,
+        "feed": 11203,
+        "industrial": 12570,
+        "retail": 15985
+      },
+      "pharma_need_t": 14435,
+      "dialysis_patients": 162920.0,
+      "market_price_usd_t": 383.0,
+      "transport_usd_t": 115.0,
+      "achievable_fob_usd_t": 249.0,
+      "route": "ترانزیت از جبل‌علی یا صلاله تا سانتوس، ۳۵ تا ۴۵ روز",
+      "direct_km_from_iran": 12110.0,
+      "access": {
+        "class": "sea_long",
+        "factor": 0.5,
+        "basis": "ترانزیت دریایی بلند از جبل‌علی یا صلاله",
+        "inferred": true
+      },
+      "status": "open",
+      "strategy": "بازار رقیب / بدون برنامه",
+      "group": "اولویت چهارم",
+      "confidence": "متوسط"
+    },
+    "ازبکستان": {
+      "total_imports_t": 13000,
+      "iran_flow_t": 4119,
+      "iran_potential_t": 4847,
+      "supplier_hhi": 1617.0,
+      "grade_market_t": {
+        "food": 4212,
+        "feed": 2132,
+        "industrial": 2392,
+        "retail": 3042
+      },
+      "pharma_need_t": 442,
+      "dialysis_patients": 4986.0,
+      "market_price_usd_t": 415.0,
+      "transport_usd_t": 104.0,
+      "achievable_fob_usd_t": 290.0,
+      "route": "سرخس تا بخارا ۷۶۰ تا ۸۰۰ کیلومتر (راه‌آهن و جاده)",
+      "direct_km_from_iran": 1440.0,
+      "access": {
+        "class": "rail_multi",
+        "factor": 0.7,
+        "basis": "سرخس تا بخارا، ریل و جاده از چند کشور",
+        "inferred": true
+      },
+      "status": "open",
+      "strategy": "ادامه و تقویت",
+      "group": "اولویت دوم",
+      "confidence": "متوسط"
+    },
+    "قزاقستان": {
+      "total_imports_t": 10676,
+      "iran_potential_t": 2057,
+      "supplier_hhi": 6551.0,
+      "grade_market_t": {
+        "food": 3459,
+        "feed": 1751,
+        "industrial": 1964,
+        "retail": 2498
+      },
+      "pharma_need_t": 743,
+      "dialysis_patients": 8390.0,
+      "retail_shelf_usd_per_kg": [
+        1.6,
+        3.7
+      ],
+      "market_price_usd_t": 351.0,
+      "transport_usd_t": 138.0,
+      "achievable_fob_usd_t": 195.0,
+      "route": "مسیر دریای خزر تا آکتائو ۸۸۵ کیلومتر",
+      "direct_km_from_iran": 2140.0,
+      "access": {
+        "class": "rail_multi",
+        "factor": 0.7,
+        "basis": "مسیر دریای خزر تا آکتائو",
+        "inferred": true
+      },
+      "status": "open",
+      "strategy": "ورود آزمایشی",
+      "group": "اولویت چهارم",
+      "confidence": "بالا"
+    },
+    "ارمنستان": {
+      "total_imports_t": 1180,
+      "iran_flow_t": 592,
+      "iran_potential_t": 632,
+      "supplier_hhi": 3687.0,
+      "grade_market_t": {
+        "food": 382,
+        "feed": 194,
+        "industrial": 217,
+        "retail": 276
+      },
+      "market_price_usd_t": 333.0,
+      "transport_usd_t": 75.0,
+      "achievable_fob_usd_t": 241.0,
+      "route": "شیراز تا ایروان حدود ۱٬۹۰۰ کیلومتر جاده‌ای",
+      "direct_km_from_iran": 1290.0,
+      "access": {
+        "class": "land",
+        "factor": 1.0,
+        "basis": "شیراز تا ایروان جاده‌ای از مرز مستقیم",
+        "inferred": true
+      },
+      "status": "open",
+      "strategy": "ادامه و تقویت",
+      "group": "اولویت سوم",
+      "confidence": "بالا"
+    },
+    "اردن": {
+      "total_imports_t": 10725,
+      "iran_flow_t": 90,
+      "iran_potential_t": 297,
+      "supplier_hhi": 1968.0,
+      "grade_market_t": {
+        "food": 3475,
+        "feed": 1759,
+        "industrial": 1973,
+        "retail": 2510
+      },
+      "market_price_usd_t": 252.0,
+      "transport_usd_t": 80.0,
+      "achievable_fob_usd_t": 245.0,
+      "route": "عقبه ۲٬۰۷۶ کیلومتر دریایی",
+      "direct_km_from_iran": 1660.0,
+      "access": {
+        "class": "sea_long",
+        "factor": 0.5,
+        "basis": "عقبه ۲٬۰۷۶ کیلومتر دریایی",
+        "inferred": true
+      },
+      "status": "open",
+      "strategy": "ورود آزمایشی",
+      "group": "اولویت چهارم",
+      "confidence": "متوسط"
+    },
+    "سوریه": {
+      "total_imports_t": 2655,
+      "grade_market_t": {
+        "food": 860,
+        "feed": 435,
+        "industrial": 489,
+        "retail": 621
+      },
+      "market_price_usd_t": 509.0,
+      "direct_km_from_iran": 1490.0,
+      "access": {
+        "class": "blocked",
+        "factor": 0.0,
+        "basis": "مانع سیاسی و نبود هزینه‌ی انتقال معتبر",
+        "inferred": true
+      },
+      "status": "blocked",
+      "blocked_reason": "مانع سیاسی (گزارش جامع: مسدود)",
+      "strategy": "بازار رقیب / بدون برنامه",
+      "group": "مسدود",
+      "confidence": "پایین"
+    },
+    "کنیا": {
+      "total_imports_t": 9805,
+      "iran_potential_t": 1668,
+      "supplier_hhi": 3672.0,
+      "grade_market_t": {
+        "food": 3177,
+        "feed": 1608,
+        "industrial": 1804,
+        "retail": 2294
+      },
+      "market_price_usd_t": 320.0,
+      "transport_usd_t": 60.0,
+      "achievable_fob_usd_t": 244.0,
+      "route": "بوشهر یا بندرعباس تا ممباسا ۳٬۸۸۶ کیلومتر دریایی",
+      "direct_km_from_iran": 3860.0,
+      "access": {
+        "class": "sea_long",
+        "factor": 0.5,
+        "basis": "بوشهر یا بندرعباس تا ممباسا دریایی بلند",
+        "inferred": true
+      },
+      "imports_note": "۹٬۸۰۵ تن میانگین ۲۰۲۲ تا ۲۰۲۴ (پروفایل کنیا: ۱۰٬۹۸۷ تن در ۲۰۲۴)؛ مبنای دوره فرق دارد.",
+      "status": "open",
+      "strategy": "بازار رقیب / بدون برنامه",
+      "group": "اولویت چهارم",
+      "confidence": "متوسط"
+    },
+    "تاجیکستان": {
+      "total_imports_t": 3411,
+      "iran_flow_t": 467,
+      "iran_potential_t": 873,
+      "supplier_hhi": 2547.0,
+      "grade_market_t": {
+        "food": 1105,
+        "feed": 559,
+        "industrial": 628,
+        "retail": 798
+      },
+      "market_price_usd_t": 457.0,
+      "transport_usd_t": 86.0,
+      "achievable_fob_usd_t": 348.0,
+      "route": "سرخس تا دوشنبه از راه بخارا (ریلی و جاده‌ای)",
+      "direct_km_from_iran": 1740.0,
+      "access": {
+        "class": "rail_multi",
+        "factor": 0.7,
+        "basis": "سرخس تا دوشنبه از راه بخارا",
+        "inferred": true
+      },
+      "status": "open",
+      "strategy": "توسعه‌ی هدفمند",
+      "group": "اولویت دوم",
+      "confidence": "متوسط"
+    },
+    "قرقیزستان": {
+      "total_imports_t": 2500,
+      "iran_flow_t": 78,
+      "iran_potential_t": 507,
+      "supplier_hhi": 2078.0,
+      "grade_market_t": {
+        "food": 725,
+        "feed": 275,
+        "industrial": 300,
+        "retail": 950
+      },
+      "pharma_need_t": 397,
+      "dialysis_patients": 4478.0,
+      "market_price_usd_t": 305.0,
+      "transport_usd_t": 125.0,
+      "achievable_fob_usd_t": 165.0,
+      "route": "مشهد تا بیشکک ۲٬۱۰۰ تا ۲٬۳۰۰ کیلومتر ریلی",
+      "direct_km_from_iran": 2140.0,
+      "access": {
+        "class": "rail_multi",
+        "factor": 0.7,
+        "basis": "مشهد تا بیشکک ریلی",
+        "inferred": true
+      },
+      "status": "open",
+      "strategy": "ورود آزمایشی",
+      "group": "اولویت چهارم",
+      "confidence": "پایین"
+    },
+    "تانزانیا": {
+      "total_imports_t": 2180,
+      "supplier_hhi": 6363.0,
+      "grade_market_t": {
+        "food": 35,
+        "feed": 266,
+        "industrial": 977,
+        "retail": 903
+      },
+      "retail_shelf_usd_per_kg": [
+        9.2,
+        48.5
+      ],
+      "market_price_usd_t": 333.0,
+      "direct_km_from_iran": 4670.0,
+      "status": "open",
+      "strategy": "بازار رقیب / بدون برنامه",
+      "group": "پایش (بدون برنامه)",
+      "confidence": "پایین"
+    },
+    "روسیه": {
+      "total_imports_t": 36700,
+      "iran_flow_t": 32335,
+      "iran_potential_t": 32765,
+      "supplier_hhi": 7875.0,
+      "grade_market_t": {
+        "food": 11891,
+        "feed": 6019,
+        "industrial": 6753,
+        "retail": 8588
+      },
+      "pharma_need_t": 4990,
+      "dialysis_patients": 56324.0,
+      "retail_shelf_usd_per_kg": [
+        1.8,
+        2.8
+      ],
+      "direct_km_from_iran": 2740.0,
+      "status": "open",
+      "strategy": "ادامه و تقویت",
+      "group": "اولویت اول",
+      "confidence": "بالا"
+    },
+    "افغانستان": {
+      "total_imports_t": 4170,
+      "iran_flow_t": 4170,
+      "grade_market_t": {
+        "food": null,
+        "feed": null,
+        "industrial": null,
+        "retail": null
+      },
+      "direct_km_from_iran": 1160.0,
+      "status": "open",
+      "strategy": "ادامه و تقویت",
+      "group": "اولویت دوم",
+      "confidence": "پایین"
+    },
+    "آذربایجان": {
+      "total_imports_t": 4026,
+      "iran_flow_t": 3144,
+      "grade_market_t": {
+        "food": null,
+        "feed": null,
+        "industrial": null,
+        "retail": null
+      },
+      "direct_km_from_iran": 1130.0,
+      "status": "open",
+      "strategy": "ادامه و تقویت",
+      "group": "اولویت سوم",
+      "confidence": "پایین"
+    },
+    "عمان": {
+      "total_imports_t": 3835,
+      "grade_market_t": {
+        "food": null,
+        "feed": null,
+        "industrial": null,
+        "retail": null
+      },
+      "direct_km_from_iran": 1150.0,
+      "status": "open",
+      "strategy": "ورود آزمایشی",
+      "group": "اولویت چهارم",
+      "confidence": "پایین"
+    },
+    "قطر": {
+      "total_imports_t": 1098,
+      "grade_market_t": {
+        "food": null,
+        "feed": null,
+        "industrial": null,
+        "retail": null
+      },
+      "direct_km_from_iran": 740.0,
+      "status": "open",
+      "strategy": "ورود آزمایشی",
+      "group": "اولویت چهارم",
+      "confidence": "پایین"
+    }
+  }
+}

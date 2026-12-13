@@ -46,6 +46,23 @@ export default function CountryClient({ country }) {
             <Kpi label="جایگاه قیمتی" value={d.position ? `${fa(d.position.cheaper_than)} از ${fa(d.position.of)}` : "—"} sub={d.position ? `رقیب گران‌تر از ما · میانه ${price(d.position.median_competitor)}` : undefined} />
           </div>
 
+          {d.potential && (
+            <section className={`card p-4 ${d.potential.status === "blocked" ? "border-danger" : ""}`}>
+              <h2 className="mb-2 text-sm font-bold text-text">پتانسیل بازار (تحلیل جامع بازار صادرات، آذر ۱۴۰۵)</h2>
+              {d.potential.status === "blocked" ? (
+                <p className="text-sm text-danger">بازار مسدود است: {d.potential.blocked_reason || "ممنوعیت تجاری"}؛ فروش جاری باید به مقصدهای جایگزین منتقل شود.</p>
+              ) : (
+                <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                  <Kpi label="پتانسیل واردات از ایران" value={d.potential.iran_potential_t != null ? fmtTons(d.potential.iran_potential_t) : "—"} sub={d.potential.iran_flow_t != null ? `جریان فعلی ایران ${fmtTons(d.potential.iran_flow_t)}` : undefined} />
+                  <Kpi label="سهم ما از این پتانسیل" value={d.potential.our_share_of_potential_pct != null ? `${fa(d.potential.our_share_of_potential_pct, 1)}٪` : "—"} sub={d.potential.gap_t != null ? `فاصله ${fmtTons(d.potential.gap_t)} (فروش سالانه‌شده)` : undefined} />
+                  <Kpi label="ضریب دسترسی مسیر" value={d.potential.access?.factor != null ? fa(d.potential.access.factor, 1) : "—"} sub={d.potential.access?.basis || undefined} />
+                  <Kpi label="گروه/راهبرد" value={d.potential.group || "—"} sub={d.potential.strategy || undefined} />
+                </div>
+              )}
+              <p className="mt-2 text-xs text-text-muted">پتانسیل سطح بازار است (جریان فعلی ایران + سهم قابل‌جذب از رقبا × دسترسی مسیر)، نه هدف فروش شرکت.</p>
+            </section>
+          )}
+
           {d.notes.length > 0 && (
             <section className="card p-4">
               <h2 className="mb-2 text-sm font-bold text-text">جمع‌بندی عملکرد</h2>

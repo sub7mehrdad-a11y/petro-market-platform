@@ -172,6 +172,30 @@ export function runMigration({ now = new Date() } = {}) {
     });
   });
 
+  // ---------------------------------------------------------------- تحلیل جامع بازار صادرات (فقط سطح بازار؛ فروش/هزینه‌ی شرکت عمداً نیست)
+  count("market_analysis", () => {
+    const ma = load("market_analysis.json", null);
+    if (!ma?.countries) return;
+    const k = src("market_analysis", { kind: "گزارش پژوهشی", origin: "تحلیل جامع بازار صادرات جوش شیرین (تحقیق و توسعه، آذر ۱۴۰۵)", url_or_ref: "data/market_analysis.json", agent: "گزارش اختصاصی" });
+    const conf = { بالا: 0.85, متوسط: 0.65, پایین: 0.4 };
+    for (const [country, v] of Object.entries(ma.countries)) {
+      const c = conf[v.confidence] ?? 0.6;
+      const put = (metric, value, extra = {}) => { if (numeric(value)) claim({ subject: country, metric: `market_analysis.${metric}`, value, source_key: k, confidence: c, period: "2025", ...extra }); };
+      put("iran_import_potential_tons", v.iran_potential_t, { unit: "t" });
+      put("supplier_hhi", v.supplier_hhi);
+      put("access_factor", v.access?.factor, { qualifiers: { route_class: v.access?.class || null, inferred: !!v.access?.inferred, basis: v.access?.basis || null } });
+      put("pharma_need_tons", v.pharma_need_t, { unit: "t" });
+      put("market_price_usd_per_ton", v.market_price_usd_t, { unit: "USD/t" });
+      put("transport_cost_usd_per_ton", v.transport_usd_t, { unit: "USD/t" });
+      for (const [grade, tons] of Object.entries(v.grade_market_t || {})) put("grade_market_tons", tons, { unit: "t", qualifiers: { grade } });
+      if (Array.isArray(v.retail_shelf_usd_per_kg) && v.retail_shelf_usd_per_kg.length) {
+        const [lo, hi = lo] = v.retail_shelf_usd_per_kg;
+        put("retail_shelf_price_usd_per_kg", (lo + hi) / 2, { unit: "USD/kg", qualifiers: { low: lo, high: hi } });
+      }
+      if (v.status === "blocked") claim({ subject: country, metric: "market_analysis.trade_status", value: "blocked", source_key: k, confidence: 0.9, period: "2026", qualifiers: { reason: v.blocked_reason || null } });
+    }
+  });
+
   // ---------------------------------------------------------------- قیمت‌ها (لاگ روزانه؛ هر دوره‌ی استاندارد = یک ادعا)
   count("price_history", () => {
     for (const day of firstList(load("price_history.json", []))) {

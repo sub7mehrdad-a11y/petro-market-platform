@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { getCompetitorForCountry, getCountryImportBreakdown, getCountryProfile, getIranExportToCountry, getIranExports, getTradeMap, getTradeMapForCountry } from "./data";
+import { getCompetitorForCountry, getCountryImportBreakdown, getCountryProfile, getMarketAnalysis, getIranExportToCountry, getIranExports, getTradeMap, getTradeMapForCountry } from "./data";
 import { readEffectiveSnapshots } from "./salesContractsStore";
 import { daysBetween } from "./salesFormat";
 import { adjustMarketByCustoms, buildCountryDetail, buildCountryTable, marketOf } from "./salesCountry";
@@ -92,5 +92,14 @@ export function countryDetail(country) {
   const { market, suppliers, br } = marketBundle(country);
   const d = buildCountryDetail(base.firm, base.asOf, country, { windowMonths: base.windowMonths, market, suppliers, competitors: competitorsFor(suppliers), rivalGlobal: Object.fromEntries(mainCompetitors().map((c) => [c.name, c.unit_value])), customs: iranCustoms(country) });
   const profile = getCountryProfile(country);
-  return { ...d, as_of: base.asOf, window_months: base.windowMonths, breakdown_year: br?.year ?? null, port: profile?.port?.name || null, report_note: profile?.supply_stats?.note || null };
+  // پتانسیل قابل‌جذب برای ایران (تحلیل جامع بازار صادرات) در برابر فروش سالانه‌شده‌ی ما؛ پتانسیل سطح بازار است، نه هدف فروش ما.
+  const ma = getMarketAnalysis(country);
+  const ours = d.annualized_tons ?? null;
+  const potential = ma ? {
+    iran_potential_t: ma.iran_potential_t ?? null, iran_flow_t: ma.iran_flow_t ?? null, status: ma.status, blocked_reason: ma.blocked_reason || null,
+    access: ma.access || null, supplier_hhi: ma.supplier_hhi ?? null, group: ma.group || null, strategy: ma.strategy || null,
+    our_share_of_potential_pct: ours != null && ma.iran_potential_t ? Math.round((ours / ma.iran_potential_t) * 1000) / 10 : null,
+    gap_t: ours != null && ma.iran_potential_t != null ? Math.round(ma.iran_potential_t - ours) : null,
+  } : null;
+  return { ...d, potential, as_of: base.asOf, window_months: base.windowMonths, breakdown_year: br?.year ?? null, port: profile?.port?.name || null, report_note: profile?.supply_stats?.note || null };
 }

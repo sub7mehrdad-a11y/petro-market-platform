@@ -112,11 +112,14 @@ process.env.BRAIN_DATA_DIR = dataCopy;
 const stateB = path.join(tmp, "stateB");
 process.env.BRAIN_STATE_DIR = stateB;
 
+// تعداد کشورهای رتبه‌بندی‌شده از خود داده‌ی واقعی می‌آید (با افزودن کشور جدید این آزمون کهنه نشود)
+const _scores = JSON.parse(fs.readFileSync(path.join(REAL_DATA, "brain", "country_scores.json"), "utf-8"));
+const nRanked = (Array.isArray(_scores) ? _scores : _scores.countries).length;
 const tMig1 = new Date("2026-11-06T12:00:00Z");
 const mig1 = Mig.runMigration({ now: tMig1 });
 assert.ok(mig1.stats.claims_new > 3000, `ادعاهای تازه: ${mig1.stats.claims_new}`);
 assert.equal(mig1.stats.claims_changed, 0);
-assert.equal(mig1.stats.analyses_new, 17, "۱۵ تحلیل رتبه‌بندی + ۲ نتیجه‌ی بررسی قاعده‌های خروجی");
+assert.equal(mig1.stats.analyses_new, nRanked + 2, `${nRanked} تحلیل رتبه‌بندی + ۲ نتیجه‌ی بررسی قاعده‌های خروجی`);
 const sizeAfter1 = ["sources", "claims", "analyses"].map((r) => fs.statSync(path.join(stateB, `${r}.jsonl`)).size);
 const mig2 = Mig.runMigration({ now: new Date("2026-11-06T13:00:00Z") });
 assert.equal(mig2.stats.claims_new + mig2.stats.claims_changed + mig2.stats.analyses_new + mig2.stats.analyses_changed + mig2.stats.sources, 0, "اجرای دوباره = بدون تغییر");
@@ -179,7 +182,7 @@ assert.deepEqual(missing(sectionOf(oldDigest, /^## ۳\./, /^## /), sectionOf(sha
 const STRUCT = /^- (مؤلفه‌ها|شرح|نقاط قوت|نقاط ضعف|برچسب‌ها|⚠|خلأ داده|بندر|تأمین‌کنندگان|شرکای اصلی|تعرفه|عرضه و مصرف|نکته‌ی آمار|تولید داخلی|اتحادیه)/;
 const oldCountries = sectionOf(oldDigest, /^## ۵\./, /^## ۶\./).join("\n").split(/^### /m).slice(1);
 const newCountries = sectionOf(shadow, /^## ۵\./, /^\u0000$/).join("\n").split(/^### /m).slice(1);
-assert.equal(oldCountries.length, 13);
+assert.equal(oldCountries.length, nRanked);
 const newBy = new Map(newCountries.map((b) => [b.split(" — ")[0], b.split("\n")]));
 for (const block of oldCountries) {
   const name = block.split(" — ")[0];

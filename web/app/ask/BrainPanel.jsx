@@ -20,6 +20,7 @@ const FLAG_FA = {
   shares_from_text: "سهم تأمین‌کنندگان از متن پرونده",
   distance_estimated: "فاصله برآوردی هوایی",
   dual_role: "بازار و رقیب هم‌زمان",
+  blocked: "مسدود (ممنوعیت تجاری)",
   from_competitor_doc: "پرونده از سند رقیب",
 };
 

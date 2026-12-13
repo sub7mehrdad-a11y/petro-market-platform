@@ -701,6 +701,14 @@ export function getCountryProfile(country) {
   return profiles[country] || null;
 }
 
+// «تحلیل جامع بازار صادرات» (data/market_analysis.json؛ scripts/ingest_market_analysis.py): فقط سطح بازار، بدون فروش/هزینه‌ی شرکت.
+export function getMarketAnalysis(country) {
+  const ma = readJsonSafe(path.join(DATA_DIR, "market_analysis.json"), null);
+  if (!ma?.countries) return null;
+  const c = ma.countries[country];
+  return c ? { ...c, source: ma.source, periods: ma.periods, version: ma.version } : null;
+}
+
 // برای «زنده‌سازی» گزارش‌های هوشمند: جدیدترین قیمت واقعی این کشور رو از
 // price_history.json برمی‌گردونه (همیشه تازه، چون هر بار از روی داده‌ی فعلی
 // محاسبه می‌شه، نه یک عدد ثابت که موقع ساخت گزارش ذخیره شده باشه).
