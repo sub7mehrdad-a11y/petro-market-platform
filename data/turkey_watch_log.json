@@ -3972,5 +3972,49 @@
         "url": "https://www.hurriyetdailynews.com/index/economy"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "generated_at": "2026-12-13T20:11:58.273086+00:00",
+    "headline_fa": "عدم تغییر در اخبار رقبای ترک و پیگیری پروژه راه توسعه ترکیه-عراق",
+    "company_updates": [],
+    "logistics_updates": [
+      {
+        "headline": "هدف‌گذاری ترکیه و عراق برای آغاز پروژه «راه توسعه» در سال ۲۰۲۷",
+        "summary": "ترکیه و عراق آغاز سال ۲۰۲۷ را برای پروژه راه توسعه هدف‌گذاری کرده‌اند؛ پروژه‌ای زیرساختی که طبق ارزیابی‌ها طی ۱۰ سال ۶۱.۵ میلیارد دلار به اقتصاد ترکیه ارزش خواهد افزود.",
+        "source_url": "https://www.hurriyetdailynews.com/index/economy"
+      }
+    ],
+    "market_note": "در رصد امروز وب‌سایت‌های رسمی رقبای اصلی ترک (شرکت‌های اتی‌سودا و کازان‌سودا زیرمجموعه WE Soda)، هیچ خبر یا اطلاعیه جدیدی درباره تغییر ظرفیت، صورت‌های مالی یا قیمت‌گذاری جوش شیرین منتشر نشده است. تنها یافته ملموس در بخش لجستیک، پیگیری پروژه کریدوری «راه توسعه» میان ترکیه و عراق برای سال ۲۰۲۷ است که در صورت بهره‌برداری، دسترسی لجستیکی ترکیه به بازار عراق و خلیج فارس را تسهیل‌تر خواهد کرد. با توجه به قیمت پایه صادراتی ۲۵۰ دلاری شرکت ما (سپهران شیمی) و سهم بالای رقبای ترک در بازار عراق به واسطه هزینه تولید پایین ترونا (۸۳.۲ دلار بر تن)، حفظ مزیت کرایه حمل زمینی از مرزهای غربی ایران تا زمان عدم تغییر شرایط قیمتی رقیب، محور اصلی رقابت پذیری ما خواهد بود.",
+    "sources": [
+      {
+        "name": "WE Soda Media",
+        "url": "https://www.wesoda.com/media/"
+      },
+      {
+        "name": "WE Soda Investors",
+        "url": "https://www.wesoda.com/investors/"
+      },
+      {
+        "name": "Eti Soda Official Site",
+        "url": "https://www.etisoda.com/"
+      },
+      {
+        "name": "Kazan Soda Official Site",
+        "url": "https://www.kazansoda.com/"
+      },
+      {
+        "name": "UTİKAD Logistics Association",
+        "url": "https://www.utikad.org.tr/en"
+      },
+      {
+        "name": "Hürriyet Daily News Economy",
+        "url": "https://www.hurriyetdailynews.com/index/economy"
+      },
+      {
+        "name": "Daily Sabah Business",
+        "url": "https://www.dailysabah.com/business"
+      }
+    ]
   }
 ]
