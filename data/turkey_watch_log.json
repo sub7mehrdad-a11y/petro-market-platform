@@ -4016,5 +4016,49 @@
         "url": "https://www.dailysabah.com/business"
       }
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "generated_at": "2026-12-14T23:08:28.579075+00:00",
+    "headline_fa": "هدف‌گذاری ترکیه و عراق برای آغاز پروژه ترانزیتی مسیر توسعه در ۲۰۲۷",
+    "company_updates": [],
+    "logistics_updates": [
+      {
+        "headline": "هدف‌گذاری اجرای پروژه ترانزیتی مسیر توسعه ترکیه و عراق برای سال ۲۰۲۷",
+        "summary": "ترکیه و عراق در نظر دارند پروژه ترانزیتی و زیرساختی «مسیر توسعه» را از سال ۲۰۲۷ آغاز کنند. بر اساس ارزیابی‌ها، این طرح زیربنایی می‌تواند طی ۱۰ سال، حدود ۶۱.۵ میلیارد دلار درآمد و ارزش اقتصادی برای ترکیه به همراه داشته باشد.",
+        "source_url": "https://www.hurriyetdailynews.com/index/economy"
+      }
+    ],
+    "market_note": "در متون بررسی‌شده امروز، هیچ خبر رسمی، اطلاعیه مالی یا تغییر ظرفیت جدیدی از سوی رقبای اصلی ترک (شرکت‌های اتی‌سودا و کازان‌سودا) منتشر نشده است. با این حال، در بخش لجستیک، توافق و هدف‌گذاری ترکیه و عراق برای راه‌اندازی «مسیر توسعه» در سال ۲۰۲۷ نکته حائز اهمیتی است. با توجه به سهم بیش از ۹۰ درصدی ترکیه از واردات جوش شیرین عراق و مزیت هزینه تولید بسیار پایین آنها (حدود ۸۳.۲ دلار بر تن)، توسعه و تسهیل زیرساخت‌های مواصلاتی زمینی میان ترکیه و عراق می‌تواند برتری لجستیکی رقیب را در بازار کلیدی عراق تشدید کرده و رقابت‌پذیری قیمت پایه‌ی ۲۵۰ دلاری FOB ما را در آینده با چالش بیشتری مواجه سازد.",
+    "sources": [
+      {
+        "name": "WE Soda Media",
+        "url": "https://www.wesoda.com/media/"
+      },
+      {
+        "name": "WE Soda Investors",
+        "url": "https://www.wesoda.com/investors/"
+      },
+      {
+        "name": "Eti Soda",
+        "url": "https://www.etisoda.com/"
+      },
+      {
+        "name": "Kazan Soda",
+        "url": "https://www.kazansoda.com/"
+      },
+      {
+        "name": "UTİKAD",
+        "url": "https://www.utikad.org.tr/en"
+      },
+      {
+        "name": "Hürriyet Daily News - Economy",
+        "url": "https://www.hurriyetdailynews.com/index/economy"
+      },
+      {
+        "name": "Daily Sabah - Business",
+        "url": "https://www.dailysabah.com/business"
+      }
+    ]
   }
 ]
