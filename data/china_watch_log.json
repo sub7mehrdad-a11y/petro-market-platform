@@ -4269,5 +4269,64 @@
         "url": "https://www.container-news.com/"
       }
     ]
+  },
+  {
+    "date": "2026-12-19",
+    "generated_at": "2026-12-19T11:03:48.534043+00:00",
+    "headline_fa": "پیشرفت پروژه ۲۰۰ هزار تنی شاندونگ و افزایش کرایه‌های کانتینری چین",
+    "company_updates": [
+      {
+        "company": "Shandong Haihua Group",
+        "headline": "پیشرفت پروژه جدید ۲۰۰ هزار تنی جوش شیرین",
+        "summary": "پروژه احداث واحد ۲۰۰ هزار تنی بی‌کربنات سدیم شاندونگ های‌هوا با سرمایه‌گذاری ۱۱۸ میلیون یوان در حال اجراست و پیش‌بینی می‌شود در سپتامبر وارد مرحله راه‌اندازی آزمایشی شود.",
+        "source_url": "https://www.shandong-haihua.net/news.html"
+      },
+      {
+        "company": "Shandong Haihua Group",
+        "headline": "سرمایه‌گذاری ۴.۸ میلیارد یوانی در ارتقای سبز خطوط تولید",
+        "summary": "شاندونگ های‌هوا برنامه بازسازی ۴.۸۳۷ میلیارد یوانی را برای جایگزینی تجهیزات قدیمی سودا اش با واحد ۱ میلیون تنی مدرن آغاز کرده که بازدهی نمک خام را به بالای ۹۸ درصد رسانده و خروجی پساب را صفر می‌کند.",
+        "source_url": "https://www.shandong-haihua.net/news.html"
+      },
+      {
+        "company": "Hunan Yuhua / Aijie Group",
+        "headline": "صادرات بیش از ۶۰ درصدی تولیدات جوش شیرین گروه یوهوا",
+        "summary": "گروه آیجی/یوهوا با ظرفیت سالانه ۳۰۰ هزار تن جوش شیرین (برند Snow) بیش از ۶۰ درصد محصول خود را به بیش از ۸۰ کشور در خاورمیانه، جنوب شرق آسیا و اروپا صادر می‌کند.",
+        "source_url": "http://www.en.chinayuhuagroup.com/"
+      }
+    ],
+    "logistics_updates": [
+      {
+        "headline": "افزایش سرشارژها و نرخ کرایه کانتینری از مبدأ چین برای ژانویه",
+        "summary": "شرکت‌های کشتیرانی مرسک، MSC و CMA CGM اعلام کردند که نرخ‌های FAK و سرشارژهای فصل اوج (PSS) را برای مسیرهای صادراتی از شرق آسیا و چین به مقاصد عمان، آفریقای شرقی، مدیترانه و شمال اروپا افزایش می‌دهند.",
+        "source_url": "https://www.container-news.com/"
+      }
+    ],
+    "market_note": "راه اندازی پروژه ۲۰۰ هزار تنی جدید شاندونگ های‌هوا حجم عرضه صادراتی چین را در ماه‌های آینده افزایش خواهد داد که می‌تواند فشار قیمتی را در بازارهای حساس به قیمت مانند آفریقای شرقی و آسیای جنوبی تشدید کند. با این حال، افزایش سرشارژهای فصلی و کرایه حمل کانتینری خطوط مرسک و CMA CGM از مبدأ چین به خاورمیانه (عمان) و آفریقای شرقی، هزینه تمام‌شده تحویل (CIF) چین را بالا می‌برد. این امر موقعیت رقابتی ما را با قیمت base حدود ۲۵۰ دلار FOB در بازارهای منطقه‌ای و نیمه‌دور حفظ می‌کند.",
+    "sources": [
+      {
+        "name": "Shandong Haihua News",
+        "url": "https://www.shandong-haihua.net/news.html"
+      },
+      {
+        "name": "Shandong Haihua Products",
+        "url": "http://en.haihua.com.cn/product_1/4.html"
+      },
+      {
+        "name": "Hunan Yuhua / Aijie Group",
+        "url": "http://www.en.chinayuhuagroup.com/"
+      },
+      {
+        "name": "Global Times Business",
+        "url": "https://www.globaltimes.cn/business/"
+      },
+      {
+        "name": "gCaptain Freight Rates",
+        "url": "https://gcaptain.com/tag/container-freight-rates/"
+      },
+      {
+        "name": "Container News",
+        "url": "https://www.container-news.com/"
+      }
+    ]
   }
 ]
