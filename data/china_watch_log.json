@@ -4328,5 +4328,58 @@
         "url": "https://www.container-news.com/"
       }
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "generated_at": "2026-12-20T11:14:11.733287+00:00",
+    "headline_fa": "طرح‌های توسعه شاندونگ های‌هوا و افزایش کرایه حمل دریایی چین",
+    "company_updates": [
+      {
+        "company": "شاندونگ های‌هوا (Shandong Haihua Group)",
+        "headline": "پیشرفت پروژه جدید ۲۰۰ هزار تنی جوش شیرین",
+        "summary": "پروژه احداث واحد جدید تولید جوش شیرین با ظرفیت ۲۰۰ هزار تن در سال و سرمایه‌گذاری ۱۱۸ میلیون یوآن که از مارس ۲۰۲۵ آغاز شده، طبق برنامه در حال اجراست و انتظار می‌رود در سپتامبر به مرحله تولید آزمایشی برسد.",
+        "source_url": "https://www.shandong-haihua.net/news.html"
+      },
+      {
+        "company": "شاندونگ های‌هوا (Shandong Haihua Group)",
+        "headline": "سرمایه‌گذاری ۴.۸۳ میلیارد یوآنی برای ارتقای سبز فرایند تولید",
+        "summary": "این شرکت برای نوسازی خطوط ۳۰ ساله خود، طرح احداث واحد ۱ میلیون تنی فرایند ترکیبی را با هدف صفر کردن پساب صنعتی، افزایش بهره‌وری نمک خام به بالای ۹۸ درصد و تولید فرآورده جانبی کلرید آمونیوم آغاز کرده است.",
+        "source_url": "https://www.shandong-haihua.net/news.html"
+      }
+    ],
+    "logistics_updates": [
+      {
+        "headline": "افزایش نرخ کرایه حمل و سررسیدهای جدید از مبدأ چین به خاورمیانه و آفریقا",
+        "summary": "خطوط کشتیرانی بزرگ مانند MSC، Maersk و CMA CGM از افزایش نرخ حمل کانتینری (FAK) و وضع کارمزدهای فصل اوج (PSS) برای محموله‌های صادراتی از دورشرق چین به مقاصد شرق آفریقا، عمان، اروپا و شمال آفریقا برای ژانویه خبر داده‌اند. همچنین یانگ‌مینگ پوشش خطوط خود به دریای سرخ را توسعه داده است.",
+        "source_url": "https://www.container-news.com/"
+      }
+    ],
+    "market_note": "افزایش ظرفیت ۲۰۰ هزار تنی شاندونگ های‌هوا نشان‌دهنده تداوم فشار عرضه چین در میان‌مدت است، اما از سوی دیگر، افزایش هزینه‌های حمل دریایی و وضع سررسیدهای جدید توسط خطوط بین‌المللی (مانند مرسک و MSC) از مبدأ چین به عمان و شرق آفریقا، هزینه تمام‌شده تحویلی چین را در این مناطق بالا می‌برد. این مسئله برای سپهران شیمی با قیمت پایه‌ ۲۵۰ دلار FOB فرصت مناسبی ایجاد می‌کند تا در بازارهای دوردستِ حساس به قیمت مانند آفریقای شرقی و حوزه خلیج فارس، از مزیت فاصله لجستیکی کوتاه‌تر بهره برده و سهم بازار چین را هدف قرار دهد.",
+    "sources": [
+      {
+        "name": "Shandong Haihua News",
+        "url": "https://www.shandong-haihua.net/news.html"
+      },
+      {
+        "name": "Shandong Haihua Products",
+        "url": "http://en.haihua.com.cn/product_1/4.html"
+      },
+      {
+        "name": "Hengyang Aijie Technology / Yuhua Group",
+        "url": "http://www.en.chinayuhuagroup.com/"
+      },
+      {
+        "name": "Global Times Business",
+        "url": "https://www.globaltimes.cn/business/"
+      },
+      {
+        "name": "gCaptain Freight Rates",
+        "url": "https://gcaptain.com/tag/container-freight-rates/"
+      },
+      {
+        "name": "Container News",
+        "url": "https://www.container-news.com/"
+      }
+    ]
   }
 ]
