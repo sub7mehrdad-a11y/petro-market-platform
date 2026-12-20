@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازار جوش شیرین افغانستان در سال ۱۴۰۴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --bg: #F7F3EC;
+    --bg-soft: #FFFFFF;
+    --ink: #16232A;
+    --ink-soft: #4B5A61;
+    --muted: #7C8A90;
+    --line: #E4DDD0;
+    --line-soft: #EDE7DA;
+    --petrol-900: #0B2027;
+    --petrol-700: #123742;
+    --petrol-600: #17414A;
+    --petrol-500: #2A5860;
+    --petrol-300: #7FA3A9;
+    --petrol-100: #D7E2E4;
+    --petrol-50: #EAF1F2;
+    --copper-700: #8B4A1C;
+    --copper-600: #AD5F22;
+    --copper-500: #C9762E;
+    --copper-400: #DA8C42;
+    --copper-300: #EAA659;
+    --copper-100: #FAE4C7;
+    --copper-50: #FDF3E7;
+    --good: #2F7D5A;
+    --good-bg: #E7F3EC;
+    --bad: #B4472C;
+    --bad-bg: #FBEAE4;
+    --card-shadow: 0 1px 2px rgba(11,32,39,0.05), 0 10px 24px -14px rgba(11,32,39,0.35);
+    --hero-ink: #EAF1F2;
+    --hero-ink-soft: #D7E2E4;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #0B2027;
+      --bg-soft: #10262E;
+      --ink: #EAF1F2;
+      --ink-soft: #C4D3D6;
+      --muted: #8FA4A9;
+      --line: #1E3841;
+      --line-soft: #17313A;
+      --petrol-50: #17313A;
+      --petrol-100: #1E3841;
+      --copper-500: #E0954D;
+      --copper-400: #EAA659;
+      --copper-100: #3A2A17;
+      --copper-50: #2A1F13;
+      --good: #6FCB9E;
+      --good-bg: #12332A;
+      --bad: #E38A73;
+      --bad-bg: #3A2019;
+      --card-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 24px -14px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #0B2027;
+    --bg-soft: #10262E;
+    --ink: #EAF1F2;
+    --ink-soft: #C4D3D6;
+    --muted: #8FA4A9;
+    --line: #1E3841;
+    --line-soft: #17313A;
+    --petrol-50: #17313A;
+    --petrol-100: #1E3841;
+    --copper-500: #E0954D;
+    --copper-400: #EAA659;
+    --copper-100: #3A2A17;
+    --copper-50: #2A1F13;
+    --good: #6FCB9E;
+    --good-bg: #12332A;
+    --bad: #E38A73;
+    --bad-bg: #3A2019;
+    --card-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 24px -14px rgba(0,0,0,0.6);
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    direction: rtl;
+    text-align: right;
+    padding-inline: 0;
+    line-height: 1.85;
+    font-size: 16px;
+  }
+  .num{ font-family:"Fira Code","Vazirmatn",monospace; font-variant-numeric: tabular-nums; }
+  img{ max-width:100%; }
+  [hidden]{ display:none !important; }
+
+  .wrap{ max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
+
+  .hero{
+    background:
+      radial-gradient(1100px 420px at 85% -10%, rgba(201,118,46,0.16), transparent 60%),
+      linear-gradient(160deg, var(--petrol-900) 0%, var(--petrol-700) 100%);
+    color: var(--hero-ink);
+    padding-block: 52px 40px;
+    border-bottom: 4px solid var(--copper-500);
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size: 13px; letter-spacing: .04em; font-weight:600;
+    color: var(--copper-300);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1{
+    font-family:"Vazirmatn"; font-weight:800; font-size: clamp(24px,3.6vw,36px);
+    margin: 0 0 12px; text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .hero p.lead{
+    color: var(--hero-ink-soft); font-size: 17px; max-width: 66ch; margin: 0 0 22px;
+  }
+  .hero .meta{ color: var(--petrol-300); font-size: 13.5px; display:flex; gap:18px; flex-wrap:wrap; }
+
+  .kpi-row{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:10px;
+    margin-top: 30px;
+  }
+  @media (max-width:700px){ .kpi-row{ grid-template-columns: repeat(2, 1fr); } }
+  .kpi{
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 12px;
+    padding: 14px 12px;
+  }
+  .kpi .v{ font-family:"Fira Code"; font-variant-numeric:tabular-nums; font-weight:600; font-size: 20px; color:#fff; }
+  .kpi .v small{ font-size:12px; font-weight:500; color:var(--petrol-200,#D7E2E4); }
+  .kpi .l{ font-size: 12px; color: var(--petrol-300); margin-top: 4px; }
+
+  main{ padding-block: 44px 30px; }
+  section{ margin-bottom: 46px; }
+  .sec-head{
+    display:flex; align-items:baseline; gap:12px;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 10px; margin-bottom: 18px;
+  }
+  .sec-num{
+    font-family:"Fira Code"; font-weight:600; font-size:13px;
+    color: var(--bg-soft); background: var(--copper-500);
+    border-radius: 7px; padding: 3px 9px; flex-shrink:0;
+  }
+  h2{ font-size: 21px; font-weight:800; margin:0; color: var(--petrol-700); }
+  :root[data-theme="dark"] h2, @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) h2{ color: var(--copper-400); } }
+  h3{ font-size: 16.5px; font-weight:700; margin: 26px 0 10px; color: var(--petrol-600); }
+  :root[data-theme="dark"] h3, @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) h3{ color: var(--petrol-100); } }
+  p{ margin: 0 0 12px; color: var(--ink-soft); max-width: 76ch; }
+  strong{ color: var(--ink); font-weight:700; }
+  ul.plain{ margin:0 0 12px; padding-inline-start:0; list-style:none; }
+  ul.plain li{ position:relative; padding-inline-end:18px; margin-bottom:8px; color:var(--ink-soft); max-width:76ch; }
+  ul.plain li::before{ content:'•'; position:absolute; right:0; top:0; color:var(--copper-500); font-weight:700; }
+
+  .callout{
+    background: var(--petrol-50); border: 1px solid var(--line-soft);
+    border-inline-start: 4px solid var(--petrol-500);
+    border-radius: 10px; padding: 14px 16px; margin: 16px 0;
+  }
+  .callout p{ margin:0; color: var(--ink-soft); max-width: none; }
+  .callout p + p{ margin-top:8px; }
+  .callout.copper{ border-inline-start-color: var(--copper-500); background: var(--copper-50); }
+
+  .cards{ display:grid; grid-template-columns: repeat(2,1fr); gap:14px; margin: 18px 0; }
+  @media (max-width:700px){ .cards{ grid-template-columns: 1fr; } }
+  .card{
+    background: var(--bg-soft); border:1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px; box-shadow: var(--card-shadow);
+  }
+  .card .tag{
+    display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.02em;
+    padding: 3px 10px; border-radius:999px; margin-bottom:10px;
+    background: var(--petrol-50); color: var(--petrol-700);
+  }
+  :root[data-theme="dark"] .card .tag, @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .card .tag{ color: var(--copper-400); } }
+  .card .tag.bad{ background: var(--bad-bg); color: var(--bad); }
+  .card .tag.good{ background: var(--good-bg); color: var(--good); }
+  .card p{ margin:0; font-size: 14.5px; }
+  .card h4{ margin:0 0 6px; font-size:14.5px; color:var(--ink); }
+
+  .chart-box{
+    background: var(--bg-soft); border:1px solid var(--line); border-radius: 14px;
+    padding: 18px 18px 8px; margin: 18px 0; box-shadow: var(--card-shadow);
+  }
+  .chart-box .cap{ font-size:12.5px; color:var(--muted); text-align:center; margin-top:6px; padding-bottom:10px; }
+  .chart-h{ position:relative; width:100%; }
+
+  .table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius: 12px; margin: 14px 0; box-shadow: var(--card-shadow); }
+  table{ width:100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+  thead th{
+    background: var(--petrol-700); color: #fff; font-weight:700; text-align:right;
+    padding: 10px 12px; white-space: nowrap; font-size: 13px;
+  }
+  tbody td{ padding: 9px 12px; border-top: 1px solid var(--line-soft); color: var(--ink-soft); vertical-align:top; }
+  tbody tr:nth-child(even){ background: var(--petrol-50); }
+  tbody tr.hl td{ background: var(--copper-50); font-weight:700; color: var(--ink); }
+  tbody td:first-child{ font-weight:700; color: var(--ink); white-space:nowrap; }
+  .num-cell{ font-family:"Fira Code"; font-variant-numeric:tabular-nums; }
+
+  figure{ margin: 16px 0; }
+  figure img{ border-radius: 12px; border: 1px solid var(--line); display:block; box-shadow: var(--card-shadow); width:100%; }
+  figcaption{ font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+  .pill-row{ display:flex; gap:10px; flex-wrap:wrap; margin: 14px 0; }
+  .pill{
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    background: var(--bg-soft); border:1px solid var(--line); border-radius: 12px;
+    padding: 12px 20px; min-width: 120px; box-shadow: var(--card-shadow); flex:1;
+  }
+  .pill .p{ font-family:"Fira Code"; font-size:20px; font-weight:700; color:var(--petrol-700); }
+  :root[data-theme="dark"] .pill .p, @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .pill .p{ color: var(--copper-400); } }
+  .pill .p.bad{ color: var(--bad); }
+  .pill .p.good{ color: var(--good); }
+  .pill .n{ font-size:12.5px; color:var(--muted); margin-top:2px; text-align:center; }
+
+  footer{
+    border-top:1px solid var(--line); margin-top: 30px; padding-block: 26px 46px;
+    color: var(--muted); font-size: 13px;
+  }
+  footer p{ margin:0 0 8px; max-width:none; }
+
+  a{ color: var(--copper-600); }
+  :root[data-theme="dark"] a, @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) a{ color: var(--copper-400); } }
+
+  p.src{ font-size:12.5px; color:var(--muted); margin-top:-4px; }
+  .tcap{ font-weight:800; font-size:15px; color:var(--petrol-700); margin:26px 0 8px; }
+  :root[data-theme="dark"] .tcap{ color: var(--copper-400); }
+  .t-wrap tbody td:first-child{ white-space:normal; min-width:150px; }
+  .t-wrap table{ min-width: 760px; }
+  .grade{ font-size:12px; color:var(--muted); font-weight:600; white-space:nowrap; }
+  sup.cite{ font-size:11px; line-height:0; margin-inline:1px; }
+  sup.cite a{ text-decoration:none; font-weight:700; color:var(--copper-600); }
+  .formula{ direction:rtl; font-size:16px; text-align:center; }
+  .formula p{ text-align:center; font-weight:700; color:var(--ink); }
+  td.st-ok{ background:var(--good-bg) !important; color:var(--good) !important; font-weight:700; }
+  td.st-unk{ background:#FFF3CF !important; color:#8A6410 !important; font-weight:700; }
+  td.st-bad{ background:var(--bad-bg) !important; color:var(--bad) !important; font-weight:700; }
+  :root[data-theme="dark"] td.st-unk{ background:#3A3012 !important; color:#E8C766 !important; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) td.st-unk{ background:#3A3012 !important; color:#E8C766 !important; } }
+  ol.srcs{ list-style:none; padding:0; margin:0; counter-reset:s; }
+  ol.srcs li{ position:relative; padding-inline-start:44px; margin-bottom:9px; font-size:14px; color:var(--ink-soft); max-width:none; }
+  ol.srcs li .n{ position:absolute; right:0; top:0; font-family:"Fira Code"; font-weight:600; font-size:12px;
+    background:var(--petrol-50); color:var(--petrol-700); border:1px solid var(--line-soft); border-radius:7px; padding:1px 8px; }
+  ol.srcs li a{ direction:ltr; unicode-bidi:embed; word-break:break-all; }
+
+  .tcap{ font-weight:800; font-size:15px; color:var(--petrol-700); margin:26px 0 8px; }
+  :root[data-theme="dark"] .tcap{ color: var(--copper-400); }
+  .t-wrap tbody td:first-child{ white-space:normal; min-width:150px; }
+  .t-wrap table{ min-width: 760px; }
+  td.neg{ background:var(--bad-bg) !important; color:var(--bad) !important; font-weight:700; }
+  td.pos{ background:var(--good-bg) !important; color:var(--good) !important; font-weight:700; }
+  ul.pts{ margin:10px 0 14px; padding-inline-start:22px; }
+  ul.pts li{ margin-bottom:8px; max-width:none; }
+  ol.srcs{ list-style:none; padding:0; margin:0; }
+  ol.srcs li{ position:relative; padding-inline-start:44px; margin-bottom:9px; font-size:14px; color:var(--ink-soft); max-width:none; }
+  ol.srcs li .n{ position:absolute; right:0; top:0; font-family:"Fira Code"; font-weight:600; font-size:12px;
+    background:var(--petrol-50); color:var(--petrol-700); border:1px solid var(--line-soft); border-radius:7px; padding:1px 8px; }
+  ol.srcs li a{ direction:ltr; unicode-bidi:embed; word-break:break-all; }
+
+  .map-box{ background: var(--bg-soft); border:1px solid var(--line); border-radius: 14px; padding: 12px; margin: 18px 0; box-shadow: var(--card-shadow); }
+  .map-box .cap{ font-size:12.5px; color:var(--muted); text-align:center; margin-top:8px; }
+  .kpi-row.six{ grid-template-columns: repeat(3, 1fr); }
+  @media (max-width:700px){ .kpi-row.six{ grid-template-columns: repeat(2, 1fr); } }
+  .bars{ margin:14px 0 18px; }
+  .bars .brow{ display:grid; grid-template-columns:150px 1fr 120px; gap:10px; align-items:center; margin:7px 0; }
+  .bars .bl{ color:var(--ink-soft); }
+  .bars .bb{ background:var(--line-soft); border-radius:6px; height:16px; overflow:hidden; display:block; }
+  .bars .bb i{ display:block; height:100%; background:var(--petrol-500); border-radius:6px; }
+  .bars .bv{ font-variant-numeric:tabular-nums; }
+  .stack{ display:flex; height:38px; border-radius:9px; overflow:hidden; margin:6px 0 4px; }
+  .stack .seg{ display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; white-space:nowrap; overflow:hidden; padding:0 6px; }
+  .stack .s0{ background:var(--copper-500); } .stack .s1{ background:var(--petrol-700); } .stack .s2{ background:var(--petrol-500); } .stack .s3{ background:#7b8794; }
+  tr.grp td{ background:var(--line-soft); font-weight:700; }
+  .map-img{ margin:16px 0; text-align:center; } .map-img img{ max-width:100%; border-radius:12px; }
+  @media (max-width:700px){ .bars .brow{ grid-template-columns:100px 1fr 90px; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">تحقیقات بازار صادراتی &middot; کد تعرفه ۲۸۳۶۳۰ &middot; جوش شیرین (بی‌کربنات سدیم)</span>
+    <h1>بازار جوش شیرین افغانستان در سال ۱۴۰۴</h1>
+    <p class="lead">گزارش تصمیم‌گیری هیئت‌مدیره • دسامبر ۲۰۲۶</p>
+    <div class="kpi-row six"><div class="kpi"><div class="v">۸٬۱۰۵ <small>تن</small></div><div class="l">واردات افغانستان در سال ۱۴۰۳ (ثبت گمرک افغانستان)</div></div><div class="kpi"><div class="v">۱٬۹۳۰ <small>تن</small></div><div class="l">واردات بهار ۱۴۰۴ (ثبت گمرک افغانستان، سه ماه)</div></div><div class="kpi"><div class="v">۴٬۵۵۹ <small>تن</small></div><div class="l">حداقل مستند سال ۱۴۰۴ (ایران ده ماه + پاکستان و چین بهار)</div></div></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section id="s1">
+<div class="sec-head"><span class="sec-num">۱</span><h2>خلاصه مدیریتی</h2></div>
+<p>این گزارش بازار جوش شیرین (بی‌کربنات سدیم، کد ۲۸۳۶۳۰) افغانستان را برای سال ۱۴۰۴ بررسی می‌کند. سال ۱۴۰۴ شمسی از مارس ۲۰۲۵ تا مارس ۲۰۲۶ است. دو منبع اصلی عبارت‌اند از گزارش بهار ۱۴۰۴ گمرک افغانستان (سه ماه) و آمار ده‌ماهه گمرک ایران. دوره این دو منبع یکسان نیست و در این گزارش با هم تطبیق داده شده‌اند.</p>
+<div class="table-wrap t-wrap"><table><thead><tr><th>موضوع</th><th>یافته</th><th>اثر بر تصمیم</th></tr></thead><tbody><tr><td>اندازه بازار</td><td>واردات ۱۴۰۳ برابر ۸٬۱۰۵ تن بود. برای ۱۴۰۴ سه برآورد محاسبه شده است: کف مستند ۴٬۵۵۹ تن، برآورد پایه ۵٬۶۸۹ تن و سقف بر پایه نرخ ماهانه بهار ۷٬۷۲۰ تن.</td><td>بازار ۱۴۰۴ به احتمال زیاد میان ۵٬۷۰۰ و ۷٬۷۰۰ تن قرار دارد؛ یعنی ۵ تا ۳۰ درصد کمتر از ۱۴۰۳. آمار کامل سال هنوز منتشر نشده است.</td></tr><tr><td>سهم ایران</td><td>سهم ایران در واردات ثبت‌شده افغانستان از ۶۴٫۶ درصد در ۱۴۰۳ به ۴۴٫۱ درصد در بهار ۱۴۰۴ رسید. صادرات ایران در ده ماه ۱۴۰۴ برابر ۳٬۴۸۱ تن و میانگین ماهانه آن ۳۴۸ تن است.</td><td>ایران همچنان بزرگ‌ترین عرضه‌کننده تکی است، اما در بهار ۱۴۰۴ پاکستان پیش افتاد.</td></tr><tr><td>پاکستان</td><td>واردات ثبت‌شده از پاکستان در سه ماه بهار ۱۴۰۴ برابر ۱٬۰۷۰ تن بود. این مقدار ۶۲ درصد کل سال ۱۴۰۳ (۱٬۷۱۶ تن) است.</td><td>قیمت‌گذاری و مسیر تحویل باید با فشار پاکستان سنجیده شود. بسته شدن مرز پاکستان از اکتبر ۲۰۲۵ می‌تواند این روند را تغییر داده باشد.</td></tr><tr><td>گرید دارویی</td><td>تقاضای دیالیز حدود ۱۹ تا ۵۳ تن در سال برآورد می‌شود. صادرات گرید دارویی ایران در ده ماه ۱۴۰۴ فقط ۶ تن بوده است.</td><td>بازاری کوچک و مشروط به ثبت دارویی است.</td></tr></tbody></table></div>
+</section>
+<section id="s2">
+<div class="sec-head"><span class="sec-num">۲</span><h2>جمعیت و اقتصاد</h2></div>
+<p>جمعیت داخلی افغانستان در سال ۱۴۰۴ طبق آمار دولتی برابر ۳۶٬۴۳۵٬۱۹۷ نفر و برآورد های  بین‌المللی ۲۰۲۵ برابر ۴۳٬۸۴۴٬۱۱۱ نفر است. تولید ناخالص سرانه در سال ۲۰۲۴ حدود ۴۱۷ دلار است. جمع جمعیت ۳۴ ولایت ۳۴٬۹۳۵٬۱۹۷ نفر است. اختلاف دقیق ۱٬۵۰۰٬۰۰۰ نفری با رقم ملی با برآورد اعلام‌شده برای کوچی‌ها منطبق است و به ولایتی نسبت داده نشده است.</p>
+<h3>هشت ولایت پرجمعیت (نفر، ۱۴۰۴)</h3>
+<div class="bars">
+<div class="brow"><span class="bl">کابل</span><span class="bb"><i style="width:100.0%"></i></span><span class="bv">۶٬۱۷۳٬۴۹۴ <small>نفر</small></span></div>
+<div class="brow"><span class="bl">هرات</span><span class="bb"><i style="width:38.6%"></i></span><span class="bv">۲٬۳۸۳٬۲۰۲ <small>نفر</small></span></div>
+<div class="brow"><span class="bl">ننگرهار</span><span class="bb"><i style="width:30.4%"></i></span><span class="bv">۱٬۸۷۷٬۲۳۲ <small>نفر</small></span></div>
+<div class="brow"><span class="bl">بلخ</span><span class="bb"><i style="width:25.8%"></i></span><span class="bv">۱٬۵۹۵٬۸۱۴ <small>نفر</small></span></div>
+<div class="brow"><span class="bl">هلمند</span><span class="bb"><i style="width:25.6%"></i></span><span class="bv">۱٬۵۸۰٬۳۴۵ <small>نفر</small></span></div>
+<div class="brow"><span class="bl">قندهار</span><span class="bb"><i style="width:25.4%"></i></span><span class="bv">۱٬۵۶۷٬۹۸۰ <small>نفر</small></span></div>
+<div class="brow"><span class="bl">غزنی</span><span class="bb"><i style="width:24.1%"></i></span><span class="bv">۱٬۴۸۷٬۴۱۰ <small>نفر</small></span></div>
+<div class="brow"><span class="bl">قندوز</span><span class="bb"><i style="width:20.4%"></i></span><span class="bv">۱٬۲۵۸٬۵۳۵ <small>نفر</small></span></div>
+</div>
+<p>کابل و هرات ۲۴٫۵ درصد جمعیت ولایتی را دارند. جمعیت به‌تنهایی حجم خرید هر ولایت را مشخص نمی‌کند.</p>
+<h3>مصرف سرانه سالانه جوش شیرین (واردات ۱۴۰۳ بر جمعیت همان دوره)</h3>
+<div class="table-wrap t-wrap"><table><thead><tr><th>سری جمعیت</th><th>جمعیت</th><th>عرضه سرانه</th></tr></thead><tbody><tr><td>داخلی ۱۴۰۳</td><td>حدود ۳۵٬۷۰۰٬۰۰۰ نفر</td><td>۲۲۷ گرم</td></tr><tr><td>بین‌المللی ۲۰۲۴</td><td>۴۲٬۶۴۷٬۴۹۲ نفر</td><td>۱۹۰ گرم</td></tr></tbody></table></div>
+<p>سرانه مصرف همه کاربردها را در بر می‌گیرد. سال ۲۰۲۴ تقریب میلادی سال ۱۴۰۳ است.</p>
+</section>
+<section id="s3">
+<div class="sec-head"><span class="sec-num">۳</span><h2>واردات افغانستان به تفکیک مبدأ و سال</h2></div>
+<p>جدول زیر همه آمار موجود را در یک جدول یکپارچه و به ترتیب زمانی می‌آورد. هر ردیف منبع و دوره خود را دارد. اولویت منبع چنین است: گمرک افغانستان و گمرک ایران (آمار ملی)، سپس پایگاه WITS (آمار آینه‌ای که از گزارش کشور مقابل می‌آید). ردیف‌های «جمع» فقط از گمرک افغانستان گرفته شده‌اند و با ردیف‌های منابع دیگر جمع نمی‌شوند.</p>
+<div class="table-wrap t-wrap"><table><thead><tr><th>مبدأ</th><th>منبع و دوره</th><th>تناژ (تن)</th><th>ارزش واحد (دلار در تن)</th><th>سهم</th></tr></thead><tbody><tr class="grp"><td colspan="5">سال ۱۴۰۲ (مارس ۲۰۲۳ تا مارس ۲۰۲۴) و سال ۲۰۲۳ میلادی</td></tr><tr><td>ایران</td><td>گمرک ایران، ۱۴۰۲</td><td class="num-cell">۲٬۸۲۹</td><td class="num-cell">۲۴۱</td><td class="num-cell">—</td></tr><tr><td>ایران</td><td>WITS، ۲۰۲۳</td><td class="num-cell">۲٬۹۷۷</td><td class="num-cell">—</td><td class="num-cell">—</td></tr><tr><td>پاکستان</td><td>WITS، ۲۰۲۳</td><td class="num-cell">۱٬۲۸۸</td><td class="num-cell">—</td><td class="num-cell">—</td></tr><tr><td>هند</td><td>WITS، ۲۰۲۳</td><td class="num-cell">۳</td><td class="num-cell">—</td><td class="num-cell">—</td></tr><tr class="grp"><td colspan="5">سال ۱۴۰۳ (مارس ۲۰۲۴ تا مارس ۲۰۲۵) و سال ۲۰۲۴ میلادی</td></tr><tr><td>ایران</td><td>گمرک افغانستان، ۱۴۰۳</td><td class="num-cell">۵٬۲۳۸</td><td class="num-cell">۴۹۴</td><td>۶۴٫۶٪</td></tr><tr><td>ایران</td><td>گمرک ایران، ۱۴۰۳</td><td class="num-cell">۴٬۷۴۴</td><td class="num-cell">۱۸۹</td><td class="num-cell">—</td></tr><tr><td>پاکستان</td><td>گمرک افغانستان، ۱۴۰۳</td><td class="num-cell">۱٬۷۱۶</td><td class="num-cell">۴۵۳</td><td>۲۱٫۲٪</td></tr><tr><td>پاکستان</td><td>WITS، ۲۰۲۴</td><td class="num-cell">۱٬۶۱۶</td><td class="num-cell">۳۰۸</td><td class="num-cell">—</td></tr><tr><td>ازبکستان (ثبت‌شده به‌عنوان مبدأ)</td><td>گمرک افغانستان، ۱۴۰۳</td><td class="num-cell">۱٬۱۲۶</td><td class="num-cell">۴۰۳</td><td>۱۳٫۹٪</td></tr><tr><td>چین</td><td>گمرک افغانستان، ۱۴۰۳</td><td>کمتر از ۱</td><td class="num-cell">—</td><td>۰٫۰٪</td></tr><tr><td>سایر (سنگاپور، رومانی، آلمان)</td><td>گمرک افغانستان، ۱۴۰۳</td><td class="num-cell">۲۵</td><td class="num-cell">۷۴۱</td><td>۰٫۳٪</td></tr><tr><td>هند</td><td>WITS، ۲۰۲۴</td><td class="num-cell">۶</td><td class="num-cell">—</td><td class="num-cell">—</td></tr><tr class="hl"><td>جمع واردات</td><td>گمرک افغانستان، ۱۴۰۳</td><td class="num-cell">۸٬۱۰۵</td><td class="num-cell">۴۷۳</td><td>۱۰۰٪</td></tr><tr class="grp"><td colspan="5">سال ۱۴۰۴ (مارس ۲۰۲۵ تا مارس ۲۰۲۶) و سال ۲۰۲۵ میلادی</td></tr><tr><td>ایران</td><td>گمرک ایران، ده ماه ۱۴۰۴</td><td class="num-cell">۳٬۴۸۱</td><td class="num-cell">۱۸۱</td><td class="num-cell">—</td></tr><tr><td>ایران</td><td>گمرک افغانستان، بهار ۱۴۰۴</td><td class="num-cell">۸۵۲</td><td class="num-cell">۵۰۰</td><td>۴۴٫۱٪</td></tr><tr><td>پاکستان</td><td>گمرک افغانستان، بهار ۱۴۰۴</td><td class="num-cell">۱٬۰۷۰</td><td class="num-cell">۵۱۴</td><td>۵۵٫۴٪</td></tr><tr><td>ازبکستان</td><td>گمرک افغانستان، بهار ۱۴۰۴</td><td class="num-cell">۰</td><td class="num-cell">—</td><td>۰٫۰٪</td></tr><tr><td>چین</td><td>گمرک افغانستان، بهار ۱۴۰۴</td><td class="num-cell">۸</td><td class="num-cell">۳۲۰</td><td>۰٫۴٪</td></tr><tr class="hl"><td>جمع واردات بهار</td><td>گمرک افغانستان، بهار ۱۴۰۴</td><td class="num-cell">۱٬۹۳۰</td><td class="num-cell">۵۰۷</td><td>۱۰۰٪</td></tr><tr><td>پاکستان</td><td>WITS، ۲۰۲۵ (دوازده ماه)</td><td class="num-cell">۱٬۸۲۶</td><td class="num-cell">۲۹۸</td><td class="num-cell">—</td></tr><tr><td>هند</td><td>WITS، ۲۰۲۵</td><td class="num-cell">۲</td><td class="num-cell">—</td><td class="num-cell">—</td></tr></tbody></table></div>
+<p>نقش منابع: ردیف‌های گمرک ایران صادرات ایران را از دید ایران و ردیف‌های گمرک افغانستان واردات را از دید افغانستان نشان می‌دهند. ردیف‌های WITS برای پاکستان و هند صادرات آن کشورها به افغانستان را نشان می‌دهند. سهم‌ها فقط برای ردیف‌های گمرک افغانستان محاسبه شده‌اند.</p>
+<h3>ترکیب مبدأ واردات ثبت‌شده در افغانستان</h3>
+<p>سال ۱۴۰۳ (۸٬۱۰۵ تن)</p>
+<div class="stack"><span class="seg s0" style="flex:64.6" title="ایران ۶۴٫۶٪">ایران ۶۴٫۶٪</span><span class="seg s1" style="flex:21.2" title="پاکستان ۲۱٫۲٪">پاکستان ۲۱٫۲٪</span><span class="seg s2" style="flex:13.9" title="ازبکستان ۱۳٫۹٪">ازبکستان ۱۳٫۹٪</span></div>
+<p>بهار ۱۴۰۴ (۱٬۹۳۰ تن)</p>
+<div class="stack"><span class="seg s0" style="flex:44.1" title="ایران ۴۴٫۱٪">ایران ۴۴٫۱٪</span><span class="seg s1" style="flex:55.4" title="پاکستان ۵۵٫۴٪">پاکستان ۵۵٫۴٪</span></div>
+<h3>صادرات ایران به افغانستان به تفکیک سال (گمرک ایران، تن)</h3>
+<div class="bars">
+<div class="brow"><span class="bl">۱۴۰۲ (دوازده ماه)</span><span class="bb"><i style="width:59.6%"></i></span><span class="bv">۲٬۸۲۹ <small>تن</small></span></div>
+<div class="brow"><span class="bl">۱۴۰۳ (دوازده ماه)</span><span class="bb"><i style="width:100.0%"></i></span><span class="bv">۴٬۷۴۴ <small>تن</small></span></div>
+<div class="brow"><span class="bl">۱۴۰۴ (ده ماه)</span><span class="bb"><i style="width:73.4%"></i></span><span class="bv">۳٬۴۸۱ <small>تن</small></span></div>
+</div>
+<p>صادرات ایران در ۱۴۰۳ نسبت به ۱۴۰۲ حدود ۶۸ درصد رشد داشت و ۹۵٫۴ درصد آن از گمرک مشهد ثبت شد. تعداد ماه‌های ۱۴۰۴ کمتر از دو سال دیگر است و مقایسه مستقیم میله‌ها بدون تعدیل ماه درست نیست.</p>
+<h3>ملاحظات کیفیت آمار</h3>
+<ul class="pts">
+<li>در ۱۴۰۳ افغانستان ۴۹۳ تن (۱۰٫۴ درصد) بیشتر از رقم صادرات گمرک ایران وارد کرده است. اختلاف ناشی از تفاوت ثبت، زمان عبور کالا و شرح کالا است.</li>
+<li>ارزش واحد ثبت‌شده در افغانستان (۴۹۴ تا ۵۰۰ دلار) حدود ۲٫۷ برابر ارزش واحد گمرک ایران (۱۸۱ تا ۱۸۹ دلار) است. ارزش‌های افغانستان فقط برای مقایسه ایران و پاکستان در یک مبنا مناسب‌اند.</li>
+<li>در ۲۰۲۴ کل صادرات ازبکستان به همه جهان حدود ۷۹۵ تن بود، ولی افغانستان ۱٬۱۲۶ تن با مبدأ ازبکستان ثبت کرده است. بنابراین ثبت ازبکستان به‌عنوان مبدأ را نمی‌توان تولید ازبکستان دانست و احتمال ترانزیت کالای کشور دیگر وجود دارد. در بهار ۱۴۰۴ هیچ واردی با مبدأ ازبکستان ثبت نشده است.</li>
+<li>برای چین و ترکیه ردیف قابل توجهی به مقصد افغانستان در آمار صادرات آن‌ها دیده نشد. هند در ۲۰۲۵ حدود ۲ تن صادر کرده است.</li>
+</ul>
+</section>
+<section id="s4">
+<div class="sec-head"><span class="sec-num">۴</span><h2>تطبیق آمار گمرک ایران و گمرک افغانستان در سال ۱۴۰۴</h2></div>
+<p>آمار ایران ده ماه ۱۴۰۴ (فروردین تا دی) و آمار افغانستان سه ماه بهار ۱۴۰۴ را پوشش می‌دهند. بهار در ده ماه ایران قرار دارد. برای تطبیق، میانگین ماهانه هر منبع محاسبه شد و با سال ۱۴۰۳ سنجیده شد.</p>
+<div class="table-wrap t-wrap"><table><thead><tr><th>شاخص (تن در ماه)</th><th>۱۴۰۳</th><th>۱۴۰۴</th></tr></thead><tbody><tr><td>ایران، گمرک ایران</td><td>۳۹۵ (۴٬۷۴۴ تن در ۱۲ ماه)</td><td>۳۴۸ (۳٬۴۸۱ تن در ۱۰ ماه)</td></tr><tr><td>ایران، گمرک افغانستان</td><td>۴۳۷ (۵٬۲۳۸ تن در ۱۲ ماه)</td><td>۲۸۴ (۸۵۲ تن در ۳ ماه)</td></tr><tr><td>پاکستان، گمرک افغانستان</td><td>۱۴۳ (۱٬۷۱۶ تن در ۱۲ ماه)</td><td>۳۵۷ (۱٬۰۷۰ تن در ۳ ماه)</td></tr><tr><td>کل، گمرک افغانستان</td><td>۶۷۵ (۸٬۱۰۵ تن در ۱۲ ماه)</td><td>۶۴۳ (۱٬۹۳۰ تن در ۳ ماه)</td></tr></tbody></table></div>
+<ul class="pts">
+<li>نسبت ثبت افغانستان به ایران در ۱۴۰۳ برابر ۱٫۱۰ بود. اگر همین نسبت در ۱۴۰۴ برقرار باشد، ورود ثبت‌شده کالای ایرانی در ده ماه حدود ۳٬۸۴۳ تن و میانگین ماهانه آن ۳۸۴ تن می‌شود. میانگین بهار (۲۸۴ تن) حدود ۲۶ درصد کمتر از این مقدار است. بهار ۱۴۰۴ بنابراین دوره‌ای ضعیف‌تر از میانگین بوده است. جنگ ژوئن ۲۰۲۵ و رقابت پاکستان می‌توانند از دلایل آن باشند. آمار ماهانه گمرک ایران برای تأیید این نتیجه در این گزارش به کار نرفته است.</li>
+<li>میانگین ماهانه کل واردات افغانستان در بهار ۱۴۰۴ (۶۴۳ تن) تنها ۵ درصد کمتر از میانگین ۱۴۰۳ (۶۷۵ تن) است. کاهش ایران با افزایش پاکستان جبران شده است.</li>
+<li>رقم پاکستان در بهار ۱۴۰۴ (۱٬۰۷۰ تن) از کل صادرات پاکستان به افغانستان در ۲۰۲۵ در پایگاه WITS (۱٬۸۲۶ تن) کمتر است و با آن سازگار است. بیش از نیمی از صادرات سال میلادی پاکستان بنابراین در سه ماه بهار انجام شده و در ماه‌های بعد جریان پاکستان کند بوده است. این برداشت از مقایسه دو دوره نزدیک به هم به دست آمده و قطعی نیست.</li>
+<li>ارزش واحد ایران در گمرک افغانستان از ۴۹۴ به ۵۰۰ دلار رسید (۱٫۲ درصد بیشتر) و در گمرک ایران از ۱۸۹ به ۱۸۱ دلار رسید (۴٫۲ درصد کمتر). ارزش واحد پاکستان از ۴۵۳ به ۵۱۴ دلار رسید (۱۳٫۵ درصد بیشتر).</li>
+</ul>
+<h3>برآورد واردات کل سال ۱۴۰۴</h3>
+<div class="table-wrap t-wrap"><table><thead><tr><th>سناریو</th><th>فرض</th><th>واردات (تن)</th><th>تغییر نسبت به ۱۴۰۳</th><th>سرانه (گرم)</th></tr></thead><tbody><tr><td>کف مستند</td><td>فقط جریان‌های ثبت‌شده: ایران ده ماه (گمرک ایران ۳٬۴۸۱) و پاکستان و چین بهار (۱٬۰۷۸)</td><td class="num-cell">۴٬۵۵۹</td><td>۴۴٪ کمتر</td><td class="num-cell">۱۲۵</td></tr><tr><td>برآورد پایه</td><td>ایران دوازده ماه با میانگین ده ماه (۴٬۱۷۷ در گمرک ایران) و ضریب ۱٫۱۰ برای مبنای افغانستان (۴٬۶۱۱)، پاکستان و چین فقط بهار (۱٬۰۷۸)</td><td class="num-cell">۵٬۶۸۹</td><td>۳۰٪ کمتر</td><td class="num-cell">۱۵۶</td></tr><tr><td>سقف</td><td>نرخ ماهانه بهار (۶۴۳ تن) برای دوازده ماه</td><td class="num-cell">۷٬۷۲۰</td><td>۵٪ کمتر</td><td class="num-cell">۲۱۲</td></tr></tbody></table></div>
+<h3>خوراک مرغ گوشتی (آزمون حساسیت)</h3>
+<p>پژوهش دانشگاه قندهار نیاز سالانه خوراک مرغ گوشتی را ۹۸۹٬۰۹۰ تن و تعداد جوجه یک‌روزه را ۱۰۶٫۶۴ میلیون گزارش کرده است. نسبت این دو ۹٫۲۸ کیلوگرم خوراک برای هر جوجه می‌شود. دو برآورد از یک پژوهش‌اند و هم‌پوشانی کامل ندارند.</p>
+<div class="table-wrap t-wrap"><table><thead><tr><th>مبنای خوراک</th><th>سهم فرضی خوراک مشمول</th><th>کیلوگرم در تن خوراک</th><th>جوش شیرین (تن در سال)</th></tr></thead><tbody><tr><td>مقاله، ۹۸۹٬۰۹۰ تن</td><td>۲۵٪</td><td class="num-cell">۱</td><td class="num-cell">۲۴۷</td></tr><tr><td>همان</td><td>۵۰٪</td><td class="num-cell">۱</td><td class="num-cell">۴۹۵</td></tr><tr><td>همان</td><td>۷۵٪</td><td class="num-cell">۲</td><td class="num-cell">۱٬۴۸۴</td></tr><tr><td>۱۰۶٫۶۴ میلیون جوجه × ۴ کیلوگرم</td><td>۵۰٪</td><td class="num-cell">۲</td><td class="num-cell">۴۱۶</td></tr></tbody></table></div>
+<p>این اعداد سهم اندازه‌گیری‌شده نیستند و فقط حساسیت به مبنای محاسبه را نشان می‌دهند.</p>
+<h3>گرید ثبت‌شده و نان و صنایع غذایی</h3>
+<p>برای تقسیم بازار به نان، بیسکویت، دام و سایر صنایع شواهد کافی وجود ندارد. فائو نیاز وارداتی غلات ۲۰۲۶/۲۷ را ۴٫۶ میلیون تن، عمدتاً آرد، برآورد کرده است. این رقم بدون سهم کاربرد جوش شیرین به تناژ تقاضا تبدیل نشده است.</p>
+</section>
+<section id="s5">
+<div class="sec-head"><span class="sec-num">۵</span><h2>گرید دارویی (دیالیز و صنعت دارو)</h2></div>
+<p>گرید دارویی بی‌کربنات سدیم در دو مسیر مصرف می‌شود: ساخت محلول دیالیز (همودیالیز) و ساخت فرآورده‌های دارویی مانند ضداسید و قرص جوشان. این بخش هر دو مسیر را برای افغانستان بررسی می‌کند.</p>
+<h3>بیماران همودیالیز و ظرفیت درمان</h3>
+<ul class="pts">
+<li>وزارت صحت عامه افغانستان در گزارش سال ۱۴۰۴ اعلام کرده است که خدمات همودیالیز در ۲۲ ولایت به ۵۸٬۵۵۵ بیمار ارائه شده است. برای مقایسه، تعداد ولایت‌های دارای واحد همودیالیز در نوامبر ۲۰۲۴ برابر ۲۰ بود.</li>
+<li>در سند پژوهشی  بریتانیایی ظرفیت کشور حدود ۲۰۰ دستگاه همودیالیز، متمرکز در کابل، جلال‌آباد و مزارشریف، ذکر شده است. بیمارستان خصوصی لقمان حکیم در هرات ۴۰ دستگاه دارد.</li>
+</ul>
+<p>نکته تفسیر. رقم ۵۸٬۵۵۵ در گزارش وزارت «بیمار» نامیده شده است، اما با ظرفیت چند صد دستگاه و روزانه ۸۰ بیمار در یک بیمارستان، این عدد با شمار «نوبت‌های درمان» سازگارتر است، نه شمار بیماران مزمن. بنابراین برای محاسبه مصرف، همان شمار نوبت درمان در نظر گرفته شده است. شمار دقیق بیماران مزمن منتشر نشده است.</p>
+<h3>مقدار مورد نیاز بی‌کربنات سدیم برای دیالیز</h3>
+<div class="table-wrap t-wrap"><table><thead><tr><th>سناریو</th><th>شمار نوبت درمان در سال</th><th>مصرف سالانه (تن)</th></tr></thead><tbody><tr><td>گزارش ۱۴۰۴ وزارت صحت</td><td class="num-cell">۵۸٬۵۵۵</td><td>۱۹ تا ۲۱</td></tr><tr><td>سقف ظرفیت: ۲۰۰ دستگاه طبق گزارش بریتانیا</td><td class="num-cell">۱۵۰٬۰۰۰</td><td>۴۸ تا ۵۳</td></tr></tbody></table></div>
+<p>دامنه برآورد تقاضای دیالیز بنابراین حدود ۱۹ تا ۵۳ تن در سال است. محاسبه بر پایه واکنش شیمیایی و فرض‌های بالا انجام شده و آمار مشاهده‌شده مصرف نیست.</p>
+<h3>صنعت دارو و واردات گرید دارویی</h3>
+<ul class="pts">
+<li>وزارت صحت عامه در دسامبر ۲۰۲۵ اعلام کرد حدود ۱۳۰ کارخانه دارویی در افغانستان فعال است و بیش از ۶۰۰ نوع دارو تولید می‌کند. اتحادیه تولیدکنندگان سهم تولید داخلی از نیاز کشور را ۲۰ تا ۲۵ درصد می‌داند. هشت کارخانه از آن‌ها در هرات است و ممنوعیت واردات داروی پاکستانی به رشد آن‌ها کمک کرده است.</li>
+<li>گمرک ایران در ده ماه ۱۴۰۴ فقط ۶ تن بی‌کربنات سدیم گرید دارویی به افغانستان صادر کرده است. این مقدار حدود ۰٫۲ درصد از ۳٬۴۸۱ تن صادرات همان دوره و سرانه‌ای حدود ۰٫۱۷ گرم برای هر نفر در سال است.</li>
+<li>آمار گمرک افغانستان گرید دارویی را جدا ثبت نمی‌کند و کد ۲۸۳۶۳۰۰۰ همه گریدها را در بر می‌گیرد. در منابع بررسی‌شده تولید داخلی محلول یا پودر دیالیز در افغانستان دیده نشد.</li>
+</ul>
+<h3>قیمت</h3>
+<p>جمع‌بندی: تقاضای دیالیز حدود ۱۹ تا ۵۳ تن در سال است و با ۶ تن صادرات ایران فاصله دارد. این فاصله نشان می‌دهد بخشی از نیاز از مبدأهای دیگر یا به صورت فرآورده آماده تأمین می‌شود. ورود شرکت به این بازار به ثبت دارویی در سازمان غذا و دارو و مشتری مشخص (کارخانه یا بیمارستان) نیاز دارد.</p>
+</section>
+<section id="s6">
+<div class="sec-head"><span class="sec-num">۶</span><h2>شرایط عبور و مرزهای ورود</h2></div>
+<h3>سه گذرگاه رسمی ایران و افغانستان</h3>
+<div class="table-wrap t-wrap"><table><thead><tr><th>گذرگاه سمت ایران</th><th>گذرگاه سمت افغانستان</th><th>ولایت افغانستان</th><th>موقعیت (ایران / افغانستان)</th></tr></thead><tbody><tr><td>دوغارون (تایباد، خراسان رضوی)</td><td>اسلام‌قلعه</td><td>هرات</td><td>—  / ۳۴٫۶۵ شمالی، ۶۱٫۱۳ شرقی</td></tr><tr><td>ماهیرود (سربیشه، خراسان جنوبی)</td><td>شیخ ابونصر فراهی (ولسوالی شیب‌کوه)</td><td>فراه</td><td>۳۲٫۱۹ شمالی، ۶۰٫۷۰ شرقی / ۳۲٫۱۶ شمالی، ۶۰٫۸۷ شرقی</td></tr><tr><td>میلک (سیستان و بلوچستان)</td><td>زرنج</td><td>نیمروز</td><td>—  / ۳۰٫۹۶ شمالی، ۶۱٫۸۶ شرقی</td></tr></tbody></table></div>
+<ul class="pts">
+<li>ماهیرود روستایی در شهرستان سربیشه خراسان جنوبی است و حدود ۲۲۰ کیلومتر با مرکز استان (بیرجند) فاصله دارد. گذرگاه رسمی مقابل آن در افغانستان گمرک شیخ ابونصر فراهی است. این گذرگاه به ولایت فراه می‌رسد و هرات را مستقیم پوشش نمی‌دهد.</li>
+<li>جاده ابونصر فراهی پس از حدود ۱۳۰ کیلومتر در نزدیکی شهر فراه به شاهراه قندهار–هرات می‌پیوندد. بنابراین کالای رسیده از ماهیرود می‌تواند به هرات، قندهار و هلمند ادامه یابد.</li>
+<li>ماهیرود در سال‌های اخیر پررونق شده است: ترانزیت این گذرگاه در پنج ماه نخست سال ۱۴۰۵ ایران (مارس تا اوت ۲۰۲۶) ۹۰ درصد رشد کرد و به ۶۸۴٬۰۰۰ تن رسید. تهران ماهیرود شریان اصلی تجارت ایران و افغانستان معرفی شده است.</li>
+</ul>
+<h3>رویدادهای مرزی که بر مسیرها اثر می‌گذارند</h3>
+<div class="table-wrap t-wrap"><table><thead><tr><th>زمان</th><th>رویداد</th></tr></thead><tbody><tr><td>مارس ۲۰۲۵</td><td>گذرگاه تورخم پس از وقفه‌ای نزدیک به یک ماه باز شد. تخلیه صف می‌تواند یکی از توضیح‌های رشد نسبی پاکستان در بهار ۱۴۰۴ باشد.</td></tr><tr><td>ژوئن ۲۰۲۵</td><td>بانک جهانی کاهش تراز تجاری افغانستان را با افت هم‌زمان صادرات و واردات و تنش‌های منطقه‌ای گزارش کرد. جنگ ژوئن فقط با پایان بهار ۱۴۰۴ هم‌پوشانی دارد.</td></tr><tr><td>از اکتبر ۲۰۲۵</td><td>مرز پاکستان در میانه اکتبر بسته شد و مسیرهای تجاری افغانستان تحت فشار قرار گرفت. این رخداد علت سهم بهار ۱۴۰۴ نیست و می‌تواند مسیر سفارش‌های بعدی را تغییر دهد.</td></tr></tbody></table></div>
+</section>
+<section id="s7">
+<div class="sec-head"><span class="sec-num">۷</span><h2>جغرافیای بازار و فاصله مرزها تا مراکز مصرف</h2></div>
+<h3>فاصله هوایی گذرگاه‌ها تا شهرهای مصرف (کیلومتر)</h3>
+<div class="table-wrap t-wrap"><table><thead><tr><th>شهر</th><th>اسلام‌قلعه (هرات)</th><th>ابونصر فراهی (ماهیرود)</th><th>زرنج (میلک)</th></tr></thead><tbody><tr><td>هرات</td><td class="num-cell">۱۰۴</td><td class="num-cell">۲۷۲</td><td class="num-cell">۳۷۷</td></tr><tr><td>فراه</td><td class="num-cell">۲۶۹</td><td class="num-cell">۱۱۹</td><td class="num-cell">۱۵۹</td></tr><tr><td>لشکرگاه</td><td class="num-cell">۴۵۵</td><td class="num-cell">۳۳۶</td><td class="num-cell">۲۴۹</td></tr><tr><td>قندهار</td><td class="num-cell">۵۴۴</td><td class="num-cell">۴۶۱</td><td class="num-cell">۳۷۳</td></tr><tr><td>کابل</td><td class="num-cell">۷۳۶</td><td class="num-cell">۸۱۴</td><td class="num-cell">۷۹۰</td></tr><tr><td>مزارشریف</td><td class="num-cell">۵۸۷</td><td class="num-cell">۷۶۳</td><td class="num-cell">۸۰۲</td></tr><tr><td>جلال‌آباد</td><td class="num-cell">۸۵۴</td><td class="num-cell">۹۲۵</td><td class="num-cell">۸۹۱</td></tr></tbody></table></div>
+<p>این فاصله‌ها هوایی و محاسبه‌شده‌اند. فاصله جاده‌ای بیشتر است؛ برای نمونه اسلام‌قلعه تا هرات حدود ۱۲۰ کیلومتر و ابونصر فراهی تا شهر فراه ۱۳۰ کیلومتر جاده‌ای گزارش شده است.</p>
+<div class="table-wrap t-wrap"><table><thead><tr><th>ناحیه</th><th>شواهد و کارکرد تجاری</th></tr></thead><tbody><tr><td>هرات</td><td>چند شرکت صنایع غذایی و یک فعال خوراک مرغ در آن شناسایی شده‌اند. هشت کارخانه دارویی در هرات فعال است.</td></tr><tr><td>کابل</td><td>مرکز دفاتر تجاری و پخش مواد اولیه و کالای مصرفی؛ چند توزیع‌کننده بزرگ در آن فعال‌اند.</td></tr><tr><td>فراه و زرنج</td><td>مسیر میلک از زرنج می‌گذرد و مقصد نهایی آن ثبت نشده است.</td></tr><tr><td>جلال‌آباد</td><td>زنجیره مرغداری و رقابت مستقیم با کالای پاکستانی.</td></tr><tr><td>مزارشریف و شبرغان</td><td>عرضه شمال و بررسی منشأ کالای ثبت‌شده از ازبکستان.</td></tr></tbody></table></div>
+</section>
+<section id="s8">
+<div class="sec-head"><span class="sec-num">۸</span><h2>قیمت و رقابت</h2></div>
+<div class="table-wrap t-wrap"><table><thead><tr><th>دوره</th><th>ایران</th><th>پاکستان</th><th>ایران منهای پاکستان</th></tr></thead><tbody><tr><td>سال ۱۴۰۳</td><td class="num-cell">۴۹۴</td><td class="num-cell">۴۵۳</td><td>۴۱ بالاتر</td></tr><tr><td>بهار ۱۴۰۴</td><td class="num-cell">۵۰۰</td><td class="num-cell">۵۱۴</td><td>۱۴ پایین‌تر</td></tr></tbody></table></div>
+<p>ارزش واحد وارداتی (دلار در تن) از یک منبع و یک مبنا گرفته شده است. در ۱۴۰۳ ارزش واحد ایران حدود ۹ درصد بالاتر و در بهار ۱۴۰۴ حدود ۲٫۷ درصد پایین‌تر از پاکستان بود. ترکیب گرید، بسته، حمل و مبنای ارزش‌گذاری بر این میانگین‌ها اثر می‌گذارد و آن‌ها مستقیماً قیمت کارخانه یا حاشیه سود تاجر نیستند.</p>
+<p>نمونه محموله‌های پاکستان (مه ۲۰۲۵). پنج محموله ۳۴ تا ۷۰ تنی با ارزش واحد ۳۰۰ تا ۳۱۰ دلار در تن ثبت شده است. دو محموله با شرح «تصفیه‌شده» نزدیک ۳۱۰ دلارند. میانگین وزنی پنج نمونه ۳۰۶ دلار و میانگین کل ۲۰۲۵ (۱٬۸۲۶ تن به ارزش ۵۴۴٬۶۱۰ دلار) ۲۹۸ دلار است.</p>
+<p>رقابت در سطح مشتری. یکی از توزیع‌کنندگان بزرگ کابل عرضه کیسه ۲۵ کیلویی را اعلام کرده است. برای مقایسه پیشنهاد خرید باید گرید، بسته، تاریخ، حجم، پرداخت و نقطه تحویل یکسان باشد.</p>
+</section>
+<section id="s9">
+<div class="sec-head"><span class="sec-num">۹</span><h2>جمع‌بندی برای تصمیم</h2></div>
+<ul class="pts">
+<li>بازار افغانستان در ۱۴۰۳ برابر ۸٬۱۰۵ تن بود و برای ۱۴۰۴ بین ۵٬۷۰۰ و ۷٬۷۰۰ تن برآورد می‌شود. آمار کامل ۱۴۰۴ باید پس از انتشار با این برآورد مقایسه شود.</li>
+<li>ایران بزرگ‌ترین عرضه‌کننده تکی است، ولی در بهار ۱۴۰۴ سهم آن از ۶۴٫۶ به ۴۴٫۱ درصد کاهش یافت و پاکستان با ۵۵٫۴ درصد پیش افتاد.</li>
+<li>گرید دارویی بازاری کوچک (۱۹ تا ۵۳ تن در سال) و مشروط به ثبت دارویی است و اولویت کمتری از فروش فله دارد.</li>
+<li>مرز پاکستان از اکتبر ۲۰۲۵ بسته شده است. این رخداد فرصت و ریسک هم‌زمان ایجاد می‌کند و باید در برنامه مسیرها لحاظ شود.</li>
+</ul>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>تحقیق و توسعه بازرگانی &middot; جوش شیرین پارس &middot; دسامبر ۲۰۲۶</p>
+</footer>
+
+</body>
+</html>
