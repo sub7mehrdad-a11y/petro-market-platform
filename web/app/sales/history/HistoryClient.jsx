@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import PageHeader from "../../components/PageHeader";
 import { Delta, SalesNav, fa, fdate } from "../salesUi";
+import { CountryTrendChart, YearTrendChart } from "./HistoryCharts";
 
 const colLabel = (c, curYear) => {
   const [y, src] = c.split("|");
@@ -172,6 +173,8 @@ export default function HistoryClient() {
             </p>
             <YearTable c={c} />
           </section>
+          <YearTrendChart c={c} />
+          <CountryTrendChart c={c} />
           <Pivot title="کشورهای اصلی به تفکیک سال" rows={c.countries} columns={c.columns} curYear={c.cur_year} />
           <Pivot title="گرید به تفکیک سال" rows={c.grades} columns={c.columns} curYear={c.cur_year} />
         </>
