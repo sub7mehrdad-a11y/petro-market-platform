@@ -96,6 +96,7 @@ const TABS = [
   { href: "/sales/loading", label: "بارگیری و ارسال" },
   { href: "/sales/customers", label: "مشتریان" },
   { href: "/sales/reports", label: "گزارش‌ها" },
+  { href: "/sales/history", label: "مقایسه با سال‌های قبل" },
 ];
 export function SalesNav({ active }) {
   return (
