@@ -28,15 +28,15 @@
 
 ## ۲. قیمت‌های بازار
 آخرین جمع‌آوری ربات: 2026-12-20؛ هر قیمت با «دوره‌ی داده» (نه روز جمع‌آوری) و سنش نسبت به 2026-12-20 آمده است.
-- sodium bicarbonate | Singapore | FOB: 242 USD/mt (دوره‌ی نامشخص («15-Oct-2026»)؛ منبع ChemAnalyst)
+- sodium bicarbonate | Singapore | FOB: 242 USD/mt (دوره‌ی داده 2026-10-15، 66 روز پیش از امروز — **کهنه** (بیش از 20 روز)؛ منبع ChemAnalyst)؛ نسبت به دوره‌ی قبل (2026-Q3): +0.0٪
 - sodium bicarbonate | Germany | CIF: 251.23 USD/mt (دوره‌ی داده 2026-11، 20 روز پیش از امروز؛ منبع Procurement Resource)؛ نسبت به دوره‌ی قبل (2026-10): -0.8٪
-- sodium bicarbonate | USA | CIF: 402 USD/mt (دوره‌ی نامشخص («15-Oct-2026»)؛ منبع ChemAnalyst)
+- sodium bicarbonate | USA | CIF: 402 USD/mt (دوره‌ی داده 2026-10-15، 66 روز پیش از امروز — **کهنه** (بیش از 20 روز)؛ منبع ChemAnalyst)؛ نسبت به دوره‌ی قبل (2026-Q3): +0.0٪
 - sodium bicarbonate | China | FOB: 180.23 USD/mt (دوره‌ی داده 2026-11، 20 روز پیش از امروز؛ منبع Procurement Resource)؛ نسبت به دوره‌ی قبل (2026-10): +0.9٪
 - sodium bicarbonate | India | CIF: 299.23 USD/mt (دوره‌ی داده 2026-11، 20 روز پیش از امروز؛ منبع Procurement Resource)؛ نسبت به دوره‌ی قبل (2026-10): -1.7٪
 - soda ash | China | domestic: 1016.67 CNY/mt (دوره‌ی داده 2026-12-18، 2 روز پیش از امروز؛ منبع Trading Economics)؛ نسبت به دوره‌ی قبل (2026-12-17): +0.0٪
-- soda ash | Japan | CIF: 212.33 USD/mt (دوره‌ی نامشخص («15-Oct-2026»)؛ منبع ChemAnalyst)
-- soda ash | Germany | FOB: 435.67 USD/mt (دوره‌ی نامشخص («15-Oct-2026»)؛ منبع ChemAnalyst)
-- soda ash | USA | domestic: 202.67 USD/mt (دوره‌ی نامشخص («15-Oct-2026»)؛ منبع ChemAnalyst)
+- soda ash | Japan | CIF: 212.33 USD/mt (دوره‌ی داده 2026-10-15، 66 روز پیش از امروز — **کهنه** (بیش از 20 روز)؛ منبع ChemAnalyst)؛ نسبت به دوره‌ی قبل (2026-Q3): +0.0٪
+- soda ash | Germany | FOB: 435.67 USD/mt (دوره‌ی داده 2026-10-15، 66 روز پیش از امروز — **کهنه** (بیش از 20 روز)؛ منبع ChemAnalyst)؛ نسبت به دوره‌ی قبل (2026-Q3): +0.0٪
+- soda ash | USA | domestic: 202.67 USD/mt (دوره‌ی داده 2026-10-15، 66 روز پیش از امروز — **کهنه** (بیش از 20 روز)؛ منبع ChemAnalyst)؛ نسبت به دوره‌ی قبل (2026-Q3): +0.0٪
 - soda ash | China | FOB: 151.46 USD/mt (دوره‌ی داده 2026-11، 20 روز پیش از امروز؛ منبع Procurement Resource)؛ نسبت به دوره‌ی قبل (2026-10): -3.1٪
 - soda ash | India | CIF: 270.46 USD/mt (دوره‌ی داده 2026-11، 20 روز پیش از امروز؛ منبع Procurement Resource)؛ نسبت به دوره‌ی قبل (2026-09): -4.1٪
 - soda ash | USA | CIF: 328.46 USD/mt (دوره‌ی داده 2026-11، 20 روز پیش از امروز؛ منبع Procurement Resource)؛ نسبت به دوره‌ی قبل (2026-09): +0.3٪

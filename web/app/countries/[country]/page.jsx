@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import {
   getCountries, getCountrySummary, getCountryProfile, getMarketAnalysis, getTradeMapForCountry, getImportSuppliers,
   getIranExports, getIranExportToCountry, getPerCapitaConsumption, getCompetitorForCountry,
-  getMarketShareHistory, getUnionsForCountry, getCountryPopulation,
+  getMarketShareHistory, getUnionsForCountry, getCountryPopulation, getReportSupplierHhi,
 } from "@/lib/data";
 import CompaniesEntryBox from "../../components/CompaniesEntryBox";
 import { countByGrade } from "@/lib/companyGrades";
@@ -83,6 +83,7 @@ export default async function CountryPage({ params }) {
       : supply?.apparent_consumption_tons != null && econProfile?.population
       ? (supply.apparent_consumption_tons * 1000) / econProfile.population
       : null;
+  const supplierHhi = getReportSupplierHhi(country);
   const unions = getUnionsForCountry(country);
   const sortedExhibitions = sortExhibitionsUpcomingFirst(exhibitions);
   const smartReport = reports.find((r) => r.report_type === "summary");
@@ -132,6 +133,11 @@ export default async function CountryPage({ params }) {
             label: "حجم واردات واقعی (۲۰۲۵، نه رقم ناقص ITC)",
             value: realTrade.imports_tons.toLocaleString("fa-IR"),
             unit: "تن",
+          },
+          supplierHhi && {
+            label: `تمرکز تأمین‌کنندگان — شاخص هرفیندال (گزارش اختصاصی، ${String(supplierHhi.year).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d])})`,
+            value: `${supplierHhi.lower_bound ? "≥ " : ""}${supplierHhi.hhi.toLocaleString("fa-IR")}`,
+            unit: supplierHhi.level,
           },
           realTrade?.domestic_production_tons != null && {
             label: "تولید داخلی سالانه",

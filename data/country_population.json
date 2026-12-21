@@ -5,7 +5,11 @@
     "income_level": "Low income",
     "tier": "least_developed",
     "urban_pct": 25.9401644699898,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 416.871146273728,
+    "gdp_per_capita_year": 2024,
+    "gdp_total_usd": 17778508875.7396,
+    "gdp_total_year": 2024
   },
   "آلبانی": {
     "population": 2349580,
@@ -97,7 +101,11 @@
     "income_level": "High income",
     "tier": "developed",
     "urban_pct": 61.7485249229588,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 39785.1871371891,
+    "gdp_per_capita_year": 2025,
+    "gdp_total_usd": 4358268324.94338,
+    "gdp_total_year": 2025
   },
   "استرالیا": {
     "population": 27614411,
@@ -141,7 +149,11 @@
     "income_level": "High income",
     "tier": "developed",
     "urban_pct": 81.3309172016028,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 42722.8043361214,
+    "gdp_per_capita_year": 2025,
+    "gdp_total_usd": 17218700000,
+    "gdp_total_year": 2025
   },
   "بحرین": {
     "population": 1600366,
@@ -233,7 +245,11 @@
     "income_level": "High income",
     "tier": "developed",
     "urban_pct": 100,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 145922.081945628,
+    "gdp_per_capita_year": 2025,
+    "gdp_total_usd": 9420000000,
+    "gdp_total_year": 2025
   },
   "بوتان": {
     "population": 796682,
@@ -405,7 +421,11 @@
     "income_level": "High income",
     "tier": "developed",
     "urban_pct": 100,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 107016.935635909,
+    "gdp_per_capita_year": 2025,
+    "gdp_total_usd": 8116592466.36987,
+    "gdp_total_year": 2025
   },
   "جمهوری آفریقای مرکزی": {
     "population": 5513282,
@@ -545,7 +565,11 @@
     "income_level": "Upper middle income",
     "tier": "developing",
     "urban_pct": 77.2270774821152,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 9605.27914559614,
+    "gdp_per_capita_year": 2020,
+    "gdp_total_usd": 107352000000,
+    "gdp_total_year": 2020
   },
   "کوراسائو": {
     "population": 156263,
@@ -553,7 +577,11 @@
     "income_level": "High income",
     "tier": "developed",
     "urban_pct": 91.4727714986125,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 24324.741325578,
+    "gdp_per_capita_year": 2025,
+    "gdp_total_usd": 3820443872.59528,
+    "gdp_total_year": 2025
   },
   "قبرس": {
     "population": 1370754,
@@ -717,7 +745,11 @@
     "income_level": "High income",
     "tier": "developed",
     "urban_pct": 39.643321785446,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 81149.7110532354,
+    "gdp_per_capita_year": 2025,
+    "gdp_total_usd": 4452035447.8026,
+    "gdp_total_year": 2025
   },
   "فیجی": {
     "population": 933154,
@@ -761,7 +793,11 @@
     "income_level": "High income",
     "tier": "developed",
     "urban_pct": 61.7583766473831,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 24388.8599275361,
+    "gdp_per_capita_year": 2025,
+    "gdp_total_usd": 6888999319.43148,
+    "gdp_total_year": 2025
   },
   "گابن": {
     "population": 2593130,
@@ -849,7 +885,11 @@
     "income_level": "High income",
     "tier": "developed",
     "urban_pct": 88.5740108655152,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 58498.9707973609,
+    "gdp_per_capita_year": 2023,
+    "gdp_total_usd": 3326543974.39193,
+    "gdp_total_year": 2023
   },
   "گرنادا": {
     "population": 117303,
@@ -1201,7 +1241,11 @@
     "income_level": "Lower middle income",
     "tier": "developing",
     "urban_pct": 90.9602314263044,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 6304.62100293689,
+    "gdp_per_capita_year": 2025,
+    "gdp_total_usd": 36878382491.6201,
+    "gdp_total_year": 2025
   },
   "لسوتو": {
     "population": 2363325,
@@ -1893,7 +1937,11 @@
     "income_level": "Low income",
     "tier": "least_developed",
     "urban_pct": 21.6843599017401,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 1080.14718624765,
+    "gdp_per_capita_year": 2015,
+    "gdp_total_usd": 11997800760.2242,
+    "gdp_total_year": 2015
   },
   "اسپانیا": {
     "population": 49355143,
@@ -2009,7 +2057,11 @@
     "income_level": "Low income",
     "tier": "least_developed",
     "urban_pct": 72.0836286208518,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 1056.78264718197,
+    "gdp_per_capita_year": 2022,
+    "gdp_total_usd": 23737634644.3994,
+    "gdp_total_year": 2022
   },
   "تاجیکستان": {
     "population": 10786734,
@@ -2137,7 +2189,11 @@
     "income_level": "High income",
     "tier": "developed",
     "urban_pct": 94.3959450720822,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 39257.2831074592,
+    "gdp_per_capita_year": 2025,
+    "gdp_total_usd": 1839400000,
+    "gdp_total_year": 2025
   },
   "اوگاندا": {
     "population": 51384894,
@@ -2169,7 +2225,11 @@
     "income_level": "High income",
     "tier": "developed",
     "urban_pct": 85.9617641324017,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 53364.9276893252,
+    "gdp_per_capita_year": 2025,
+    "gdp_total_usd": 614398363861.427,
+    "gdp_total_year": 2025
   },
   "بریتانیا": {
     "population": 69487000,
@@ -2273,7 +2333,11 @@
     "income_level": "Low income",
     "tier": "least_developed",
     "urban_pct": 37.0336664607078,
-    "urban_pct_year": 2025
+    "urban_pct_year": 2025,
+    "gdp_per_capita_usd": 633.887202451545,
+    "gdp_per_capita_year": 2018,
+    "gdp_total_usd": 21606160663.0318,
+    "gdp_total_year": 2018
   },
   "زامبیا": {
     "population": 21913874,

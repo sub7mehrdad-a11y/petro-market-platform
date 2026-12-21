@@ -40,8 +40,8 @@ OUTPUT_FILE = os.path.join(BASE_DIR, "data", "country_population.json")
 COUNTRY_LIST_URL = "https://api.worldbank.org/v2/country?format=json&per_page=400"
 POP_URL = "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?mrv=1&format=json&per_page=400"
 URBAN_PCT_URL = "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?mrv=1&format=json&per_page=400"
-GDP_PER_CAPITA_URL = "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?mrv=1&format=json&per_page=400"
-GDP_TOTAL_URL = "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?mrv=1&format=json&per_page=400"
+GDP_PER_CAPITA_URL = "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?mrnev=1&format=json&per_page=400"
+GDP_TOTAL_URL = "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?mrnev=1&format=json&per_page=400"
 
 # HIC=High income, UMC/LMC=Upper/Lower-middle income, LIC=Low income (طبقه‌بندی رسمی World Bank)
 INCOME_TO_TIER = {

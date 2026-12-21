@@ -559,6 +559,23 @@ function getReportImportBreakdown(country) {
   };
 }
 
+// شاخص هرفیندال–هیرشمن تمرکز تأمین‌کنندگان (۰ تا ۱۰٬۰۰۰) فقط از جدول واردات «گزارش اختصاصی» کشور.
+// ردیف «سایر» (مبدأهای تجمیع‌شده) در مجموع مربع سهم‌ها نمی‌آید، پس رقم کران پایین است.
+export function getReportSupplierHhi(country) {
+  const rb = getReportImportBreakdown(country);
+  if (!rb) return null;
+  const isOther = (c) => /^(سایر|دیگر|other)/i.test(String(c || "").trim());
+  const rows = rb.suppliers.filter((s) => s.share_pct != null && !isOther(s.country));
+  if (!rows.length) return null;
+  const hhi = Math.round(rows.reduce((a, s) => a + s.share_pct ** 2, 0));
+  return {
+    hhi,
+    year: rb.year,
+    level: hhi < 1500 ? "پراکنده" : hhi <= 2500 ? "تمرکز متوسط" : "متمرکز",
+    lower_bound: rows.length < rb.suppliers.length,
+  };
+}
+
 export function getCountryImportBreakdown(country) {
   const fromReport = getReportImportBreakdown(country);
   if (fromReport) return fromReport;

@@ -17,7 +17,11 @@ export default function CountryEconomicProfile({ profile }) {
       unit: "٪",
     },
     profile.gdp_per_capita_usd != null && {
-      label: "سرانه‌ی درآمد (GDP سرانه)",
+      label:
+        "تولید ناخالص داخلی سرانه (GDP سرانه)" +
+        (profile.gdp_per_capita_year && profile.gdp_per_capita_year !== profile.year
+          ? ` — سال ${String(profile.gdp_per_capita_year).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d])}`
+          : ""),
       value: Math.round(profile.gdp_per_capita_usd).toLocaleString("fa-IR"),
       unit: "دلار/سال",
     },
