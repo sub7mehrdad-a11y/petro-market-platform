@@ -185,7 +185,7 @@ def _eom(y, m):
 
 
 def period_of(reported):
-    """«June 2026» | «2026-06» | «Q2 2026» | «2026-Q2» | «2026-09-07» | «September 2026» ← (نوع، برچسب استاندارد، تاریخ پایان دوره).
+    """«June 2026» | «2026-06» | «Q2 2026» | «2026-Q2» | «2026-09-07» | «September 2026» | «15-Oct-2026» ← (نوع، برچسب استاندارد، تاریخ پایان دوره).
     نوع ∈ month|quarter|day|unknown."""
     s = str(reported or "").strip().lower()
     m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", s)
@@ -205,6 +205,14 @@ def period_of(reported):
     if m and m[1] in _MONTHS_EN:
         y, mo = int(m[2]), _MONTHS_EN[m[1]]
         return "month", f"{y}-{mo:02d}", _eom(y, mo)
+    m = re.fullmatch(r"(\d{1,2})[-\s]([a-z]{3,9})[-\s,]*(\d{4})", s)
+    mo = next((i for n, i in _MONTHS_EN.items() if m and len(m[2]) >= 3 and n.startswith(m[2])), None)
+    if mo:
+        try:
+            d = datetime.date(int(m[3]), mo, int(m[1]))
+            return "day", d.isoformat(), d
+        except ValueError:
+            pass
     return "unknown", None, None
 
 

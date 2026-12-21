@@ -93,7 +93,7 @@ assert.ok(fs.existsSync(path.join(stateA, "claims.jsonl")) && fs.statSync(path.j
 assert.equal(fs.readFileSync(path.join(stateA, "backups", "2026-11-03", "claims.jsonl"), "utf-8"), fs.readFileSync(path.join(stateA, "claims.jsonl"), "utf-8"));
 
 // ------------------------------------------------------------------ دوره و کهنگی (هم‌ارز brain_core.py)
-const cases = { "June 2026": ["month", "2026-06", "2026-06-30"], "2026-06": ["month", "2026-06", "2026-06-30"], "Q2 2026": ["quarter", "2026-Q2", "2026-06-30"], "2026-Q2": ["quarter", "2026-Q2", "2026-06-30"], "2026-09-07": ["day", "2026-09-07", "2026-09-07"], "September 2026": ["month", "2026-09", "2026-09-30"], "February 2028": ["month", "2028-02", "2028-02-29"], "abc": ["unknown", null, null], "": ["unknown", null, null] };
+const cases = { "June 2026": ["month", "2026-06", "2026-06-30"], "2026-06": ["month", "2026-06", "2026-06-30"], "Q2 2026": ["quarter", "2026-Q2", "2026-06-30"], "2026-Q2": ["quarter", "2026-Q2", "2026-06-30"], "2026-09-07": ["day", "2026-09-07", "2026-09-07"], "September 2026": ["month", "2026-09", "2026-09-30"], "February 2028": ["month", "2028-02", "2028-02-29"], "15-Oct-2026": ["day", "2026-10-15", "2026-10-15"], "31-Feb-2026": ["unknown", null, null], "abc": ["unknown", null, null], "": ["unknown", null, null] };
 for (const [inp, [kind, label, end]] of Object.entries(cases)) assert.deepEqual(P.periodOf(inp), { kind, label, end }, inp);
 const st = P.staleness("2026-08", "2026-11-06", { month: 75, quarter: 130, day: 20 });
 assert.deepEqual([st.label, st.age, st.stale], ["2026-08", 67, false]);

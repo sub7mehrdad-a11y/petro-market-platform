@@ -9,7 +9,7 @@ function eom(y, m) {
   return `${y}-${pad(m)}-${pad(d)}`;
 }
 
-/** «June 2026» | «2026-06» | «Q2 2026» | «2026-Q2» | «2026-09-07» ← { kind: month|quarter|day|unknown, label, end } */
+/** «June 2026» | «2026-06» | «Q2 2026» | «2026-Q2» | «2026-09-07» | «15-Oct-2026» ← { kind: month|quarter|day|unknown, label, end } */
 export function periodOf(reported) {
   const s = String(reported ?? "").trim().toLowerCase();
   let m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -26,6 +26,12 @@ export function periodOf(reported) {
   if (m && MONTHS_EN.includes(m[1])) {
     const mo = MONTHS_EN.indexOf(m[1]) + 1;
     return { kind: "month", label: `${m[2]}-${pad(mo)}`, end: eom(+m[2], mo) };
+  }
+  m = s.match(/^(\d{1,2})[-\s]([a-z]{3,9})[-\s,]*(\d{4})$/);
+  const mi = m && m[2].length >= 3 ? MONTHS_EN.findIndex((n) => n.startsWith(m[2])) : -1;
+  if (mi >= 0) {
+    const [y, mo, d] = [+m[3], mi + 1, +m[1]];
+    if (d >= 1 && d <= +eom(y, mo).slice(8)) return { kind: "day", label: `${y}-${pad(mo)}-${pad(d)}`, end: `${y}-${pad(mo)}-${pad(d)}` };
   }
   return { kind: "unknown", label: null, end: null };
 }

@@ -259,8 +259,11 @@ export function runMigration({ now = new Date() } = {}) {
   });
   count("watch_logs", () => {
     for (const [file, who] of [["turkey_watch_log.json", "ترکیه"], ["china_watch_log.json", "چین"]]) {
-      for (const w of firstList(load(file, []))) {
-        if (!w.headline_fa) continue;
+      // ربات گاهی در یک روز دو بار اجرا می‌شود؛ برای هر تاریخ فقط آخرین رکورد معتبر است
+      // (وگرنه کلید ادعا برخورد می‌کند و هر اجرای انتقال «تغییریافته» می‌شمارد).
+      const byDate = new Map();
+      for (const w of firstList(load(file, []))) if (w.headline_fa) byDate.set(w.date, w);
+      for (const w of byDate.values()) {
         const at = w.generated_at || `${w.date}T00:00:00.000Z`;
         const k = src(`watch:${who}:${w.date}`, { kind: "خبر", origin: `رصد ${who}`, published_at: w.date, data_as_of: w.date, agent: "watch_agent" }, at);
         claim({ subject: who, metric: "signal", value: w.headline_fa, period: w.date, qualifiers: { kind: "watch", i: 0 }, source_key: k, confidence: 0.3 }, at);
