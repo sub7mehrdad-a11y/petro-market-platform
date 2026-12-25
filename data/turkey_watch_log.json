@@ -4393,5 +4393,54 @@
         "url": "https://www.hurriyetdailynews.com/index/economy"
       }
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "generated_at": "2026-12-25T09:35:55.910329+00:00",
+    "headline_fa": "توافق مالی ترکیه و عراق برای ساخت کریدور حمل‌ونقل راه توسعه",
+    "company_updates": [],
+    "logistics_updates": [
+      {
+        "headline": "امضای توافق مالی ترکیه و عراق برای کریدور راه توسعه",
+        "summary": "ترکیه و عراق توافق‌نامه‌ای برای تأمین مالی کریدور حمل‌ونقل «راه توسعه» امضا کرده‌اند که هدف‌گذاری آن آغاز بهره‌برداری در سال ۲۰۲۷ است.",
+        "source_url": "https://www.dailysabah.com/business"
+      },
+      {
+        "headline": "تلاش گروه D-8 برای تقویت شبکه‌های ترانزیتی و حمل‌ونقل",
+        "summary": "کشورهای عضو گروه D-8 در پی ارتقای پیوندهای حمل‌ونقل و لجستیک میان خود هستند تا به هدف تجاری ۵۰۰ میلیارد دلاری تا سال ۲۰۳۰ دست یابند.",
+        "source_url": "https://www.dailysabah.com/business"
+      }
+    ],
+    "market_note": "امروز هیچ خبر جدیدی درباره تغییر ظرفیت، قیمت‌گذاری یا نتایج مالی شرکت‌های رقیب ترک (اتی سودا و کازان سودا) در متون ارائه‌شده یافت نشد. با این حال، مهم‌ترین تحول لجستیکی مربوط به امضای توافق مالی میان ترکیه و عراق برای احداث کریدور «راه توسعه» تا سال ۲۰۲۷ است. با توجه به سهم بیش از ۹۰ درصدی ترکیه از بازار واردات جوش شیرین عراق، توسعه‌ی زیرساخت‌های ترانزیتی زمینی میان دو کشور می‌تواند هزینه‌های حمل رقبای ترک را کاهش داده و مزیت لجستیکی آن‌ها را تثبیت کند. این مسئله برای شرکت سپهران شیمی با قیمت پایه صادراتی ۲۵۰ دلار FOB چالش‌برانگیز خواهد بود و رصد دقیق این پروژه ترانزیتی ضروری است.",
+    "sources": [
+      {
+        "name": "Daily Sabah",
+        "url": "https://www.dailysabah.com/business"
+      },
+      {
+        "name": "Hürriyet Daily News",
+        "url": "https://www.hurriyetdailynews.com/index/economy"
+      },
+      {
+        "name": "Eti Soda",
+        "url": "https://www.etisoda.com/"
+      },
+      {
+        "name": "Kazan Soda",
+        "url": "https://www.kazansoda.com/"
+      },
+      {
+        "name": "WE Soda Media",
+        "url": "https://www.wesoda.com/media/"
+      },
+      {
+        "name": "WE Soda Investors",
+        "url": "https://www.wesoda.com/investors/"
+      },
+      {
+        "name": "UTİKAD",
+        "url": "https://www.utikad.org.tr/en"
+      }
+    ]
   }
 ]
