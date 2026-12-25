@@ -14,7 +14,9 @@ RUN cd web && npm ci
 # حالا بقیه‌ی ریپو (data/، reports/، web/app و ...).
 COPY . .
 
-RUN cd web && npm run build
+# کش ساخت فقط برای build بعدی است و در اجرا لازم نیست؛ حذفش در همین لایه حجم ایمیج را کم می‌کند.
+# (۲۰۲۶-۱۲-۲۴: آپلود ایمیج ۱٫۱۳ گیگابایتی از مهلت ۱۵ دقیقه‌ای لیارا رد شد و داده‌ی روز به سایت نرسید.)
+RUN cd web && npm run build && rm -rf .next/cache
 
 # محل دیسک دائمی Liara (لاگ ایمیل‌های ارسال‌شده — نگاه کن OUTREACH_STATE_DIR در
 # .env.example). دیسک «persist» رو توی پنل Liara می‌سازیم و مسیر mount اون توی liara.json
