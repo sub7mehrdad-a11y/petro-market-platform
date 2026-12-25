@@ -39,7 +39,7 @@ const gens = {
 await MF.runMachineForecasts("2026-11", { now: NOW, generators: gens });
 
 // ------------------------------------------------------------------ مجموعه‌ی کاندیدها
-const pool = RV.buildPool();
+const pool = RV.buildPool({ now: NOW });
 const fam = (f) => pool.filter((p) => p.family === f);
 assert.ok(fam("analysis").some((p) => p.ref.startsWith("analysis:")), "پیش‌بینی ماشینی در مجموعه");
 assert.ok(fam("analysis").some((p) => p.ref.startsWith("ranking:")), "رتبه‌بندی در مجموعه");
@@ -94,7 +94,7 @@ assert.match(sub("amini", claimItem.ref, "data_check", { verdict: "wrong" }).err
 assert.match(sub("amini", ruleItem.ref, "rule_critique", { stance: "disagree" }).error, /دلیل/);
 assert.match(sub("amini", ruleItem.ref, "data_check", { verdict: "correct" }).error, /فقط برای یک عدد/);
 assert.match(sub("amini", "claim:does-not-exist", "data_check", { verdict: "correct" }).error, /وجود ندارد/);
-const notMine = RV.buildPool().find((p) => !A.members.some((m) => m.ref === p.ref) && !next.members.some((m) => m.ref === p.ref) && p.ref.startsWith("claim:"));
+const notMine = RV.buildPool({ now: NOW }).find((p) => !A.members.some((m) => m.ref === p.ref) && !next.members.some((m) => m.ref === p.ref) && p.ref.startsWith("claim:"));
 assert.match(sub("amini", notMine.ref, "data_check", { verdict: "correct" }).error, /سهم شما نیست/, "فقط مورد سهم خودش");
 assert.equal(S.currentRows("feedback").size, 0, "بازخورد نامعتبر چیزی نمی‌نویسد");
 
@@ -151,7 +151,7 @@ assert.equal(Q.resolveItem(M.loadIndex(), { id: rq.id, decision: "accept", claim
 // ۶) نقد آزاد
 assert.match(sub("amini", ruleItem.ref, "critique", { type: "rule", reason: "کم" }).error, /دلیل/);
 assert.match(sub("amini", ruleItem.ref, "critique", { type: "bad", reason: "دلیل کافی است" }).error, /نوع نقد/);
-const freeClaim = RV.buildPool().find((p) => p.ref.startsWith("claim:") && !A.members.some((m) => m.ref === p.ref));
+const freeClaim = RV.buildPool({ now: NOW }).find((p) => p.ref.startsWith("claim:") && !A.members.some((m) => m.ref === p.ref));
 const free = sub("kasrayi", freeClaim.ref, "critique", { type: "data", reason: "این عدد با ITC نمی‌خواند", evidence: "ITC 2025" });
 assert.ok(free.ok);
 assert.equal(free.feedback.selection, "آزاد");

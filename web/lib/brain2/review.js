@@ -73,14 +73,14 @@ export function describe(ref, ctx = context()) {
 }
 
 /** کاندیدهای روز با امتیاز «هدفمند»: اختلاف تحلیل‌گرها، کمترین اطمینان، بیشترین اثر. */
-export function buildPool() {
+export function buildPool({ now = new Date() } = {}) {
   const ctx = context();
   const items = [];
   const disagreement = new Map();
   for (const a of currentRows("analyses").values()) {
     if (!a.recorded_to && a.analyst === "judge" && a.payload?.question_id) disagreement.set(a.payload.question_id, a.payload.combined?.disagreement || 0);
   }
-  const cutoff = Date.now() - 45 * 86400000;
+  const cutoff = now.getTime() - 45 * 86400000;
   for (const p of currentRows("predictions").values()) {
     if (p.recorded_to || !p.forecaster?.startsWith("machine:") || new Date(p.made_at).getTime() < cutoff) continue;
     const width = (p.forecast.hi - p.forecast.lo) / p.forecast.point;
@@ -119,7 +119,7 @@ export function assignFor(username, { now = new Date() } = {}) {
     const recent = new Set();
     const cut = new Date(now.getTime() - 7 * 86400000).toISOString().slice(0, 10);
     for (const a of rowsOf("review_assignment")) if (a.subject === String(username).toLowerCase() && a.period >= cut) for (const m of a.members) recent.add(m.ref);
-    const pool = buildPool().filter((it) => !done.has(it.ref) && !recent.has(it.ref));
+    const pool = buildPool({ now }).filter((it) => !done.has(it.ref) && !recent.has(it.ref));
     const chosen = [];
     const byFam = Object.fromEntries(FAMILIES.map((f) => [f, pool.filter((it) => it.family === f)]));
     // سه مورد هدفمند: از هر خانواده بهترین، به‌ترتیب دوره‌ای

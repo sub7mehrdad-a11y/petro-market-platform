@@ -1,46 +1,32 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import CompanyTable from "../components/CompanyTable";
 import PageHeader from "../components/PageHeader";
 import Pagination from "../components/Pagination";
+import useDebouncedFetch from "../components/useDebouncedFetch";
 
 const PAGE_SIZE = 25;
 
-function uniqueSorted(list, pick) {
-  return Array.from(new Set(list.map(pick).filter(Boolean))).sort((a, b) => String(a).localeCompare(String(b), "fa"));
-}
-
-export default function CompaniesClient({ companies }) {
-  const countries = useMemo(() => uniqueSorted(companies, (c) => c.country), [companies]);
+export default function CompaniesClient({ initial, countries }) {
   const [query, setQuery] = useState("");
-  const [country, setCountry] = useState("همه");
+  const [country, setCountry] = useState("");
   const [page, setPage] = useState(0);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return companies.filter((c) => {
-      if (country !== "همه" && c.country !== country) return false;
-      if (!q) return true;
-      return (
-        c.english_name?.toLowerCase().includes(q) ||
-        c.arabic_name?.toLowerCase().includes(q) ||
-        c.industry?.toLowerCase().includes(q)
-      );
-    });
-  }, [companies, query, country]);
-
-  // هر تغییر فیلتر به صفحه‌ی اول برمی‌گرداند. (فیلتر گرید/پتانسیل عمداً نیست: این دو فیلد در دادهٔ فعلی
-  // متن آزاد و ناهمگن‌اند؛ تا یکدست‌شدن داده، فیلتر روی آن‌ها گمراه‌کننده است.)
-  useEffect(() => setPage(0), [query, country]);
-
-  const pageItems = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  // جست‌وجو و صفحه‌بندی روی سرور است؛ نمای اولیه (بدون فیلتر، صفحه‌ی اول) از قبل همراه صفحه آمده.
+  // (فیلتر گرید/پتانسیل عمداً نیست: این دو فیلد در دادهٔ فعلی متن آزاد و ناهمگن‌اند.)
+  const q = query.trim();
+  const isInitial = !q && !country && page === 0;
+  const { data, error, loading } = useDebouncedFetch(
+    isInitial ? null : `/api/companies?${new URLSearchParams({ q, country, page: String(page) })}`
+  );
+  const view = isInitial ? initial : data || initial;
 
   return (
     <div>
       <PageHeader
         title="بانک شرکت‌ها"
-        subtitle={`${companies.length.toLocaleString("fa-IR")} شرکت در سامانه · فهرست یکدست‌شده‌ی شرکت‌های هدف با صنعت، گرید هدف، پتانسیل خرید و راه تماس.`}
+        subtitle={`${initial.total.toLocaleString("fa-IR")} شرکت در سامانه · فهرست یکدست‌شده‌ی شرکت‌های هدف با صنعت، گرید هدف، پتانسیل خرید و راه تماس.`}
         breadcrumb={[{ label: "داشبورد", href: "/" }, { label: "بانک شرکت‌ها" }]}
       />
 
@@ -52,14 +38,14 @@ export default function CompaniesClient({ companies }) {
               type="search"
               placeholder="جست‌وجوی نام یا صنعت"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => { setQuery(e.target.value); setPage(0); }}
               className="input font-normal"
             />
           </label>
           <label className="flex flex-col gap-2 text-sm font-semibold">
             کشور
-            <select value={country} onChange={(e) => setCountry(e.target.value)} className="input font-normal">
-              <option value="همه">همه</option>
+            <select value={country} onChange={(e) => { setCountry(e.target.value); setPage(0); }} className="input font-normal">
+              <option value="">همه</option>
               {countries.map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
@@ -70,11 +56,14 @@ export default function CompaniesClient({ companies }) {
 
       <section className="card p-5">
         <p className="mb-4 text-xs text-text-muted">
-          {filtered.length.toLocaleString("fa-IR")} شرکت مطابق فیلتر فعلی
+          {loading ? "در حال جست‌وجو…" : `${view.total.toLocaleString("fa-IR")} شرکت مطابق فیلتر فعلی`}
         </p>
-        <CompanyTable companies={pageItems} />
-        {filtered.length > PAGE_SIZE && (
-          <Pagination page={page} pageSize={PAGE_SIZE} total={filtered.length} onChange={setPage} label="شرکت" />
+        {error && <p role="alert" className="mb-4 rounded-lg border border-warning bg-warning-soft px-3 py-2 text-sm text-warning">{error}</p>}
+        <div className={loading ? "opacity-60" : ""} aria-busy={loading}>
+          <CompanyTable companies={view.items} />
+        </div>
+        {view.total > PAGE_SIZE && (
+          <Pagination page={page} pageSize={PAGE_SIZE} total={view.total} onChange={setPage} label="شرکت" />
         )}
       </section>
     </div>

@@ -4,28 +4,10 @@ import {
   getCompanies, getExhibitions, getExhibitionReport, getNewsAnalysis, getCompetitors,
   getReportsManifest, getFlatPriceRecords, getTurkeyWatchLog, getChinaWatchLog, getTransitEntries,
 } from "./data";
+import { normalizeFa } from "./normalizeFa";
 
 const ROOT = path.join(process.cwd(), "..");
 const REPORTS_DIR = path.join(ROOT, "reports");
-
-/**
- * نرمال‌سازی متن فارسی برای جست‌وجو.
- * بدون این، جست‌وجوی «كنيا» (با ك و ي عربی) هیچ‌وقت «کنیا» (با ک و ی فارسی) رو
- * پیدا نمی‌کنه، و «جوش‌شیرین» با نیم‌فاصله با «جوش شیرین» مطابقت نمی‌ده.
- */
-export function normalizeFa(str) {
-  if (!str) return "";
-  return String(str)
-    .replace(/[يى]/g, "ی") // ي/ى عربی → ی فارسی
-    .replace(/ك/g, "ک") // ك عربی → ک فارسی
-    .replace(/[‌‏‎]/g, " ") // نیم‌فاصله و کاراکترهای جهت → فاصله
-    .replace(/[ً-ْ]/g, "") // اعراب
-    .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)) // ارقام فارسی → لاتین
-    .replace(/[،؛؟.,;:!?()[\]«»"'\-–—]/g, " ") // نشانه‌گذاری
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
 
 function readJsonSafe(p, fallback) {
   try {
@@ -231,6 +213,26 @@ export function buildSearchIndex() {
     ...it,
     _norm: normalizeFa(`${it.title} ${it.subtitle} ${it.body}`),
   }));
+}
+
+// داده فقط با دیپلوی تازه یا اصلاح ایمیل‌های برگشتی عوض می‌شود؛ ساخت دوباره‌ی نمایه برای هر حرف تایپ‌شده لازم نیست.
+const INDEX_TTL_MS = 5 * 60 * 1000;
+let cached = null;
+
+export function getSearchIndex() {
+  if (!cached || Date.now() - cached.at > INDEX_TTL_MS) cached = { at: Date.now(), items: buildSearchIndex() };
+  return cached.items;
+}
+
+/** تکه‌ای از متن دور نخستین واژه‌ی پیداشده. */
+export function searchSnippet(body, query, len = 240) {
+  if (!body) return "";
+  const norm = normalizeFa(body);
+  const found = normalizeFa(query).split(" ").filter((t) => t.length > 1).map((t) => norm.indexOf(t)).filter((i) => i >= 0);
+  // نرمال‌سازی طول متن را کمی کم می‌کند؛ جای تقریبی را به متن اصلی نگاشت می‌کنیم.
+  const at = found.length ? Math.round((Math.min(...found) / norm.length) * body.length) : 0;
+  const start = Math.max(0, at - 60);
+  return (start > 0 ? "…" : "") + body.slice(start, start + len) + (body.length > start + len ? "…" : "");
 }
 
 /** امتیازدهی ساده‌ی کلیدواژه‌ای — بدون نیاز به API. */

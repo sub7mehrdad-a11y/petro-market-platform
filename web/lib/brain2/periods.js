@@ -9,9 +9,10 @@ function eom(y, m) {
   return `${y}-${pad(m)}-${pad(d)}`;
 }
 
-/** «June 2026» | «2026-06» | «Q2 2026» | «2026-Q2» | «2026-09-07» | «15-Oct-2026» ← { kind: month|quarter|day|unknown, label, end } */
+/** «June 2026» | «2026-06» | «Q2 2026» | «2026-Q2» | «2026-09-07» | «15-Oct-2026» | «December 24, 2026» ← { kind: month|quarter|day|unknown, label, end } */
 export function periodOf(reported) {
-  const s = String(reported ?? "").trim().toLowerCase();
+  // «December 24, 2026» → «24 december 2026» تا با همان قاعده‌ی روز-ماه-سال خوانده شود
+  const s = String(reported ?? "").trim().toLowerCase().replace(/^([a-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})$/, "$2 $1 $3");
   let m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (m) return { kind: "day", label: s, end: s };
   m = s.match(/^(\d{4})-(\d{2})$/);

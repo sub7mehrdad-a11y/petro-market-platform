@@ -35,7 +35,7 @@
 - sodium bicarbonate | USA | CIF: 402 USD/mt (دوره‌ی داده 2026-10-15، 71 روز پیش از امروز — **کهنه** (بیش از 20 روز)؛ منبع ChemAnalyst)؛ نسبت به دوره‌ی قبل (2026-Q3): +0.0٪
 - sodium bicarbonate | Australia | CIF: 268.23 USD/mt (دوره‌ی داده 2026-11، 25 روز پیش از امروز؛ منبع Procurement Resource)؛ نسبت به دوره‌ی قبل (2026-10): -2.6٪
 - sodium bicarbonate | Brazil | CIF: 243.23 USD/mt (دوره‌ی داده 2026-11، 25 روز پیش از امروز؛ منبع Procurement Resource)؛ نسبت به دوره‌ی قبل (2026-10): -6.0٪
-- soda ash | China | domestic: 1016.67 CNY/mt (دوره‌ی نامشخص («December 24, 2026»)؛ منبع Trading Economics)
+- soda ash | China | domestic: 1016.67 CNY/mt (دوره‌ی داده 2026-12-24، 1 روز پیش از امروز؛ منبع Trading Economics)؛ نسبت به دوره‌ی قبل (2026-12-18): +0.0٪
 - soda ash | China | FOB: 151.46 USD/mt (دوره‌ی داده 2026-11، 25 روز پیش از امروز؛ منبع Procurement Resource)؛ نسبت به دوره‌ی قبل (2026-10): -3.1٪
 - soda ash | India | CIF: 270.46 USD/mt (دوره‌ی داده 2026-11، 25 روز پیش از امروز؛ منبع Procurement Resource)؛ نسبت به دوره‌ی قبل (2026-09): -4.1٪
 - soda ash | Japan | CIF: 212.33 USD/mt (دوره‌ی داده 2026-10-15، 71 روز پیش از امروز — **کهنه** (بیش از 20 روز)؛ منبع ChemAnalyst)؛ نسبت به دوره‌ی قبل (2026-Q3): +0.0٪

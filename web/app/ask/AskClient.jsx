@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import PageHeader from "../components/PageHeader";
 import RichText from "../components/RichText";
+import useDebouncedFetch from "../components/useDebouncedFetch";
+import { normalizeFa } from "@/lib/normalizeFa";
 
 const TYPE_STYLE = {
   report: "bg-primary-soft text-primary-hover",
@@ -34,31 +36,7 @@ function highlight(text, tokens) {
   );
 }
 
-/** همان نرمال‌سازی سمت سرور، تا نتایج فوری با نتایج پاسخ هوشمند هم‌خوان باشد. */
-function normalizeFa(str) {
-  if (!str) return "";
-  return String(str)
-    .replace(/[يى]/g, "ی").replace(/ك/g, "ک")
-    .replace(/[‌‏‎]/g, " ").replace(/[ً-ْ]/g, "")
-    .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
-    .replace(/[،؛؟.,;:!?()[\]«»"'\-–—]/g, " ")
-    .replace(/\s+/g, " ").trim().toLowerCase();
-}
-
-function snippet(body, tokens, len = 240) {
-  if (!body) return "";
-  const norm = normalizeFa(body);
-  let idx = -1;
-  for (const t of tokens) {
-    const i = norm.indexOf(t);
-    if (i !== -1 && (idx === -1 || i < idx)) idx = i;
-  }
-  if (idx === -1) return body.slice(0, len) + (body.length > len ? "…" : "");
-  const start = Math.max(0, idx - 60);
-  return (start > 0 ? "…" : "") + body.slice(start, start + len) + (body.length > start + len ? "…" : "");
-}
-
-export default function AskClient({ index, brainPanel }) {
+export default function AskClient({ brainPanel }) {
   const [query, setQuery] = useState("");
   // گفت‌وگو: هر نوبت {q, a} — برای سؤال‌های پیگیری، آخرین نوبت‌ها به مغز فرستاده می‌شود.
   const [turns, setTurns] = useState([]);
@@ -70,26 +48,10 @@ export default function AskClient({ index, brainPanel }) {
     [query]
   );
 
-  const results = useMemo(() => {
-    const q = normalizeFa(query);
-    if (!q) return [];
-    return index
-      .map((it) => {
-        const titleNorm = normalizeFa(it.title);
-        let score = 0;
-        if (titleNorm.includes(q)) score += 40;
-        if (it._norm.includes(q)) score += 30;
-        for (const t of tokens) {
-          if (titleNorm.includes(t)) score += 8;
-          score += Math.min(it._norm.split(t).length - 1, 5) * 2;
-        }
-        return { it, score };
-      })
-      .filter((r) => r.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 30)
-      .map((r) => r.it);
-  }, [index, query, tokens]);
+  // نمایه‌ی جست‌وجو روی سرور است (قبلاً کل آن، حدود ۲٫۵ مگابایت، همراه صفحه می‌آمد).
+  const q = query.trim();
+  const search = useDebouncedFetch(tokens.length ? `/api/search?${new URLSearchParams({ q })}` : null);
+  const results = tokens.length ? search.data?.results || [] : [];
 
   async function handleAsk(e) {
     e?.preventDefault();
@@ -213,10 +175,11 @@ export default function AskClient({ index, brainPanel }) {
 
       <section className="card p-5">
         <h2 className="text-sm font-bold text-text mb-3">
-          {query ? `نتایج جست‌وجو (${results.length})` : "برای شروع، چیزی بنویسید"}
+          {!q ? "برای شروع، چیزی بنویسید" : search.loading ? "در حال جست‌وجو…" : `نتایج جست‌وجو (${results.length})`}
         </h2>
 
-        {query && results.length === 0 && (
+        {search.error && <p role="alert" className="text-sm text-warning">{search.error}</p>}
+        {q && !search.loading && !search.error && results.length === 0 && (
           <p className="text-sm text-text-muted">چیزی پیدا نشد. عبارت دیگری را امتحان کنید.</p>
         )}
 
@@ -233,7 +196,7 @@ export default function AskClient({ index, brainPanel }) {
               </div>
               {r.subtitle && <div className="text-xs text-text-muted mb-1">{r.subtitle}</div>}
               <p className="text-sm text-text leading-7">
-                {highlight(snippet(r.body, tokens), tokens)}
+                {highlight(r.snippet, tokens)}
               </p>
             </li>
           ))}

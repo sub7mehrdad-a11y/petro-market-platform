@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { buildSearchIndex, searchIndex } from "@/lib/searchIndex";
+import { getSearchIndex, searchIndex } from "@/lib/searchIndex";
 import { askBrain, getBrainScores, resolveBrainKey } from "@/lib/brain";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import { salesBrainContext } from "@/lib/salesBrainContext";
@@ -61,7 +61,7 @@ export async function POST(request) {
   let sales = salesFor(request);
   if (brainKey) {
     try {
-      const hits = searchIndex(buildSearchIndex(), question, 6);
+      const hits = searchIndex(getSearchIndex(), question, 6);
       const picked = hits.map((h, i) => ({
         hit: h,
         piece: `### قطعه [${i + 1}] — ${h.typeLabel}: ${h.title}\n(${h.subtitle})\n${(h.body || "").slice(0, 1800)}`,
@@ -104,7 +104,7 @@ export async function POST(request) {
 
   // قطعه‌های مرتبط را با همان جست‌وجوی کلیدواژه‌ای پیدا می‌کنیم و فقط همان‌ها را
   // به مدل می‌دهیم — هم ارزان‌تر است، هم مدل نمی‌تواند از چیزی که ندیده حرف بزند.
-  const index = buildSearchIndex();
+  const index = getSearchIndex();
   const hits = searchIndex(index, question, 8);
 
   if (hits.length === 0) {
