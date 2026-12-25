@@ -76,6 +76,9 @@ assert.equal(J([c(10000, "2026-11-01T00:00:00Z"), c(11000, "2026-12-20T00:00:00Z
 assert.equal(J([c(10000, "2026-01-01T00:00:00Z"), c(21000, "2026-02-01T00:00:00Z"), c(21000, "2026-12-20T00:00:00Z")]).length, 0, "بازنویسی اعتماد، جهش قدیمی را زنده نمی‌کند");
 assert.equal(J([c(10000, "2026-12-20T00:00:00Z", { period: "2024" }), c(21000, "2026-12-20T00:00:00Z")]).length, 0, "دو سال از یک ثبت");
 
+const twin = { metric: "real_trade_stats.imports_tons", natural_key: "k2" };
+assert.equal(J([c(10000, "2026-11-01T00:00:00Z"), c(21000, "2026-12-20T00:00:00Z"), c(10000, "2026-11-01T00:00:00Z", twin), c(21000, "2026-12-20T00:00:00Z", twin)]).length, 1, "یک جهش با دو نام سنجه، یک هشدار");
+
 // ---------------- چرخه، صف و تصمیم
 const T = await import("../lib/brain2/memoryAuto.js");
 const AL = await import("../lib/brain2/knowledge/alerts.js");

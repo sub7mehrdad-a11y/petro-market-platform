@@ -58,8 +58,8 @@ export function jumpAlerts(claimRows, sourceKeyOf, now = new Date()) {
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(c);
   }
-  const out = [];
-  for (const [k, rows] of groups) {
+  const out = new Map(); // یک عدد گاهی با چند سنجه ثبت است (total_import_volume، imports_tons…)؛ برای هر کشور، عنوان و منبع فقط بزرگ‌ترین جهش
+  for (const rows of groups.values()) {
     rows.sort((a, b) => String(a.recorded_from).localeCompare(String(b.recorded_from)));
     const last = rows[rows.length - 1];
     let i = rows.length - 2;
@@ -70,9 +70,11 @@ export function jumpAlerts(claimRows, sourceKeyOf, now = new Date()) {
     const spread = prev.value > 0 && last.value > 0 ? Math.max(prev.value, last.value) / Math.min(prev.value, last.value) : Infinity;
     if (spread <= LIMITS.jump) continue;
     const mk = (c, tag) => member(`${tag}|${c.natural_key}`, JUMP_METRICS[c.metric], c.value, c.unit, sourceKeyOf(c), c.period);
-    out.push(item(k, "jump", last.subject, `${JUMP_METRICS[last.metric]} در داده‌ی تازه با مقدار قبلی همان منبع بسیار فرق دارد.`, Number.isFinite(spread) ? spread : 99, [mk(last, "new"), mk(prev, "old")], last.period));
+    const key = `${last.subject}|${JUMP_METRICS[last.metric]}|${sourceKeyOf(last)}`;
+    const a = item(key, "jump", last.subject, `${JUMP_METRICS[last.metric]} در داده‌ی تازه با مقدار قبلی همان منبع بسیار فرق دارد.`, Number.isFinite(spread) ? spread : 99, [mk(last, "new"), mk(prev, "old")], last.period);
+    if (!out.has(key) || a.spread > out.get(key).spread) out.set(key, a);
   }
-  return out;
+  return [...out.values()];
 }
 
 const yearOf = (p) => { const m = /20[12]\d/.exec(String(p ?? "").replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))); return m ? Number(m[0]) : null; };
