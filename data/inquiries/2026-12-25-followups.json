@@ -1,0 +1,25 @@
+{
+  "batch": "2026-12-25 پیگیری استعلام‌ها: اتاق دبی، اتاق اربیل، برگزارکنندگان Agro Pack Iraq",
+  "approved": true,
+  "approved_note": "اجازه‌ی صریح کاربر در چت (۲۰۲۶-۱۲-۲۵) برای همین سه پیگیری: «متن هر سه تا ایمیل رو بنویس و بفرست نیازی به تایید من نیست»",
+  "items": [
+    {
+      "to": ["customercare@dubaichamber.com"],
+      "approved": true,
+      "subject": "Follow-up: the Commercial Directory link is blocked for us",
+      "body": "Dear Sir or Madam,\n\nThank you for your reply of 24 November and for the link to the Commercial Directory.\n\nUnfortunately we still cannot use it: from our location the link returns a security block page (\"Sorry, you have been blocked\"), so we are not able to search by activity name.\n\nCould you kindly help in one of these ways:\n\n1. Send us, or tell us how to request, a list of member companies active in food-ingredient trading, bakery supplies and chemical trading.\n2. If a list cannot be shared directly, let us know which other channel or service provides it, and any fees or conditions.\n\nThank you again for your help.\n\nBest regards,\nMehrdad Abutalebi\nExport Marketing, Pars Baking Soda Group"
+    },
+    {
+      "to": ["erbilchamberofcommerce@yahoo.com", "info@erbilchamber.org"],
+      "approved": true,
+      "subject": "Follow-up: directory of member companies (food manufacturing, bakery, chemicals)",
+      "body": "Dear Sir or Madam,\n\nOn 23 November I wrote to info@erbilchamber.org with a request for information and I would like to follow up, in case the message did not reach the right office.\n\nWe are Pars Baking Soda Group, a producer of sodium bicarbonate in Iran, and we are studying the market in Iraq and the Kurdistan Region.\n\nCould you kindly let us know:\n\n1. Whether the Chamber publishes a directory of member companies, or can share a list of members active in food manufacturing, bakery, animal feed, and food-ingredient or chemical importing.\n2. Whether the Chamber can introduce foreign suppliers to its members, and what the procedure and any fees are.\n\nIf another department or person handles such requests, we would be grateful for their contact details.\n\nBest regards,\nMehrdad Abutalebi\nExport Marketing, Pars Baking Soda Group"
+    },
+    {
+      "to": ["neriman@sofuar.com", "c.schatz@fairtrade-messe.de"],
+      "approved": true,
+      "subject": "Follow-up: Agro Pack & Food Iraq - trade visitor list and next edition",
+      "body": "Dear Sir or Madam,\n\nI wrote to you on 23 November, shortly before this year's Agro Pack & Food Iraq in Erbil, and would like to follow up now that the exhibition has closed.\n\nWe are Pars Baking Soda Group, a producer of sodium bicarbonate in Iran, and we are interested in meeting food-industry buyers in Iraq.\n\nCould you kindly let us know:\n\n1. Whether a list of registered trade visitors or buyers from the recent edition is available to companies that did not exhibit, and under what conditions.\n2. The dates of the next edition, and the options and deadlines for participating as an exhibitor or visitor.\n\nThank you for your time.\n\nBest regards,\nMehrdad Abutalebi\nExport Marketing, Pars Baking Soda Group"
+    }
+  ]
+}
