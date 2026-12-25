@@ -37,7 +37,21 @@
   "market_analysis": {"file": "market_analysis.json", "blend_iran_potential": 0.4, "iran_potential_log_min_tons": 100, "iran_potential_log_max_tons": 40000, "_note": "سهم پتانسیل قابل‌جذب ایران در امتیاز اندازه‌ی بازار؛ ضریب دسترسی هر کشور و وضعیت مسدود در data/market_analysis.json است (نوع مسیر از قاعده‌ی خود گزارش برآورد شده، inferred=true). برای خاموش‌کردن این بلوک را حذف کن."},
   "company_pool": {"log_min": 5, "log_max": 120, "_note": "فقط برای نمایش «عمق تحقیق» (pool_depth)؛ در امتیاز جذابیت نیست."},
   "tier_thresholds": {"A": 62, "B": 48},
-  "radar": {"min_import_tons": 3000, "top_n": 15},
+  "radar": {"top_n": 15},
+  "research_queue": {
+    "_note": "اولویت تحقیق برای کشورهای بدون پرونده (scripts/research_queue.py). وزن‌ها و ضریب‌ها قضاوت ما هستند، نه اندازه‌گیری؛ همین‌جا عوض شوند. restricted = اتحادیه‌ی «بدون رابطه (تحریم)» در trade_unions.json یا این فهرست.",
+    "weights": {"size": 0.40, "proximity": 0.25, "tariff": 0.13, "growth": 0.12, "price": 0.10},
+    "factors": {"restricted": 0.6, "net_exporter": 0.5},
+    "est_blend": 0.3,
+    "max_km": 6000,
+    "max_tariff_pct": 20,
+    "min_import_tons": 1000,
+    "min_est_tons": 3000,
+    "min_iran_export_tons": 200,
+    "skip": ["ایران"],
+    "blocked": {"آمریکا": "صادرات مستقیم ایران به دلیل تحریم عملاً ممنوع است", "اسرائیل": "ممنوعیت کامل تجارت"},
+    "restricted_countries": ["کانادا", "بریتانیا", "ژاپن", "کره جنوبی", "استرالیا", "نیوزیلند", "نروژ", "سوئیس", "ایسلند", "تایوان"]
+  },
   "iran_ports_latlon": {
     "بندرعباس": [27.18, 56.27],
     "بوشهر": [28.97, 50.84],

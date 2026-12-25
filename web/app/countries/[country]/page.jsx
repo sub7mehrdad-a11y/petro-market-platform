@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import {
   getCountries, getCountrySummary, getCountryProfile, getMarketAnalysis, getTradeMapForCountry, getImportSuppliers,
   getIranExports, getIranExportToCountry, getPerCapitaConsumption, getCompetitorForCountry,
-  getMarketShareHistory, getUnionsForCountry, getCountryPopulation, getReportSupplierHhi,
+  getMarketShareHistory, getUnionsForCountry, getCountryPopulation, getReportSupplierHhi, hhiLevel,
 } from "@/lib/data";
+import { getConsumptionEstimate } from "@/lib/brain";
 import CompaniesEntryBox from "../../components/CompaniesEntryBox";
 import { countByGrade } from "@/lib/companyGrades";
 import { isValidEmail } from "@/lib/outreachTemplate";
@@ -47,7 +48,11 @@ export default async function CountryPage({ params }) {
   const shareHistory = getMarketShareHistory(country);
   const iranExports = country === "ایران" ? getIranExports() : null;
   const iranExportToHere = country !== "ایران" ? getIranExportToCountry(country) : null;
-  const perCapita = getPerCapitaConsumption(country);
+  // برآورد مدل GDP (سنجیده روی کشورهای پژوهش‌شده) مقدم بر میانگین کلی تیر درآمدی است؛ رقم مستقیم IndexBox سر جایش می‌ماند.
+  const rawPerCapita = getPerCapitaConsumption(country);
+  const gdpEstimate = getConsumptionEstimate(country);
+  const useGdp = gdpEstimate && (!rawPerCapita || rawPerCapita.is_population_based);
+  const perCapita = useGdp ? null : rawPerCapita;
   // وقتی گزارش تحلیلی مفصل ما رقم واردات واقعی و دقیق‌تری از آمار آینه‌ی (Mirror)
   // ITC Trade Map داره (مثل روسیه — که از ۲۰۲۲ گزارش‌دهی گمرکی خودش رو متوقف کرده
   // و ITC فقط ۴٬۴۸۹ تن به‌جای واردات واقعی ~۳۶٬۷۰۰ تنی رو نشون می‌ده)، همین رقم
@@ -139,6 +144,11 @@ export default async function CountryPage({ params }) {
             value: `${supplierHhi.lower_bound ? "≥ " : ""}${supplierHhi.hhi.toLocaleString("fa-IR")}`,
             unit: supplierHhi.level,
           },
+          !supplierHhi && trade?.imports_2025?.supplier_concentration != null && {
+            label: "تمرکز تأمین‌کنندگان — شاخص هرفیندال (Trade Map، ۲۰۲۵)",
+            value: Math.round(trade.imports_2025.supplier_concentration * 10000).toLocaleString("fa-IR"),
+            unit: hhiLevel(trade.imports_2025.supplier_concentration * 10000),
+          },
           realTrade?.domestic_production_tons != null && {
             label: "تولید داخلی سالانه",
             value: realTrade.domestic_production_tons.toLocaleString("fa-IR"),
@@ -186,6 +196,16 @@ export default async function CountryPage({ params }) {
           // عمومی می‌تونه به‌شدت متفاوت و گمراه‌کننده باشه (مثلاً برای ازبکستان
           // ۴۸,۱۶۹ تن تخمین سرانه در برابر ۱۳,۰۰۰ تن واقعی گزارش) — پس هروقت رقم
           // واقعی داریم، این تخمین عمومی اصلاً نشون داده نمی‌شه.
+          !realTrade && !supply && useGdp && {
+            label: `برآورد مصرف سالانه از GDP (بازه ${gdpEstimate.lo.toLocaleString("fa-IR")} تا ${gdpEstimate.hi.toLocaleString("fa-IR")})`,
+            value: gdpEstimate.tons.toLocaleString("fa-IR"),
+            unit: "تن/سال",
+          },
+          !realTrade && !supply && useGdp && {
+            label: "مصرف سرانه (برآورد از GDP)",
+            value: gdpEstimate.kg.toLocaleString("fa-IR"),
+            unit: "کیلوگرم/نفر",
+          },
           !realTrade && !supply && perCapita?.estimated_tons != null && {
             label: perCapita.is_population_based
               ? `برآورد بازار مصرف (${TIER_FA[perCapita.tier] || "بر پایه‌ی جمعیت"})`

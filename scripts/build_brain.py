@@ -32,6 +32,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brain_core as core  # noqa: E402
 import consumption_model  # noqa: E402
+import research_queue  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -124,7 +125,7 @@ TODAY = datetime.date.fromisoformat(os.environ["BRAIN_TODAY"]) if os.environ.get
 
 # نسخه‌ی روش ساخت خلاصه‌ی جامع. هر وقت منطق امتیاز/برچسب عوض شد بالا ببر: توصیه‌ی هفته‌ای که با نسخه‌ی قدیمی ساخته شده
 # (brain_briefing.py) بدون انتظار برای ۶ روز، با اولین اجرای بعدی دوباره ساخته می‌شود.
-DIGEST_VERSION = "s3-2026-12-25"
+DIGEST_VERSION = "s4-2026-12-25"
 
 
 # ---------------------------------------------------------------- پرونده‌ی بازار (اصلاح ۸)
@@ -386,33 +387,26 @@ def build_scores():
     return rows
 
 
-def build_radar(scored):
-    known = set(all_profiles)
-    rc = cfg["radar"]
-    out = []
-    for name, t in trade_map.items():
-        if name in known:
-            continue
-        imp = t.get("imports_2025") or {}
-        q = imp.get("quantity")
-        if not q or q < rc["min_import_tons"] or (imp.get("quantity_unit") or "").lower() != "tons":
-            continue
-        g = imp.get("growth_qty_5y_pct")
-        uv = imp.get("unit_value_usd")
-        uv_ok = uv and not core.unit_value_suspect(uv, peer_values(), cfg["price_room"]["suspect_ratio"])
-        s = (
-            0.45 * log_scale(q, cfg["market_size"]["log_min_tons"], cfg["market_size"]["log_max_tons"])
-            + 0.20 * (lin(g, cfg["growth"]["min_pct"], cfg["growth"]["max_pct"]) if g is not None else cfg["growth"]["neutral_when_missing"])
-            + 0.20 * (lin(uv, cfg["price_room"]["unit_value_min"], cfg["price_room"]["unit_value_max"]) if uv_ok else cfg["price_room"]["neutral_when_missing"])
-            + 0.15 * (clamp01(1 - imp["avg_tariff_pct"] / cfg["tariff"]["max_pct"]) if imp.get("avg_tariff_pct") is not None else 0.5)
-        ) * 100
-        out.append({
-            "country": name, "name_en": t.get("name_en"), "score": round(s, 1), "import_tons": q,
-            "unit_value_usd": uv, "unit_value_suspect": bool(uv and not uv_ok), "growth_5y_pct": g, "avg_tariff_pct": imp.get("avg_tariff_pct"),
-            "companies_in_bank": len(by_country_companies.get(name, [])),
-        })
-    out.sort(key=lambda r: r["score"], reverse=True)
-    return out[: rc["top_n"]]
+def build_research_queue(only=None):
+    """only: آزمون فرمول روی همین کشورهای پژوهش‌شده (بدون آستانه‌ی حجم)."""
+    c = cfg if only is None else {**cfg, "research_queue": {**cfg["research_queue"], "min_import_tons": 0, "blocked": {}}}
+    dest = {d.get("country_fa"): d.get("tons") for d in iran_exports.get("destinations_1404_10m") or []}
+    return research_queue.build(
+        trade_map if only is None else {k: v for k, v in trade_map.items() if k in only}, set(all_profiles) if only is None else set(), c, (load("country_coords.json", {}) or {}).get("coords", {}), (gdp_model or {}).get("estimates") or {}, dest, unions_of,
+        {"log_scale": log_scale, "lin": lin, "haversine": haversine, "suspect": lambda uv: core.unit_value_suspect(uv, peer_values(), cfg["price_room"]["suspect_ratio"])},
+        {k: len(v) for k, v in by_country_companies.items()}, collections.Counter(r.get("country") for r in reports_manifest),
+    )
+
+
+def queue_check(scored):
+    """فرمول سریع اولویت چقدر با امتیاز کامل کشورهای پژوهش‌شده هم‌ترتیب است؟ (بازار بسته کنار گذاشته می‌شود)"""
+    full = {r["country"]: r for r in scored if r["score"] > 0}
+    quick = {r["country"]: r["score"] for r in build_research_queue(set(full))[0]}
+    if len(quick) < 5:
+        return None
+    w = cfg["weights"]
+    rest = {c: sum(full[c]["components"][k] * w[k] for k in w if k != "competition") for c in quick}
+    return {"n": len(quick), "rho": research_queue.rank_corr(quick, {c: full[c]["score"] for c in quick}), "rho_without_competition": research_queue.rank_corr(quick, rest)}
 
 
 # ---------------------------------------------------------------- متن خلاصه‌ی جامع
@@ -700,7 +694,7 @@ def gdp_section(radar):
     for r in radar:
         v = gdp_model["estimates"].get(r["country"])
         if v:
-            over = "؛ واردات از سقف برآورد بیشتر است: مصرف صنعتی خاص یا صادرات مجدد را بررسی کن" if r["import_tons"] > v["hi"] else ""
+            over = "؛ واردات از سقف برآورد بیشتر است: مصرف صنعتی خاص یا صادرات مجدد را بررسی کن" if (r["import_tons"] or 0) > v["hi"] else ""
             L.append(f"  - {r['country']}: مصرف برآوردی {fmt(v['tons'])} تن (بازه‌ی ۸۰٪: {fmt(v['lo'])} تا {fmt(v['hi'])})؛ واردات ثبت‌شده {fmt(r['import_tons'])} تن{over}")
     return L
 
@@ -738,10 +732,11 @@ def build_digest(scored, radar):
     if "ترکیه" in profiles:
         L.append("(ترکیه رقیب اصلی است و در بخش ۴ آمده؛ در رتبه‌بندی بازار هدف نیست.)")
         L.append("")
-    L.append("## ۶. رادار: کشورهای بدون پرونده‌ی تحقیقاتی که از روی Trade Map ارزش بررسی دارند")
+    L.append("## ۶. رادار: اولویت تحقیق کشورهای بدون پرونده (جواب «گزارش بعدی برای کدام کشور؟»)")
+    L.append("- فقط اولویت پژوهش است، نه توصیه‌ی فروش: سهم رقبا و تناژ واقعی هنوز معلوم نیست. بازه‌ی رتبه = جابه‌جایی رتبه با تغییر ±۴۰٪ وزن‌ها. فاصله هوایی است.")
     for i, r in enumerate(radar, 1):
         sus = " [ارزش واحد مشکوک]" if r.get("unit_value_suspect") else ""
-        L.append(f"{i}. {r['country']} ({r['name_en']}) — امتیاز اولیه {r['score']}: واردات {fmt(r['import_tons'])} تن، ارزش واحد واردات {fmt(r['unit_value_usd'])} دلار/تن{sus}، رشد ۵ساله {r['growth_5y_pct']}٪، تعرفه {r['avg_tariff_pct']}٪، شرکت در بانک: {r['companies_in_bank']}")
+        L.append(f"{i}. {r['country']} ({r['name_en']}) — امتیاز {r['score']} (بازه‌ی رتبه {r['rank_lo']} تا {r['rank_hi']}): واردات {fmt(r['import_tons'])} تن، ارزش واحد واردات {fmt(r['unit_value_usd'])} دلار/تن{sus}، رشد سالانه‌ی ۵ساله {r['growth_5y_pct']}٪، تعرفه {r['avg_tariff_pct']}٪، فاصله {fmt(r['distance_km'])} کیلومتر (تأمین‌کنندگان فعلی {fmt(r['avg_supplier_distance_km'])})، شرکت در بانک: {r['companies_in_bank']}")
     L.append("")
     L.append("## ۷. اخبار تحلیلی ۱۴ روز اخیر")
     for n in recent_news(14)[-14:]:
@@ -765,9 +760,8 @@ def build_digest(scored, radar):
 def main():
     global scored
     scored = build_scores()
-    radar = build_radar(scored)
-    for r in radar:
-        r["est_consumption"] = ((gdp_model or {}).get("estimates") or {}).get(r["country"])
+    queue, closed = build_research_queue()
+    radar = queue[: cfg["radar"]["top_n"]]
     digest = build_digest(scored, radar)
 
     os.makedirs(OUT, exist_ok=True)
@@ -777,6 +771,9 @@ def main():
         f.write("\n")
     with open(os.path.join(OUT, "radar.json"), "w", encoding="utf-8") as f:
         json.dump({"generated_at": stamp, "candidates": radar}, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    with open(os.path.join(OUT, "research_queue.json"), "w", encoding="utf-8") as f:
+        json.dump({"generated_at": stamp, "weights": cfg["research_queue"]["weights"], "factors": cfg["research_queue"]["factors"], "check": queue_check(scored), "countries": queue, "excluded": closed}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     if gdp_model:
         with open(os.path.join(OUT, "consumption_model.json"), "w", encoding="utf-8") as f:

@@ -29,6 +29,8 @@ function readJson(name) {
 export const getBrainDigest = () => readText("digest.md");
 export const getBrainScores = () => readJson("country_scores.json");
 export const getBrainRadar = () => readJson("radar.json");
+export const getResearchQueue = () => readJson("research_queue.json");
+export const getConsumptionEstimate = (country) => readJson("consumption_model.json")?.estimates?.[country] || null;
 export const getBrainBriefing = () => readJson("briefing.json");
 
 /**

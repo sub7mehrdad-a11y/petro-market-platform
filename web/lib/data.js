@@ -559,6 +559,8 @@ function getReportImportBreakdown(country) {
   };
 }
 
+export const hhiLevel = (h) => (h < 1500 ? "پراکنده" : h <= 2500 ? "تمرکز متوسط" : "متمرکز");
+
 // شاخص هرفیندال–هیرشمن تمرکز تأمین‌کنندگان (۰ تا ۱۰٬۰۰۰) فقط از جدول واردات «گزارش اختصاصی» کشور.
 // ردیف «سایر» (مبدأهای تجمیع‌شده) در مجموع مربع سهم‌ها نمی‌آید، پس رقم کران پایین است.
 export function getReportSupplierHhi(country) {
@@ -571,7 +573,7 @@ export function getReportSupplierHhi(country) {
   return {
     hhi,
     year: rb.year,
-    level: hhi < 1500 ? "پراکنده" : hhi <= 2500 ? "تمرکز متوسط" : "متمرکز",
+    level: hhiLevel(hhi),
     lower_bound: rows.length < rb.suppliers.length,
   };
 }

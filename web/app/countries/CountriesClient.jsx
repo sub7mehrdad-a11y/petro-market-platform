@@ -94,6 +94,12 @@ export default function CountriesClient({ countries }) {
         actions={
           <>
             <Link
+              href="/countries/priorities"
+              className="text-sm text-text hover:text-text border border-primary hover:border-primary rounded-full px-4 py-2 transition-colors"
+            >
+              اولویت تحقیق ←
+            </Link>
+            <Link
               href="/unions"
               className="text-sm text-text hover:text-text border border-primary hover:border-primary rounded-full px-4 py-2 transition-colors"
             >

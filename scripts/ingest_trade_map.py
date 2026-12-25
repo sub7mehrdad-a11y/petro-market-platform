@@ -204,7 +204,10 @@ def main():
                 "growth_qty_5y_pct": to_number(ir[7]),
                 "growth_value_1y_pct": to_number(ir[8]),
                 "share_world_pct": to_number(ir[9]),
-                "avg_tariff_pct": to_number(ir[11]) if len(ir) > 11 else None,
+                # ستون‌های ۱۰ تا ۱۲ فایل: فاصله‌ی متوسط تأمین‌کنندگان، تمرکز تأمین‌کنندگان (۰ تا ۱)، تعرفه‌ی متوسط (٪)
+                "avg_supplier_distance_km": to_number(ir[10]) if len(ir) > 10 else None,
+                "supplier_concentration": to_number(ir[11]) if len(ir) > 11 else None,
+                "avg_tariff_pct": to_number(ir[12]) if len(ir) > 12 else None,
             }
 
         # اگه کشوری هم توی گزارش‌های اختصاصی موجود سایت (عراق/اردن/...) بود،

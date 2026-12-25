@@ -119,6 +119,7 @@ assert.ok(top("مصر را هنوز پژوهش نکرده‌ایم. مصرف س�
 assert.ok(top("بازار عمان چقدر است؟").includes("estimate:عمان"));
 assert.ok(top("نیاز گرید دیالیز روسیه و عربستان چقدر است و روش محاسبه چه بود؟", 6).some((i) => /دیالیز|pharma|dialysis/.test(i)));
 assert.equal(top("مصرف سالانه‌ی جوش شیرین مصر چقدر است؟", 8).filter((i) => i.startsWith("estimate:")).length, 1);
+assert.ok(top("گزارش بعدی را برای کدام کشور تحقیق کنیم؟ اولویت تحقیق", 3).includes("research-queue"));
 assert.deepEqual(SI.retrieve(items, "را از به", 5), []);
 assert.ok(!items.some((i) => i.id === "estimate:کویت"), "کشور دارای گزارش، برآورد ندارد");
 assert.equal(htmlToText("<tr><td>a</td><td>b&nbsp;c</td></tr><script>x</script>"), "a | b c");

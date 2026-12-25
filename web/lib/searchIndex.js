@@ -84,6 +84,18 @@ export function buildSearchIndex() {
       url: `/reports/${t.report}`,
     });
   }
+  const queue = readJsonSafe(path.join(brainDir, "research_queue.json"), null);
+  if (queue?.countries?.length) {
+    items.push({
+      id: "research-queue",
+      type: "report",
+      typeLabel: "اولویت تحقیق",
+      title: "اولویت تحقیق کشورهای پژوهش‌نشده: گزارش بعدی برای کدام کشور؟",
+      subtitle: "رتبه‌بندی با فرمول شفاف؛ نه توصیه‌ی فروش",
+      body: queue.countries.slice(0, 15).map((r) => `${r.rank}. ${r.country}: امتیاز ${r.score} (بازه‌ی رتبه ${r.rank_lo} تا ${r.rank_hi})، واردات ${r.import_tons ?? "—"} تن، فاصله‌ی هوایی ${r.distance_km ?? "—"} کیلومتر، تعرفه ${r.avg_tariff_pct ?? "—"}٪`).join("\n"),
+      url: "/countries/priorities",
+    });
+  }
   const model = readJsonSafe(path.join(brainDir, "consumption_model.json"), null);
   const reported = new Set((model?.points || []).filter((p) => p.basis === "report").map((p) => p.country));
   const n = (x) => x.toLocaleString("en-US");

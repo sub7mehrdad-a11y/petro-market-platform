@@ -24,6 +24,8 @@ const FLAG_FA = {
   from_competitor_doc: "پرونده از سند رقیب",
 };
 
+const WEIGHT_FA = { market_size: "اندازه‌ی بازار", price_room: "ارزش واحد واردات", competition: "رقابت ترکیه/چین/روسیه", proximity: "نزدیکی به ایران", growth: "رشد", tariff_and_union: "تعرفه و توافق تجاری" };
+
 function Bullets({ title, items, tone }) {
   if (!items?.length) return null;
   return (
@@ -125,8 +127,7 @@ export default function BrainPanel() {
         <section className="card p-5">
           <h2 className="mb-1 text-sm font-bold text-text">رتبه‌بندی کشورهای هدف</h2>
           <p className="mb-3 text-xs leading-6 text-text-muted">
-            امتیاز ۰ تا ۱۰۰ با فرمول شفاف از داده‌های ثبت‌شده محاسبه می‌شود (اندازه‌ی بازار ۲۸٪، حاشیه‌ی قیمت واردات ۱۴٪، رقابت ترکیه/چین ۱۴٪،
-            نزدیکی به ایران ۱۴٪، رشد ۱۰٪، تعرفه و توافق تجاری ۱۰٪، بانک شرکت‌ها ۱۰٪). وزن‌ها در <code>data/brain/scoring_config.json</code>
+            امتیاز ۰ تا ۱۰۰ با فرمول شفاف از داده‌های ثبت‌شده محاسبه می‌شود ({Object.entries(WEIGHT_FA).filter(([k]) => scores.weights?.[k]).map(([k, fa]) => `${fa} ${Math.round(scores.weights[k] * 100).toLocaleString("fa-IR")}٪`).join("، ")}). وزن‌ها در <code>data/brain/scoring_config.json</code>
             قابل تغییرند. آخرین محاسبه: {gregorianFa(scores.generated_at?.slice(0, 10))}.
           </p>
           <div className="overflow-x-auto">
@@ -166,18 +167,19 @@ export default function BrainPanel() {
           {radar?.candidates?.length > 0 && (
             <details className="mt-4">
               <summary className="cursor-pointer text-xs font-bold text-primary-hover">
-                رادار: کشورهای بدون پرونده‌ی تحقیقاتی که از روی آمار Trade Map ارزش بررسی دارند
+                رادار: گزارش بعدی برای کدام کشور؟
               </summary>
               <ul className="mt-2 space-y-1 text-xs leading-6 text-text">
                 {radar.candidates.map((r, i) => (
                   <li key={r.country}>
-                    {i + 1}. <span className="font-semibold">{r.country}</span> — امتیاز اولیه {r.score}؛ واردات {Math.round(r.import_tons).toLocaleString("en-US")} تن
+                    {i + 1}. <span className="font-semibold">{r.country}</span> — امتیاز {r.score}؛ واردات {Math.round(r.import_tons || 0).toLocaleString("en-US")} تن
                     {r.unit_value_usd ? `، ارزش واحد ${Math.round(r.unit_value_usd)} دلار/تن` : ""}
-                    {r.growth_5y_pct != null ? `، رشد ۵ساله ${r.growth_5y_pct}٪` : ""}
+                    {r.growth_5y_pct != null ? `، رشد سالانه ${r.growth_5y_pct}٪` : ""}
                     {r.companies_in_bank ? `، ${r.companies_in_bank} شرکت در بانک` : ""}
                   </li>
                 ))}
               </ul>
+              <Link href="/countries/priorities" className="mt-2 inline-block text-xs text-primary-hover hover:underline">فهرست کامل و روش محاسبه</Link>
             </details>
           )}
         </section>
