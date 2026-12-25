@@ -9,7 +9,9 @@ WORKDIR /app
 # اول فقط package.json رو کپی می‌کنیم تا لایه‌ی npm install کش بشه و دفعات بعد
 # دیپلوی سریع‌تر باشه (تا وقتی وابستگی‌ها عوض نشدن).
 COPY web/package.json web/package-lock.json ./web/
-RUN cd web && npm ci
+# npm ci گاهی روی سرور بیلد لیارا بی‌حرکت می‌ماند و کل مهلت ۱۵ دقیقه را می‌سوزاند (v391 و v393، ۲۰۲۶-۱۲-۲۵)؛
+# اجرای عادی زیر ۹۰ ثانیه است، پس بعد از ۱۵۰ ثانیه کشته و تا سه بار از نو اجرا می‌شود.
+RUN cd web && for i in 1 2 3; do timeout -s KILL 150 npm ci --no-audit --no-fund --no-update-notifier && exit 0; echo "npm ci attempt $i failed"; done; exit 1
 
 # حالا بقیه‌ی ریپو (data/، reports/، web/app و ...).
 COPY . .
