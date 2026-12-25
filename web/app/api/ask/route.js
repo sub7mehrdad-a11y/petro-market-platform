@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSearchIndex, searchIndex } from "@/lib/searchIndex";
+import { getSearchIndex, relevantPassage, retrieve } from "@/lib/searchIndex";
 import { askBrain, getBrainScores, resolveBrainKey } from "@/lib/brain";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import { salesBrainContext } from "@/lib/salesBrainContext";
@@ -61,10 +61,10 @@ export async function POST(request) {
   let sales = salesFor(request);
   if (brainKey) {
     try {
-      const hits = searchIndex(getSearchIndex(), question, 6);
+      const hits = retrieve(getSearchIndex(), question, 6);
       const picked = hits.map((h, i) => ({
         hit: h,
-        piece: `### قطعه [${i + 1}] — ${h.typeLabel}: ${h.title}\n(${h.subtitle})\n${(h.body || "").slice(0, 1800)}`,
+        piece: `### قطعه [${i + 1}] — ${h.typeLabel}: ${h.title}\n(${h.subtitle})\n${relevantPassage(h.body, question, 1800)}`,
       }));
       // عملکرد شرکت (محرمانه، بدون نام مشتری): فقط نقش بازرگانی و فقط با SALES_AI_ENABLED؛ وضعیتش در پاسخ می‌آید تا معلوم باشد خوانده شد یا نه
       const { answer, ungrounded } = await askBrain({
@@ -105,7 +105,7 @@ export async function POST(request) {
   // قطعه‌های مرتبط را با همان جست‌وجوی کلیدواژه‌ای پیدا می‌کنیم و فقط همان‌ها را
   // به مدل می‌دهیم — هم ارزان‌تر است، هم مدل نمی‌تواند از چیزی که ندیده حرف بزند.
   const index = getSearchIndex();
-  const hits = searchIndex(index, question, 8);
+  const hits = retrieve(index, question, 8);
 
   if (hits.length === 0) {
     return NextResponse.json({
@@ -131,7 +131,7 @@ export async function POST(request) {
   for (const h of hits) {
     const piece =
       `### قطعه [${picked.length + 1}] — ${h.typeLabel}: ${h.title}\n` +
-      `(${h.subtitle})\n${(h.body || "").slice(0, PER_CHUNK_CHARS)}`;
+      `(${h.subtitle})\n${relevantPassage(h.body, question, PER_CHUNK_CHARS)}`;
     if (usedChars + piece.length > CONTEXT_CHAR_BUDGET && picked.length > 0) break;
     picked.push({ hit: h, piece });
     usedChars += piece.length;

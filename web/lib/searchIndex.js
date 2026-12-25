@@ -4,6 +4,7 @@ import {
   getCompanies, getExhibitions, getExhibitionReport, getNewsAnalysis, getCompetitors,
   getReportsManifest, getFlatPriceRecords, getTurkeyWatchLog, getChinaWatchLog, getTransitEntries,
 } from "./data";
+import { htmlToText } from "./htmlText";
 import { normalizeFa } from "./normalizeFa";
 
 const ROOT = path.join(process.cwd(), "..");
@@ -14,6 +15,15 @@ function readJsonSafe(p, fallback) {
     return JSON.parse(fs.readFileSync(p, "utf-8"));
   } catch {
     return fallback;
+  }
+}
+
+/** متن کامل گزارش‌های HTML (گزارش‌های جامع؛ JSON آن‌ها فقط نشانی فایل است). */
+function reportHtmlText(entry) {
+  try {
+    return htmlToText(fs.readFileSync(path.join(REPORTS_DIR, entry.relative_path), "utf-8"));
+  } catch {
+    return "";
   }
 }
 
@@ -55,8 +65,38 @@ export function buildSearchIndex() {
       typeLabel: entry.report_type === "summary" ? "گزارش هوشمند" : "گزارش مفصل",
       title: entry.title,
       subtitle: `${entry.country} · ${entry.product}`,
-      body: reportToText(parsed),
+      body: parsed.format === "html" ? reportHtmlText(entry) : reportToText(parsed),
       url: `/reports/${entry.id}`,
+    });
+  }
+
+  // --- دانش مرجع و برآورد مصرف (پاسخ‌دهنده‌ی پشتیبان خلاصه‌ی جامع مغز را نمی‌بیند؛ از اینجا به آن می‌رسد) ---
+  const brainDir = path.join(ROOT, "data", "brain");
+  const knowledge = readJsonSafe(path.join(brainDir, "reference_knowledge.json"), {});
+  for (const t of knowledge.topics || []) {
+    items.push({
+      id: `knowledge:${t.id}`,
+      type: "report",
+      typeLabel: "دانش مرجع",
+      title: `یافته‌های اصلی: ${t.title}`,
+      subtitle: "از گزارش جامع",
+      body: t.facts.join("\n"),
+      url: `/reports/${t.report}`,
+    });
+  }
+  const model = readJsonSafe(path.join(brainDir, "consumption_model.json"), null);
+  const reported = new Set((model?.points || []).filter((p) => p.basis === "report").map((p) => p.country));
+  const n = (x) => x.toLocaleString("en-US");
+  for (const [country, e] of Object.entries(model?.estimates || {})) {
+    if (reported.has(country)) continue; // رقم گزارش مقدم است
+    items.push({
+      id: `estimate:${country}`,
+      type: "report",
+      typeLabel: "برآورد مصرف",
+      title: `برآورد مصرف سالانه‌ی جوش شیرین ${country}`,
+      subtitle: "برآورد از GDP سرانه، نه آمار",
+      body: `مصرف سالانه‌ی ${country} حدود ${n(e.tons)} تن برآورد می‌شود (بازه‌ی ۸۰٪: ${n(e.lo)} تا ${n(e.hi)} تن؛ سرانه حدود ${e.kg} کیلوگرم). این حدس مدل GDP است؛ خطای میانه‌ی مدل ${model.error.model_median_pct}٪ روی ${model.error.n} کشور پژوهش‌شده است و باید با همین بازه و با عنوان «برآورد» گفته شود.`,
+      url: `/countries/${encodeURIComponent(country)}`,
     });
   }
 
@@ -235,6 +275,21 @@ export function searchSnippet(body, query, len = 240) {
   return (start > 0 ? "…" : "") + body.slice(start, start + len) + (body.length > start + len ? "…" : "");
 }
 
+/** مرتبط‌ترین بخش یک متن بلند: پنجره‌ای که بیشترین واژه‌های متفاوتِ پرسش را دارد (متن کوتاه کامل برمی‌گردد). */
+export function relevantPassage(body, query, len = 1800) {
+  if (!body || body.length <= len) return body || "";
+  const terms = [...new Set(normalizeFa(query).split(" ").filter((t) => t.length > 2))];
+  const step = Math.round(len / 3);
+  let best = { score: 0, at: 0 };
+  for (let at = 0; at < body.length; at += step) {
+    const w = normalizeFa(body.slice(at, at + len));
+    let score = 0;
+    for (const t of terms) { const n = w.split(t).length - 1; if (n) score += 3 + Math.min(n, 4); }
+    if (score > best.score) best = { score, at };
+  }
+  return (best.at > 0 ? "…" : "") + body.slice(best.at, best.at + len);
+}
+
 /** امتیازدهی ساده‌ی کلیدواژه‌ای — بدون نیاز به API. */
 export function scoreItem(item, normalizedQuery) {
   if (!normalizedQuery) return 0;
@@ -265,4 +320,40 @@ export function searchIndex(items, query, limit = 40) {
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map((r) => r.item);
+}
+
+const STOP = new Set(normalizeFa("را که از در به با برای این آن است هست بود شد می و یا هم تا بر چه چقدر چند چگونه چطور کدام کجا آیا ما شما من خود روی هر یک باید کنیم کنم کن بگو بده لطفا هنوز درباره مورد سال مقدار میزان").split(" "));
+const LONG_BODY = 4000;
+
+/**
+ * بازیابی قطعه برای پاسخ هوشمند: واژه‌ی کمیاب (نام کشور، «دیالیز») وزن بیشتری از واژه‌ی همه‌جاحاضر دارد و از متن بلند فقط مرتبط‌ترین
+ * بخشش سنجیده می‌شود؛ وگرنه گزارش‌های بلند با هر پرسشی بالا می‌آیند. جست‌وجوی سایت همان searchIndex است.
+ */
+export function retrieve(items, question, limit = 6) {
+  const terms = [...new Set(normalizeFa(question).replace(/[^\p{L}\p{N} ]+/gu, " ").split(" "))].filter((t) => t.length > 1 && !STOP.has(t));
+  if (!terms.length) return [];
+  const has = (text, t) => ` ${text.replace(/[^\p{L}\p{N}]+/gu, " ")} `.includes(` ${t}${t.length > 3 ? "" : " "}`);
+  const df = new Map(terms.map((t) => [t, 0]));
+  const cand = [];
+  for (const it of items) {
+    const hit = terms.filter((t) => it._norm.includes(t) && has(it._norm, t));
+    for (const t of hit) df.set(t, df.get(t) + 1);
+    if (hit.length) cand.push({ it, hit });
+  }
+  const perType = new Map();
+  const w = (t) => Math.log(1 + items.length / (1 + df.get(t)));
+  return cand
+    .map(({ it, hit }) => {
+      const title = normalizeFa(`${it.title} ${it.subtitle}`);
+      const body = it.body?.length > LONG_BODY ? normalizeFa(relevantPassage(it.body, hit.join(" "))) : it._norm;
+      let score = 0;
+      for (const t of hit) score += (has(title, t) ? 2 : 0) * w(t) + (has(body, t) ? w(t) : 0);
+      return { it, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .map((r) => r.it)
+    // برآورد فقط برای کشوری که در پرسش آمده؛ و از هر نوع منبع حداکثر ۳ قطعه تا یک نوع همه‌ی جا را نگیرد
+    .filter((it) => !it.id.startsWith("estimate:") || terms.some((t) => normalizeFa(it.id.slice(9)).split(" ").includes(t)))
+    .filter((it) => { const c = (perType.get(it.typeLabel) || 0) + 1; perType.set(it.typeLabel, c); return c <= 3; })
+    .slice(0, limit);
 }

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T10:50:09+00:00",
-  "digest_version": "s2-2026-12-13",
+  "generated_at": "2026-12-25T21:06:12+00:00",
+  "digest_version": "s3-2026-12-25",
   "config": "data/brain/scoring_config.json",
   "weights": {
     "market_size": 0.31,

@@ -7,6 +7,7 @@ import PriceSection from "./components/PriceSection";
 import IntratecSampleCard from "./components/IntratecSampleCard";
 import NewsBoxCard from "./components/NewsBoxCard";
 import ImpactBadge from "./components/ImpactBadge";
+import BrainAlerts from "./components/BrainAlerts";
 import KpiRow from "./components/KpiRow";
 import PageHeader from "./components/PageHeader";
 import PrintButton from "./components/PrintButton";
@@ -112,6 +113,8 @@ export default function DashboardPage() {
       />
 
       <KpiRow cards={kpiCards} />
+
+      <BrainAlerts />
 
       <p className="text-xs text-warning bg-warning-soft border border-warning rounded-md px-3 py-2 inline-block">
         توجه: قیمت‌های «داخلی» (ارز محلی) و «CIF» با «FOB» دلاری قابل مقایسه‌ی مستقیم نیستن — نوع هر قیمت کنارش برچسب‌گذاری شده.

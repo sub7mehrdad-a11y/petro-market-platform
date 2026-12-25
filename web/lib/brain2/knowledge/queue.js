@@ -21,7 +21,7 @@ function supersede(old, patch, reason, at) {
 }
 
 /** آیتم‌های تازه‌یافت را با صف همگام می‌کند: تازه، تغییرکرده (بازگشایی)، یا خودبه‌خود همگرا. تصمیم انسانی با همان مقدارها حفظ می‌شود. */
-export function syncQueue(detected, { at }) {
+export function syncQueue(detected, { at, kinds = ["contradiction", "sanity"] }) {
   const open = openQueue();
   const stats = { new: 0, reopened: 0, unchanged: 0, converged: 0 };
   const seen = new Set();
@@ -37,7 +37,7 @@ export function syncQueue(detected, { at }) {
     } else stats.unchanged += 1;
   }
   for (const [key, old] of open) {
-    if (seen.has(key) || old.status !== "open" || !["contradiction", "sanity"].includes(old.kind)) continue; // اختلاف تحلیل‌گرها را چرخه‌ی دانش همگرا نمی‌کند
+    if (seen.has(key) || old.status !== "open" || !kinds.includes(old.kind)) continue; // اختلاف تحلیل‌گرها را چرخه‌ی دانش همگرا نمی‌کند
     supersede(old, { status: "resolved", resolution: { decision: "auto_converged", by: "system", at, note: "مقدارها دیگر متناقض نیستند" } }, "تناقض خودبه‌خود برطرف شد", at);
     stats.converged += 1;
   }
@@ -90,6 +90,7 @@ export function resolveItem(idx, { id, decision, claimKey, by, note, at = new Da
   if (LEARNING_KINDS.includes(q.kind) && !["accept", "dismiss"].includes(decision)) return { ok: false, error: "برای پیشنهاد یادگیری فقط «بپذیر» یا «رد/نادیده» ممکن است." };
   if (decision === "reject" && !["sanity", "human_flag"].includes(q.kind)) return { ok: false, error: "رد فقط برای ادعای مشکوک است؛ در تناقض یک مقدار را بپذیرید." };
   if (decision === "both_valid" && q.kind !== "contradiction") return { ok: false, error: "«هر دو درست» فقط برای تناقض است." };
+  if (q.kind === "alert" && decision !== "dismiss") return { ok: false, error: "هشدار ناهمخوانی فقط «بررسی شد» می‌شود؛ اصلاح عدد در خود داده یا گزارش انجام می‌شود." };
   if (["disagreement", "rule_critique", "analysis_flag"].includes(q.kind) && decision !== "dismiss") return { ok: false, error: "اختلاف تحلیل‌گرها فقط «بررسی شد» (نادیده) می‌شود؛ تصمیم دربارهٔ عدد در پیش‌بینی خودتان ثبت می‌شود." };
   const row = supersede(q, { status: "resolved", resolution: { decision, claim_key: claimKey || null, by, note: String(note || "").slice(0, 300), at } }, `تصمیم انسانی: ${decision}`, at);
   const changed = syncClaimStatuses(idx, { at });

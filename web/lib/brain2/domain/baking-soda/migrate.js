@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { closeRow } from "../../store";
 import { flagStaleAnalyses, loadIndex, upsertAnalysis, upsertClaim, upsertSource } from "../../memory";
 import { periodOf } from "../../periods";
 import { ensureRepos } from "../../schema";
@@ -158,10 +159,17 @@ export function runMigration({ now = new Date() } = {}) {
   count("per_capita", () => {
     const pc = load("per_capita_consumption.json", {});
     const k = src("per_capita", { kind: "گزارش پژوهشی", origin: "گزارش مصرف جهانی جوش شیرین (IndexBox)", url_or_ref: "data/per_capita_consumption.json", agent: "گزارش اختصاصی" });
-    for (const [country, v] of Object.entries(pc.countries || {})) {
-      if (numeric(v.kg_per_capita)) claim({ subject: country, metric: "per_capita_kg", value: v.kg_per_capita, unit: "kg/person", qualifiers: { estimated: !!v.is_estimated }, source_key: k, confidence: v.is_estimated ? 0.4 : 0.7 });
+    for (const v of pc.countries || []) {
+      const country = v.country_fa;
+      if (country && numeric(v.kg_per_capita)) claim({ subject: country, metric: "per_capita_kg", value: v.kg_per_capita, unit: "kg/person", qualifiers: { estimated: !!v.is_estimated }, source_key: k, confidence: v.is_estimated ? 0.4 : 0.7 });
     }
   });
+  // تا ۲۰۲۶-۱۲-۲۵ شماره‌ی ردیف به‌جای نام کشور ثبت می‌شد («0»، «1»…)؛ آن ادعاهای بی‌معنی بسته می‌شوند (پاک نمی‌شوند)
+  for (const [key, c] of [...idx.claims]) {
+    if (c.metric !== "per_capita_kg" || !/^\d+$/.test(String(c.subject))) continue;
+    closeRow("claims", c.id, { reason: "نام کشور اشتباه ثبت شده بود", by: "migrate", at: nowIso });
+    idx.claims.delete(key);
+  }
   count("trade_unions", () => {
     const tu = load("trade_unions.json", {});
     const k = src("trade_unions", { kind: "گزارش پژوهشی", origin: "اتحادیه‌ها و توافق‌های تجاری", url_or_ref: "data/trade_unions.json", agent: "گزارش اختصاصی" });

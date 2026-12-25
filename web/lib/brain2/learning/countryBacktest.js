@@ -18,6 +18,8 @@ import { brier, inInterval, relErr, round4, skill, surpriseInterval, surprisePro
 
 export const BACKTEST_SUFFIX = "@bt";
 export const LESSONS_SUFFIX = "+lessons";
+/** نسخه‌ی ورودی مدل. ۲ = سرنخ مدل GDP اضافه شد. نسخه‌های روش فقط با ردیف‌های هم‌ورودی مقایسه می‌شوند (countrySelfLearning). */
+export const INPUT_VERSION = 2;
 const fmtNum = (v) => (v === null || v === undefined ? "؟" : typeof v === "number" ? Number(v.toLocaleString("en-US", { maximumFractionDigits: 2 }).replace(/,/g, "")) : String(v));
 
 const dom = () => getDomain().countryBacktest;
@@ -32,7 +34,7 @@ function systemPrompt() {
 خروجی فقط یک JSON معتبر: {"targets": {"<id>": {...}, ...}} با همان شناسه‌هایی که پرسیده‌ام و هیچ متن دیگری.`;
 }
 
-function buildInput(row, others, allTargets, askTargets) {
+function buildInput(row, others, allTargets, askTargets, hint = "") {
   const ind = row.indicators || {};
   const head = [
     `کشور هدف: ${row.country}`,
@@ -41,7 +43,7 @@ function buildInput(row, others, allTargets, askTargets) {
   const cols = allTargets.map((t) => t.id);
   const lines = others.map((o) => `${o.country} | جمعیت ${fmtNum(o.indicators?.population)} | درآمد ${o.indicators?.income_level || "؟"} | ${cols.map((c) => `${c}=${fmtNum(o.truth[c])}`).join(" | ")}`);
   const ask = askTargets.map((t) => `- ${t.id}: ${t.label} (${t.unit})${t.kind === "probability" ? " ← خروجی p و reason" : ""}`).join("\n");
-  return `${head}\n\n===== کشورهای مشابهِ پژوهش‌شده (؟ = موجود نیست) =====\n${lines.join("\n")}\n\n===== اهداف پیش‌بینی برای «${row.country}» =====\n${ask}`;
+  return `${head}${hint ? `\n${hint}` : ""}\n\n===== کشورهای مشابهِ پژوهش‌شده (؟ = موجود نیست) =====\n${lines.join("\n")}\n\n===== اهداف پیش‌بینی برای «${row.country}» =====\n${ask}`;
 }
 
 function parseJson(text) {
@@ -103,7 +105,7 @@ export async function runCountryBacktest(country, { generate = defaultGenerate, 
   const les = lessons ? lessonsPromptFor(country) : { ids: [], text: "" }; // درس‌های پذیرفته‌شده (به‌جز آنچه از خود همین کشور آمده؛ leave-one-out)
   let parsed;
   try {
-    parsed = parseJson(await generate({ system: systemPrompt() + methodPromptText(m) + les.text, input: buildInput({ country: row.country, indicators: row.indicators }, selectComparables(row, others, m?.comparables), d.targets, targets) }));
+    parsed = parseJson(await generate({ system: systemPrompt() + methodPromptText(m) + les.text, input: buildInput({ country: row.country, indicators: row.indicators }, selectComparables(row, others, m?.comparables), d.targets, targets, d.modelHint?.(row, others)) }));
   } catch (err) {
     return { ok: false, country, error: String(err?.message || err).slice(0, 200) };
   }
@@ -120,7 +122,7 @@ export async function runCountryBacktest(country, { generate = defaultGenerate, 
     const forecast = bad ? null : t.kind === "probability" ? { p: Number(f.p) } : { point: Number(f.point), lo: Number(f.lo), hi: Number(f.hi) };
     const stored = putRow("backtests", makeRow("backtests", {
       run_id: run, country, target: t.id, kind: t.kind, forecaster, model, made_at: at, forecast, truth, baseline, result, reason: String(f?.reason || "").slice(0, 200) || null,
-      with_lessons: !!lessons, lesson_ids: les.ids, method_version: m?.version || null, natural_key: `bt|${run}|${country}|${t.id}|${model}|${lessons ? "L" : "B"}|${m?.version || "-"}`, created_at: at,
+      with_lessons: !!lessons, lesson_ids: les.ids, method_version: m?.version || null, input_version: INPUT_VERSION, natural_key: `bt|${run}|${country}|${t.id}|${model}|${lessons ? "L" : "B"}|${m?.version || "-"}`, created_at: at,
     }, at));
     rows.push({ id: stored.id, with_lessons: !!lessons, method_version: m?.version || null, target: t.id, forecast, truth, baseline, result, reason: stored.reason });
   }
@@ -228,7 +230,7 @@ export async function predictNewCountry(country, { generate = defaultGenerate, m
   const run = `fw_${now.getTime().toString(36)}`;
   let parsed;
   try {
-    parsed = parseJson(await generate({ system: systemPrompt() + methodPromptText(m), input: buildInput(row, selectComparables(row, table, m?.comparables), d.targets, d.targets) }));
+    parsed = parseJson(await generate({ system: systemPrompt() + methodPromptText(m), input: buildInput(row, selectComparables(row, table, m?.comparables), d.targets, d.targets, d.modelHint?.(row, table)) }));
   } catch (err) {
     return { ok: false, country, error: String(err?.message || err).slice(0, 200) };
   }
@@ -242,7 +244,7 @@ export async function predictNewCountry(country, { generate = defaultGenerate, m
     const forecast = bad ? null : t.kind === "probability" ? { p: Number(f.p) } : { point: Number(f.point), lo: Number(f.lo), hi: Number(f.hi) };
     const baseline = d.baselineFor(t.id, row, table);
     const stored = putRow("backtests", makeRow("backtests", {
-      run_id: run, country, target: t.id, kind: t.kind, forecaster, model, made_at: at, forecast, truth: null, baseline, forward: true, method_version: m?.version || null,
+      run_id: run, country, target: t.id, kind: t.kind, forecaster, model, made_at: at, forecast, truth: null, baseline, forward: true, method_version: m?.version || null, input_version: INPUT_VERSION,
       result: { scored: false, reason: bad ? `پیش‌بینی نامعتبر: ${bad}` : "منتظر پژوهش کشور", pending: !bad }, reason: String(f?.reason || "").slice(0, 200) || null,
       natural_key: `fw|${country}|${t.id}|${model}|${m?.version || "-"}`, created_at: at,
     }, at));

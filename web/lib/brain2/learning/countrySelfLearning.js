@@ -6,7 +6,7 @@ import { currentRows } from "../store";
 import { loadLearningConfig } from "./config";
 import { readLearningState, writeLearningState } from "./consolidation";
 import { classifyCountryError } from "./countryLessons";
-import { backtestCountries, latestBacktestRows, runCountryBacktest } from "./countryBacktest";
+import { INPUT_VERSION, backtestCountries, latestBacktestRows, runCountryBacktest } from "./countryBacktest";
 import { activeCountryMethod, addCountryMethod, countryMethodRows, ensureCountryMethod, promoteCountryMethod, setCountryMethodStatus } from "./countryMethod";
 
 // یادگیری خودکار پیش‌بین کشور (۱۰-ب)، بدون بازبینی انسانی. هر دور:
@@ -84,9 +84,11 @@ function rowsOfMethod(version) {
 }
 const labelOf = (id) => getDomain().countryBacktest.targets.find((t) => t.id === id)?.label || id;
 
+const freshRows = (version) => rowsOfMethod(version).filter((r) => (r.input_version || 1) === INPUT_VERSION);
+
 /** برای کشورهایی که با این نسخه‌ی روش اجرا ندارند، اجرا می‌کند. خطاها را برمی‌گرداند. */
 export async function ensureMethodRows(countries, method, { generate, model, now, log = () => {} }) {
-  const have = new Set(rowsOfMethod(method.version).map((r) => r.country));
+  const have = new Set(freshRows(method.version).map((r) => r.country));
   const failed = [];
   for (const c of countries) {
     if (have.has(c)) continue;
@@ -110,7 +112,7 @@ export function scoreMethod(version, countries) {
 
 /** مقایسه‌ی دو نسخه روی جفت‌های مشترک (کشور، هدف). */
 export function comparePair(curVersion, candVersion, countries) {
-  const idx = (v) => new Map(rowsOfMethod(v).filter((r) => countries.includes(r.country) && r.result?.scored).map((r) => [`${r.country}|${r.target}`, r]));
+  const idx = (v) => new Map(freshRows(v).filter((r) => countries.includes(r.country) && r.result?.scored).map((r) => [`${r.country}|${r.target}`, r]));
   const a = idx(curVersion), b = idx(candVersion);
   const pairs = [...b.keys()].filter((k) => a.has(k)).map((k) => ({ cur: a.get(k), cand: b.get(k) }));
   const num = pairs.filter((p) => p.cur.kind !== "probability");

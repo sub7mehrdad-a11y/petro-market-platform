@@ -6,6 +6,21 @@ import { jalaliFa } from "@/lib/dateFormat";
 
 // بخش «گزارش‌های محرمانه» در آرشیو. فقط نقش بازرگانی API را می‌بیند؛ برای بقیه ۴۰۳ می‌آید و این بخش اصلاً نشان داده نمی‌شود.
 // فایل‌ها فقط روی دیسک سرور می‌مانند (مخزن گیت عمومی است).
+const faNum = (n) => Number(n).toLocaleString("fa-IR", { maximumFractionDigits: 2 });
+function CheckNote({ check }) {
+  if (!check) return null;
+  if (!check.conflicts.length) return <p className="mt-0.5 text-xs text-text-muted">{check.figures ? `${faNum(check.figures)} عدد با داده‌ی پلتفرم مقایسه شد؛ ناهمخوانی دیده نشد.` : "عدد روشنی برای مقایسه‌ی خودکار پیدا نشد."}</p>;
+  return (
+    <details open className="mt-2 rounded-lg border border-warning bg-warning-soft px-3 py-2 text-xs leading-6">
+      <summary className="cursor-pointer font-medium text-warning">{faNum(check.conflicts.length)} عدد با داده‌ی پلتفرم نمی‌خواند</summary>
+      <ul className="mt-1 space-y-1">
+        {check.conflicts.map((c, i) => (
+          <li key={i}><b>{c.country}</b>، {c.label}{c.year ? ` ${String(c.year).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d])}` : ""}: گزارش {faNum(c.value)} {c.unit}، پلتفرم {faNum(c.known_value)} {c.unit} ({c.known_source})<span className="block text-text-muted">«{c.quote}»</span></li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 const sizeFa = (b) => (b < 1048576 ? `${Math.round(b / 1024)} KB` : `${(b / 1048576).toFixed(1)} MB`);
 
 export default function PrivateReportsSection() {
@@ -106,6 +121,7 @@ export default function PrivateReportsSection() {
                 <p className="text-xs text-text-muted mt-0.5">
                   {r.subtitle ? `${r.subtitle} · ` : ""}بارگذاری {jalaliFa(r.uploaded_at)} · {Object.entries(r.files).map(([k, s]) => `${{ html: "HTML", docx: "Word", map: "نقشه" }[k]} ${sizeFa(s)}`).join("، ")}
                 </p>
+                <CheckNote check={r.check} />
               </div>
               <div className="flex gap-2 shrink-0">
                 <Link href={`/private-reports/${r.id}`} className="text-sm border border-border rounded-lg px-3 py-1.5 hover:bg-canvas">مشاهده</Link>

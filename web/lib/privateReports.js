@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { scanReportHtml } from "./brain2/domain/baking-soda/alerts";
 
 // آرشیو «گزارش‌های محرمانه»: گزارش‌هایی که اعداد فروش، قیمت‌های واقعی فروش، هزینه‌ی تمام‌شده یا نام مشتری دارند.
 //
@@ -72,6 +73,14 @@ export function savePrivateReport({ title, subtitle, files, uploadedBy }) {
     if (!KINDS[k]) throw new Error(`نوع فایل نامعتبر: ${k}`);
     if (buf && buf.length > MAX_FILE_BYTES) throw new Error(`فایل ${KINDS[k].label} بزرگ‌تر از ${Math.round(MAX_FILE_BYTES / 1048576)} مگابایت است.`);
   }
+  // مقایسه با داده‌ی پلتفرم فقط با کد و روی همین سرور؛ نتیجه کنار فهرست همین گزارش محرمانه می‌ماند و وارد حافظه‌ی مغز نمی‌شود.
+  let check = null;
+  try {
+    const r = scanReportHtml(files.html.toString("utf-8"), { title: `${title} ${subtitle || ""}` });
+    check = { figures: r.figures, conflicts: r.conflicts.slice(0, 20) };
+  } catch (err) {
+    console.warn(`[private-reports] مقایسه با داده‌ی پلتفرم انجام نشد: ${String(err?.message || err).slice(0, 120)}`);
+  }
   const id = newId();
   const dir = path.join(getPrivateDir(), id);
   fs.mkdirSync(dir, { recursive: true });
@@ -89,6 +98,7 @@ export function savePrivateReport({ title, subtitle, files, uploadedBy }) {
     uploaded_at: new Date().toISOString(),
     uploaded_by: uploadedBy || null,
     files: sizes,
+    check,
   };
   writeAtomic(indexFile(), JSON.stringify({ reports: [...listPrivateReports(), rec] }, null, 1));
   return rec;

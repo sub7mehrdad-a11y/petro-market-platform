@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { commercialSession, isBrainAdmin } from "@/lib/brain2/access";
 import { loadIndex } from "@/lib/brain2/memory";
+import { openAlerts } from "@/lib/brain2/knowledge/alerts";
 import { queueView, resolveItem } from "@/lib/brain2/knowledge/queue";
 import { brainStorageProblem } from "@/lib/brain2/store";
 
@@ -16,6 +17,7 @@ export async function GET(request) {
   if (!guard(request)) return NextResponse.json({ error: "فقط مدیر." }, { status: 403 });
   const problem = brainStorageProblem();
   if (problem) return NextResponse.json({ error: problem }, { status: 500 });
+  if (new URL(request.url).searchParams.get("alerts")) return NextResponse.json({ alerts: openAlerts() });
   return NextResponse.json(queueView());
 }
 

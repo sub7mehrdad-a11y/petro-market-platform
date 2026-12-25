@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { estimateConsumption } from "./consumptionModel";
 
 // آزمون بازپخش کشورها — بخش دامنه‌ی جوش‌شیرین: هدف‌های قابل‌پیش‌بینی، استخراج «مقدار واقعی» از پروفایل کشورِ پژوهش‌شده،
 // شاخص‌های عمومی کشور و خط مبنای «میانه‌ی کشورهای دیگر». موتور اجرا و سنجش در هسته است (learning/countryBacktest.js).
@@ -94,6 +95,16 @@ export function loadCountryTable() {
     });
   }
   return rows;
+}
+
+/** کشورهای دارای رقم IndexBox؛ واردات÷جمعیت آن‌ها جای مصرف سرانه نمی‌نشیند (تولید داخلی دارند). */
+export const indexboxCountries = () => new Set((readJson("per_capita_consumption.json", {}).countries || []).map((c) => c.country_fa));
+
+/** سرنخ محاسبه‌شده برای دستور پیش‌بین: مصرف برآوردی از GDP سرانه، برازش‌شده فقط روی «کشورهای دیگر». "" اگر محاسبه‌شدنی نیست. */
+export function modelHint(row, others) {
+  const e = estimateConsumption(row, others, indexboxCountries());
+  if (!e) return "";
+  return `برآورد مدل GDP (برازش روی کشورهای دیگرِ پژوهش‌شده): مصرف سرانه حدود ${e.kg} کیلوگرم؛ مصرف کل حدود ${e.tons} تن (بازه‌ی ۸۰٪: ${e.lo} تا ${e.hi}). این فقط نقطه‌ی شروع است: خطای میانه‌اش حدود یک‌چهارم است و گاهی تا سه برابر اشتباه می‌کند؛ با کشورهای مشابه، تولید داخلی و صادرات مجدد تعدیل کن. برای کشور صنعتی پردرآمد خارج از خلیج فارس معتبر نیست.`;
 }
 
 /** خط مبنا (میانه‌ی کشورهای دیگرِ دارای مقدار) برای هر هدف؛ null اگر محاسبه‌شدنی نیست. others بدون کشور هدف است. */

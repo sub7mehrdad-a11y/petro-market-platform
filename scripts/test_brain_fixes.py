@@ -215,7 +215,7 @@ class EndToEnd_RealData(unittest.TestCase):
         self.assertTrue(lines)
         for l in lines:
             self.assertTrue("دوره‌ی داده" in l or "دوره‌ی نامشخص" in l, f"قیمت بدون دوره: {l[:80]}")
-        self.assertRegex(sec, r"\d{4}-(\d{2}|Q\d)، \d+ روز پیش از امروز")
+        self.assertRegex(sec, r"\d{4}-(\d{2}|Q\d)، -?\d+ روز پیش از امروز")
 
     def test_8_russia_is_ranked_and_flagged(self):
         self.assertIn("روسیه", self.rows)

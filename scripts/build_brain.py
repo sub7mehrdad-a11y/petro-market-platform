@@ -31,6 +31,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brain_core as core  # noqa: E402
+import consumption_model  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -109,7 +110,9 @@ transit_days = first_list(load("transit_log.json", []))
 turkey_watch = first_list(load("turkey_watch_log.json", []))
 china_watch = first_list(load("china_watch_log.json", []))
 iran_exports = load("iran_exports.json", {})
-per_capita = load("per_capita_consumption.json", {})
+per_capita = {c["country_fa"]: c for c in (load("per_capita_consumption.json", {}) or {}).get("countries", []) if c.get("country_fa")}
+population = load("country_population.json", {}) or {}
+knowledge = load("brain/reference_knowledge.json", {}) or {}
 exh_reports = load("exhibition_reports.json", [])
 # تحلیل جامع بازار صادرات (فقط بخش‌های غیرمحرمانه؛ scripts/ingest_market_analysis.py). نبودنش رفتار قبلی را نگه می‌دارد.
 _ma = load("market_analysis.json", {}) or {}
@@ -121,7 +124,7 @@ TODAY = datetime.date.fromisoformat(os.environ["BRAIN_TODAY"]) if os.environ.get
 
 # نسخه‌ی روش ساخت خلاصه‌ی جامع. هر وقت منطق امتیاز/برچسب عوض شد بالا ببر: توصیه‌ی هفته‌ای که با نسخه‌ی قدیمی ساخته شده
 # (brain_briefing.py) بدون انتظار برای ۶ روز، با اولین اجرای بعدی دوباره ساخته می‌شود.
-DIGEST_VERSION = "s2-2026-12-13"
+DIGEST_VERSION = "s3-2026-12-25"
 
 
 # ---------------------------------------------------------------- پرونده‌ی بازار (اصلاح ۸)
@@ -578,10 +581,15 @@ def country_section(r, prof, recent):
 
 
 def pc_by_country(c):
-    v = per_capita.get(c) if isinstance(per_capita, dict) else None
-    if isinstance(v, dict):
-        return f"{v.get('kg_per_capita', v.get('value', ''))} کیلوگرم" if (v.get("kg_per_capita") or v.get("value")) else None
-    return None
+    """مصرف سرانه: اول رقم گزارش خود کشور، بعد IndexBox، بعد برآورد مدل GDP (با برچسب)."""
+    kg = consumption_model.per_capita_kg(all_profiles.get(c) or {}, (population.get(c) or {}).get("population"))
+    if kg:
+        return f"{kg:g} کیلوگرم (گزارش کشور)"
+    v = per_capita.get(c) or {}
+    if v.get("kg_per_capita"):
+        return f"{v['kg_per_capita']:g} کیلوگرم (IndexBox{'، برآوردی' if v.get('is_estimated') else ''})"
+    e = ((gdp_model or {}).get("estimates") or {}).get(c)
+    return f"حدود {e['kg']:g} کیلوگرم (برآورد GDP)" if e else None
 
 
 def transit_section():
@@ -661,6 +669,42 @@ def market_analysis_section():
     return L
 
 
+def knowledge_section():
+    """بخش ۱۱: یافته‌های اصلی گزارش‌های جامع (data/brain/reference_knowledge.json)."""
+    if not knowledge.get("topics"):
+        return []
+    L = ["", "## ۱۱. دانش مرجع از گزارش‌های جامع"]
+    for t in knowledge["topics"]:
+        L.append(f"### {t['title']}")
+        L += [f"- {f}" for f in t.get("facts", [])]
+    if knowledge.get("known_conflicts"):
+        L.append("### ناهمخوانی‌های شناخته‌شده بین گزارش‌ها")
+        L += [f"- {f}" for f in knowledge["known_conflicts"]]
+    return L
+
+
+def gdp_section(radar):
+    """بخش ۱۲: برآورد مصرف از GDP سرانه؛ برای کشورهای بدون گزارش."""
+    if not gdp_model:
+        return []
+    e = gdp_model["error"]
+    L = ["", "## ۱۲. برآورد مصرف کشورها از GDP سرانه (برآورد، نه آمار)"]
+    L.append(
+        f"- مدل: مصرف سرانه (کیلوگرم) = {math.exp(gdp_model['a']):.5f} × (GDP سرانه‌ی دلاری)^{gdp_model['b']:.2f}؛ روی {e['n']} کشور پژوهش‌شده. "
+        f"خطای میانه با کنارگذاشتن خود کشور {e['model_median_pct']}٪ (حدس ساده‌ی میانه: {e['baseline_median_pct']}٪)؛ {e['within_2x']} از {e['n']} کشور در محدوده‌ی نصف تا دو برابر."
+    )
+    L.append("- کاربرد: فقط حدس اولیه برای کشوری که گزارش ندارد؛ همیشه با بازه و عنوان «برآورد» گفته شود. رقم گزارش کشور بر آن مقدم است. برای کشورهای صنعتی پردرآمد (به‌جز خلیج فارس) و چین معتبر نیست و برآوردی داده نمی‌شود.")
+    off = sorted((p for p in gdp_model["points"] if not 0.4 < p["loo_kg"] / p["kg"] < 2.5), key=lambda p: p["country"])
+    if off:
+        L.append("- استثناهای شناخته‌شده: " + "، ".join(f"{p['country']} (گزارش {p['kg']:.2f}، مدل {p['loo_kg']:.2f} کیلوگرم)" for p in off))
+    for r in radar:
+        v = gdp_model["estimates"].get(r["country"])
+        if v:
+            over = "؛ واردات از سقف برآورد بیشتر است: مصرف صنعتی خاص یا صادرات مجدد را بررسی کن" if r["import_tons"] > v["hi"] else ""
+            L.append(f"  - {r['country']}: مصرف برآوردی {fmt(v['tons'])} تن (بازه‌ی ۸۰٪: {fmt(v['lo'])} تا {fmt(v['hi'])})؛ واردات ثبت‌شده {fmt(r['import_tons'])} تن{over}")
+    return L
+
+
 def build_digest(scored, radar):
     recent = recent_news()
     L = []
@@ -712,6 +756,8 @@ def build_digest(scored, radar):
     top = collections.Counter(c.get("country") for c in companies).most_common(12)
     L.append("- بیشترین شرکت به تفکیک کشور: " + "، ".join(f"{k} {v}" for k, v in top))
     L += market_analysis_section()
+    L += knowledge_section()
+    L += gdp_section(radar)
     return "\n".join(L) + "\n"
 
 
@@ -720,6 +766,8 @@ def main():
     global scored
     scored = build_scores()
     radar = build_radar(scored)
+    for r in radar:
+        r["est_consumption"] = ((gdp_model or {}).get("estimates") or {}).get(r["country"])
     digest = build_digest(scored, radar)
 
     os.makedirs(OUT, exist_ok=True)
@@ -730,6 +778,10 @@ def main():
     with open(os.path.join(OUT, "radar.json"), "w", encoding="utf-8") as f:
         json.dump({"generated_at": stamp, "candidates": radar}, f, ensure_ascii=False, indent=2)
         f.write("\n")
+    if gdp_model:
+        with open(os.path.join(OUT, "consumption_model.json"), "w", encoding="utf-8") as f:
+            json.dump({**gdp_model, "generated_at": stamp}, f, ensure_ascii=False, indent=1)
+            f.write("\n")
     with open(os.path.join(OUT, "digest.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(digest)
 
@@ -739,6 +791,7 @@ def main():
 
 
 scored = []
+gdp_model = consumption_model.build(profiles, population, per_capita)
 
 if __name__ == "__main__":
     main()

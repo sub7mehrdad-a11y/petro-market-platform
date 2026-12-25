@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T10:50:09+00:00",
+  "generated_at": "2026-12-25T21:06:12+00:00",
   "candidates": [
     {
       "country": "مکزیک",
@@ -10,7 +10,13 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 21.0,
       "avg_tariff_pct": 0.93,
-      "companies_in_bank": 5
+      "companies_in_bank": 5,
+      "est_consumption": {
+        "kg": 0.51,
+        "tons": 66690,
+        "lo": 31802,
+        "hi": 139849
+      }
     },
     {
       "country": "آلمان",
@@ -21,7 +27,8 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 6.0,
       "avg_tariff_pct": 0.18,
-      "companies_in_bank": 31
+      "companies_in_bank": 31,
+      "est_consumption": null
     },
     {
       "country": "نامیبیا",
@@ -32,7 +39,13 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 119.0,
       "avg_tariff_pct": 0.28,
-      "companies_in_bank": 0
+      "companies_in_bank": 0,
+      "est_consumption": {
+        "kg": 0.32,
+        "tons": 997,
+        "lo": 475,
+        "hi": 2090
+      }
     },
     {
       "country": "ایتالیا",
@@ -43,7 +56,8 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 5.0,
       "avg_tariff_pct": 0.2,
-      "companies_in_bank": 88
+      "companies_in_bank": 88,
+      "est_consumption": null
     },
     {
       "country": "لهستان",
@@ -54,7 +68,8 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 8.0,
       "avg_tariff_pct": 0.23,
-      "companies_in_bank": 59
+      "companies_in_bank": 59,
+      "est_consumption": null
     },
     {
       "country": "هلند",
@@ -65,7 +80,8 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 7.0,
       "avg_tariff_pct": 0.19,
-      "companies_in_bank": 35
+      "companies_in_bank": 35,
+      "est_consumption": null
     },
     {
       "country": "بریتانیا",
@@ -76,7 +92,8 @@
       "unit_value_suspect": true,
       "growth_5y_pct": 53.0,
       "avg_tariff_pct": 0.19,
-      "companies_in_bank": 29
+      "companies_in_bank": 29,
+      "est_consumption": null
     },
     {
       "country": "مصر",
@@ -87,7 +104,13 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 4.0,
       "avg_tariff_pct": 0.4,
-      "companies_in_bank": 41
+      "companies_in_bank": 41,
+      "est_consumption": {
+        "kg": 0.26,
+        "tons": 31326,
+        "lo": 14938,
+        "hi": 65690
+      }
     },
     {
       "country": "چین",
@@ -98,7 +121,8 @@
       "unit_value_suspect": false,
       "growth_5y_pct": -7.0,
       "avg_tariff_pct": 0.4,
-      "companies_in_bank": 132
+      "companies_in_bank": 132,
+      "est_consumption": null
     },
     {
       "country": "آفریقای جنوبی",
@@ -109,7 +133,13 @@
       "unit_value_suspect": false,
       "growth_5y_pct": -2.0,
       "avg_tariff_pct": 0.16,
-      "companies_in_bank": 14
+      "companies_in_bank": 14,
+      "est_consumption": {
+        "kg": 0.37,
+        "tons": 23760,
+        "lo": 11330,
+        "hi": 49824
+      }
     },
     {
       "country": "بلژیک",
@@ -120,7 +150,8 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 2.0,
       "avg_tariff_pct": 0.26,
-      "companies_in_bank": 18
+      "companies_in_bank": 18,
+      "est_consumption": null
     },
     {
       "country": "ژاپن",
@@ -131,7 +162,8 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 1.0,
       "avg_tariff_pct": 0.3,
-      "companies_in_bank": 4
+      "companies_in_bank": 4,
+      "est_consumption": null
     },
     {
       "country": "مراکش",
@@ -142,7 +174,13 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 4.0,
       "avg_tariff_pct": 0.21,
-      "companies_in_bank": 6
+      "companies_in_bank": 6,
+      "est_consumption": {
+        "kg": 0.32,
+        "tons": 12158,
+        "lo": 5798,
+        "hi": 25495
+      }
     },
     {
       "country": "تایوان",
@@ -153,7 +191,8 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 12.0,
       "avg_tariff_pct": 0.22,
-      "companies_in_bank": 8
+      "companies_in_bank": 8,
+      "est_consumption": null
     },
     {
       "country": "فیلیپین",
@@ -164,7 +203,13 @@
       "unit_value_suspect": false,
       "growth_5y_pct": 10.0,
       "avg_tariff_pct": 0.29,
-      "companies_in_bank": 8
+      "companies_in_bank": 8,
+      "est_consumption": {
+        "kg": 0.3,
+        "tons": 35184,
+        "lo": 16778,
+        "hi": 73781
+      }
     }
   ]
 }
