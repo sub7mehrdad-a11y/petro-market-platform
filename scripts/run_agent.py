@@ -31,6 +31,8 @@ TIMEOUT_EXIT_CODE = 124
 # خطاهای گذرای API (مثلاً ۵۰۳ «high demand» جمینای که ۱۷ اکتبر ۲۰۲۶ ربات چین رو یک روز بی‌داده گذاشت) → تلاش مجدد با فاصله.
 TRANSIENT_RETRIES = int(os.environ.get("AGENT_TRANSIENT_RETRIES", "2"))
 TRANSIENT_DELAY_SEC = int(os.environ.get("AGENT_TRANSIENT_DELAY_SEC", "60"))
+# اجرای دوم روز فقط ربات‌های ناموفق را تکرار می‌کند (daily_market_agents.yml).
+SKIP_IF_OK_TODAY = os.environ.get("AGENT_SKIP_IF_OK_TODAY") == "1"
 TRANSIENT_PATTERN = re.compile(r"(503|429|500|502|504)|UNAVAILABLE|high demand|RESOURCE_EXHAUSTED|rate.?limit|ConnectError|SSL|timed out", re.I)
 
 
@@ -50,10 +52,19 @@ def redact(text):
     return text
 
 
+def ok_today(name):
+    s = load_status().get(name) or {}
+    return bool(s.get("ok")) and str(s.get("started_at", ""))[:10] == datetime.now(timezone.utc).date().isoformat()
+
+
 def main():
     if len(sys.argv) < 3:
         raise SystemExit("usage: run_agent.py <name> <script> [args...]")
     name, script, args = sys.argv[1], sys.argv[2], sys.argv[3:]
+
+    if SKIP_IF_OK_TODAY and ok_today(name):
+        print(f"[SKIP] ربات «{name}» امروز یک بار موفق اجرا شده است.")
+        return
 
     env = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
     started = datetime.now(timezone.utc)
@@ -110,6 +121,9 @@ def main():
     with open(STATUS_FILE, "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=2)
 
+    if returncode != 0:
+        # استپ‌ها continue-on-error هستند؛ این خط خرابی را در صفحه‌ی اجرای Actions نشان می‌دهد.
+        print(f"::warning title=ربات {name}::ناموفق (کد {returncode})")
     sys.exit(returncode)
 
 

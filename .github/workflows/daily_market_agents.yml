@@ -15,11 +15,19 @@ name: Daily Market Agents
 on:
   schedule:
     - cron: "30 5 * * *"   # هر روز، 05:30 UTC
-  workflow_dispatch: {}     # اجرای دستی برای تست
+    - cron: "30 15 * * *"  # تلاش دوم: فقط ربات‌هایی که امروز موفق نشده‌اند
+  workflow_dispatch: {}     # اجرای دستی برای تست (همه‌ی ربات‌ها)
+
+# گیت‌هاب اجرای زمان‌بندی‌شده را گاهی ساعت‌ها دیر شروع می‌کند؛ دو اجرا نباید هم‌زمان شوند.
+concurrency:
+  group: daily-market-agents
+  cancel-in-progress: false
 
 jobs:
   run-agents:
     runs-on: ubuntu-latest
+    env:
+      AGENT_SKIP_IF_OK_TODAY: ${{ github.event_name == 'schedule' && '1' || '' }}
     # سقف کل job: قبلاً یک ربات گیرکرده تا ۶ ساعت می‌موند و کل job cancel می‌شد.
     timeout-minutes: 120
     permissions:
@@ -27,6 +35,8 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          ref: main   # اجرای صف‌شده باید داده‌ی کامیت‌شده‌ی اجرای قبلی را ببیند
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -44,6 +54,8 @@ jobs:
         timeout-minutes: 40
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AGENT_TRANSIENT_RETRIES: "0"   # تلاش مجدد و مدل جایگزین داخل gemini_utils.py است
+          AGENT_TIMEOUT_RETRIES: "0"
         run: python scripts/run_agent.py price scripts/price_intelligence_bot.py
 
       - name: Run news analysis bot
@@ -51,6 +63,8 @@ jobs:
         timeout-minutes: 40
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AGENT_TRANSIENT_RETRIES: "0"   # تلاش مجدد و مدل جایگزین داخل gemini_utils.py است
+          AGENT_TIMEOUT_RETRIES: "0"
         run: python scripts/run_agent.py news scripts/news_analysis_bot.py
 
       - name: Run Turkey competitor watch bot
@@ -58,6 +72,8 @@ jobs:
         timeout-minutes: 40
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AGENT_TRANSIENT_RETRIES: "0"   # تلاش مجدد و مدل جایگزین داخل gemini_utils.py است
+          AGENT_TIMEOUT_RETRIES: "0"
         run: python scripts/run_agent.py turkey scripts/turkey_watch_bot.py
 
       - name: Run China competitor watch bot
@@ -65,6 +81,8 @@ jobs:
         timeout-minutes: 40
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AGENT_TRANSIENT_RETRIES: "0"   # تلاش مجدد و مدل جایگزین داخل gemini_utils.py است
+          AGENT_TIMEOUT_RETRIES: "0"
         run: python scripts/run_agent.py china scripts/china_watch_bot.py
 
       - name: Run transit/freight rate watch bot
@@ -79,7 +97,9 @@ jobs:
       - name: Build platform brain digest and country scores
         if: always()
         continue-on-error: true
-        run: python scripts/build_brain.py
+        # اگر هیچ رباتی اجرا نشده (همه امروز موفق بوده‌اند) چیزی نساز؛ کامیت بی‌دلیل = بیلد بی‌دلیل سایت
+        run: |
+          if git diff --quiet -- data; then echo "داده‌ی تازه‌ای نیست."; else python scripts/build_brain.py; fi
 
       # «توصیه‌ی هفته»: فقط با کلید اختصاصی GEMINI_API_KEY_BRAIN (سهمیه‌ی جدا از ربات‌های بالا) و حداکثر هفته‌ای
       # یک‌بار (اسکریپت خودش اگر کمتر از ۶ روز گذشته باشد رد می‌شود). بدون کلید، بی‌سروصدا رد می‌شود.

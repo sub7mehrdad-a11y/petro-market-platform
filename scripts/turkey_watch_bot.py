@@ -31,12 +31,12 @@ from datetime import datetime, timezone
 
 from google import genai
 
+from gemini_utils import generate
 from fetch_utils import fetch_sources, build_sources_block
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-GEMINI_MODEL = "gemini-3.6-flash"
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
 OUTPUT_FILE = os.path.join(DATA_DIR, "turkey_watch_log.json")
@@ -143,15 +143,9 @@ def main():
     )
 
     client = genai.Client(api_key=api_key)
-    interaction = client.interactions.create(
-        model=GEMINI_MODEL,
-        system_instruction=SYSTEM_PROMPT,
-        input=block,
-    )
-
     try:
-        parsed = extract_json_object(interaction.output_text)
-    except (ValueError, json.JSONDecodeError) as e:
+        parsed, _ = generate(client, SYSTEM_PROMPT, block, parse=extract_json_object)
+    except RuntimeError as e:
         print(f"[ERROR] {e}")
         raise SystemExit(1)
 

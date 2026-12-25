@@ -42,6 +42,7 @@ from datetime import datetime, timezone, date
 
 from google import genai
 
+from gemini_utils import generate
 from fetch_utils import (
     fetch_sources, build_sources_block, fetch_rss_sources, build_rss_block,
 )
@@ -50,8 +51,6 @@ from fetch_utils import (
 # اکشنز این مشکل رو نداره ولی این خط بی‌ضرره و روی هر پلتفرمی امنه.
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
-
-GEMINI_MODEL = "gemini-3.6-flash"
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
 OUTPUT_FILE = os.path.join(DATA_DIR, "news_analysis_log.json")
@@ -105,7 +104,6 @@ SEED_NEWS_SOURCES = [
     "https://www.rzd-partner.ru/",  # РЖД-Партнер - تعرفه‌های ریلی روسیه، بخش اختصاصی صنعت شیمی (تأیید ۲۰۲۶-۰۹-۰۷)
     "https://trans.ru/",  # Trans.ru - بورس‌بار جاده‌ای، بخشنامه‌های حمل‌ونقل، عوارض جاده‌ای/ترانزیت (تأیید ۲۰۲۶-۰۹-۰۷)
     "https://flagma.ru/",  # Flagma - آگهی‌های خرید/فروش عمده؛ رقبای ایرانی هم این‌جا فعالند (تأیید ۲۰۲۶-۰۹-۰۷ با urllib خام؛ در مرورگر واقعی محافظت ضدربات داره ولی fetch ساده رد می‌شه)
-    "http://board.himtrade.ru/",  # HimTrade - تابلوی اعلانات B2B شیمیایی از ۲۰۰۳ (تأیید ۲۰۲۶-۰۹-۰۷؛ صفحه Windows-1251 است، فقط بعد از رفع تشخیص انکودینگ در fetch_utils.py قابل‌خوندن شد)
     # --- منابع اخبار چین (اضافه‌شده ۲۰۲۶-۰۹-۱۳) ---
     # همه با fetch_page_text واقعی همین فایل تست شدند. قبل از این‌ها، sunsirs.com
     # و 100ppi.com (دو شاخص قیمت داخلی معروف چین) و echemi.com/informations/
@@ -424,35 +422,25 @@ def is_duplicate(item: dict, recent_entries: list[dict]) -> bool:
 # ------------------------------------------------------------------- اجرا
 
 
-def run_daily_analysis(client: genai.Client, sources_block: str, recent_block: str) -> str:
+def run_daily_analysis(client: genai.Client, sources_block: str, recent_block: str) -> list[dict]:
     query_text = (
         f"تیتر خبرهای چند روز اخیر (قبلاً پوشش داده شده — تکرارشون نکن):\n{recent_block}\n\n"
         f"بر اساس متن‌های زیر آیتم‌های خبری امروز رو بنویس:\n\n{sources_block}"
     )
 
-    interaction = client.interactions.create(
-        model=GEMINI_MODEL,
-        system_instruction=SYSTEM_PROMPT,
-        input=query_text,
-    )
-
-    return interaction.output_text
+    items, _ = generate(client, SYSTEM_PROMPT, query_text, parse=parse_output)
+    return items
 
 
 def parse_output(raw_text: str) -> list[dict]:
+    """خروجی نامعتبر خطا می‌دهد (تا مدل بعدی امتحان شود)؛ «items» خالی یعنی خبر تازه‌ای نبود."""
     fence_match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", raw_text, re.DOTALL)
     raw = fence_match.group(1) if fence_match else raw_text
 
     obj_match = re.search(r"\{.*\}", raw, re.DOTALL)
     if not obj_match:
-        print("[WARN] خروجی مدل JSON نبود؛ چیزی ثبت نشد.")
-        return []
-
-    try:
-        parsed = json.loads(obj_match.group(0))
-    except json.JSONDecodeError:
-        print("[WARN] JSON خروجی مدل قابل تجزیه نبود؛ چیزی ثبت نشد.")
-        return []
+        raise ValueError("خروجی مدل JSON نبود")
+    parsed = json.loads(obj_match.group(0))
 
     items = parsed.get("items")
     if isinstance(items, list):
@@ -461,7 +449,7 @@ def parse_output(raw_text: str) -> list[dict]:
     # عقب‌گرد سازگاری: اگه مدل به فرمت قدیمی (تک‌آیتم) جواب داد، دورش نریز.
     if parsed.get("analysis_fa"):
         return [parsed]
-    return []
+    raise ValueError("خروجی مدل «items» نداشت")
 
 
 def main():
@@ -490,8 +478,11 @@ def main():
     recent_block = build_recent_block(recent)
 
     client = genai.Client(api_key=api_key)
-    raw_text = run_daily_analysis(client, sources_block, recent_block)
-    items = parse_output(raw_text)
+    try:
+        items = run_daily_analysis(client, sources_block, recent_block)
+    except RuntimeError as e:
+        print(f"[ERROR] {e}")
+        raise SystemExit(1)
     print(f"[INFO] مدل {len(items)} آیتم برگرداند.")
 
     now = datetime.now(timezone.utc)

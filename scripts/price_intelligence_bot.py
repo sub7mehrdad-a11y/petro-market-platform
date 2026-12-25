@@ -31,11 +31,11 @@ import os
 import re
 import sys
 import json
-import threading
 from datetime import datetime, timezone
 
 from google import genai
 
+from gemini_utils import generate
 from fetch_utils import fetch_sources, build_sources_block
 
 # کنسول ویندوز پیش‌فرضش cp1252 هست که فارسی رو نمی‌تونه چاپ کنه؛ لینوکس/گیت‌هاب
@@ -43,7 +43,6 @@ from fetch_utils import fetch_sources, build_sources_block
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-GEMINI_MODEL = "gemini-3.6-flash"
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
 HISTORY_FILE = os.path.join(DATA_DIR, "price_history.json")
@@ -65,7 +64,6 @@ SEED_SOURCES = [
     # لیست عمومی‌ان نه لینک مستقیم دسته‌ی «سودا»، پس ممکنه بیشتر روزها هیچ آگهی
     # مرتبطی توش نباشه — مدل باید طبق قانون ۴ (value: null وقتی چیزی پیدا نشد)
     # رفتار کنه، نه حدس بزنه.
-    "http://board.himtrade.ru/",  # HimTrade - تابلوی اعلانات B2B شیمیایی روسیه از ۲۰۰۳ (Windows-1251، تأیید ۲۰۲۶-۰۹-۰۷)
     "https://flagma.ru/",  # Flagma - آگهی‌های خرید/فروش عمده روسیه؛ رقبای ایرانی هم این‌جا فعالند (تأیید ۲۰۲۶-۰۹-۰۷)
     "https://www.soda.ru/ru/",  # БСК - بزرگ‌ترین تولیدکننده‌ی داخلی جوش شیرین روسیه، برای قیمت/ظرفیت رسمی (تأیید ۲۰۲۶-۰۹-۰۷)
 ]
@@ -114,39 +112,6 @@ def build_user_prompt(sources_block: str) -> str:
 
 طبق قوانین بالا، فقط یک JSON array خروجی بده.
 """
-
-
-def call_agent(client: genai.Client, sources_block: str) -> str:
-    interaction = client.interactions.create(
-        model=GEMINI_MODEL,
-        system_instruction=SYSTEM_PROMPT,
-        input=build_user_prompt(sources_block),
-    )
-    return interaction.output_text
-
-
-CALL_DEADLINE_SEC = 240
-
-
-def call_with_deadline(fn, seconds):
-    """fn رو توی یک thread (daemon) اجرا می‌کنه و بعد از seconds ثانیه TimeoutError می‌ده.
-    thread گیرکرده کشته نمی‌شه ولی daemon است و جلوی خروج پروسه رو نمی‌گیره."""
-    box = {}
-
-    def runner():
-        try:
-            box["value"] = fn()
-        except BaseException as e:  # noqa: BLE001
-            box["error"] = e
-
-    t = threading.Thread(target=runner, daemon=True)
-    t.start()
-    t.join(seconds)
-    if t.is_alive():
-        raise TimeoutError(f"فراخوانی مدل بعد از {seconds} ثانیه پاسخ نداد")
-    if "error" in box:
-        raise box["error"]
-    return box["value"]
 
 
 def extract_json_array(text: str):
@@ -267,24 +232,11 @@ def main():
     fetched = fetch_sources(SEED_SOURCES)
     sources_block = build_sources_block(fetched)
 
-    # سقف زمان + حداکثر ۳ بار تلاش: خروجی مدل گاهی JSON معتبر نیست یا فراخوانی
-    # بی‌پایان گیر می‌کنه (تست محلی ۲۰۲۶-۱۰-۰۴: بیش از ۱۰ دقیقه بی‌پاسخ، و
-    # http_options.timeout روی client.interactions اثری نداشت)؛ بدون تلاش مجدد یک
-    # خروجی بد یعنی از دست رفتن کل روز (بات توی Actions continue-on-error است و
-    # خرابی بی‌صدا می‌مونه).
     client = genai.Client(api_key=api_key)
-    records = None
-    last_error = None
-    for attempt in range(1, 4):
-        try:
-            raw_text = call_with_deadline(lambda: call_agent(client, sources_block), CALL_DEADLINE_SEC)
-            records = extract_json_array(raw_text)
-            break
-        except Exception as e:  # noqa: BLE001 — هر خطای API/پارس باید تلاش مجدد بخوره
-            last_error = e
-            print(f"[WARN] تلاش {attempt}/3 ناموفق: {type(e).__name__}: {str(e)[:400]}")
-    if records is None:
-        print(f"[ERROR] هر ۳ تلاش شکست خورد: {last_error}")
+    try:
+        records, _ = generate(client, SYSTEM_PROMPT, build_user_prompt(sources_block), parse=extract_json_array)
+    except RuntimeError as e:
+        print(f"[ERROR] {e}")
         raise SystemExit(1)
 
     records = dedupe_records(records)

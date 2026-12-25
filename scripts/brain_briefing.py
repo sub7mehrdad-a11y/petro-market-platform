@@ -27,7 +27,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRAIN = os.path.join(BASE, "data", "brain")
-MODEL = os.environ.get("GEMINI_BRAIN_MODEL", "gemini-3.6-flash")
+BRAIN_MODEL = os.environ.get("GEMINI_BRAIN_MODEL")  # خالی = فهرست پیش‌فرض gemini_utils.MODELS
 MIN_AGE_DAYS = 6
 
 SYSTEM = """
@@ -143,20 +143,25 @@ def main():
     radar = {c["country"] for c in json.load(open(os.path.join(BRAIN, "radar.json"), encoding="utf-8"))["candidates"]}
 
     from google import genai
+    from gemini_utils import generate
 
     client = genai.Client(api_key=key)
     digest_numbers = numbers_in(digest)
     base_input = f"===== خلاصه‌ی جامع پلتفرم =====\n{digest}\n\nتوصیه‌ی هفته را به شکل JSON بده."
     feedback = ""
     result, last_err, best = None, None, None
+    used_model = None
     for attempt in range(1, 4):
         try:
-            inter = client.interactions.create(model=MODEL, system_instruction=SYSTEM, input=base_input + feedback)
-            result = find_json(inter.output_text)
+            # سقف هر تلاش ۵ دقیقه؛ سه تلاش باید در مهلت ۲۰ دقیقه‌ای استپ جا شود
+            result, used_model = generate(
+                client, SYSTEM, base_input + feedback, parse=find_json,
+                models=[BRAIN_MODEL] if BRAIN_MODEL else None, rounds=1, deadline=120, budget=300,
+            )
             if result and result.get("priorities"):
                 bad = ungrounded(result, digest_numbers)
                 if best is None or len(bad) < len(best[1]):
-                    best = (result, bad)
+                    best = (result, bad, used_model)
                 if not bad:
                     break
                 last_err = f"{len(bad)} عدد خارج از خلاصه‌ی جامع: {', '.join(bad[:12])}"
@@ -173,7 +178,7 @@ def main():
 
     if best is None:
         raise SystemExit(f"[FAIL] توصیه ساخته نشد: {last_err}")
-    result, bad = best
+    result, bad, used_model = best
     if bad:
         # بهترین تلاش ذخیره می‌شود ولی اعداد مشکوک برای بازبینی علامت می‌خورند
         result["_ungrounded_numbers"] = bad
@@ -187,7 +192,7 @@ def main():
         raise SystemExit("[FAIL] هیچ کشور معتبری در priorities نبود؛ ذخیره نشد.")
 
     result["generated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-    result["model"] = MODEL
+    result["model"] = used_model
     result["based_on_scores_at"] = scores.get("generated_at")
     result["digest_version"] = cur_version
     with open(out_path, "w", encoding="utf-8") as f:
