@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T08:00:05+00:00",
+ "generated_at": "2026-12-26T11:54:32+00:00",
  "weights": {
   "size": 0.4,
   "proximity": 0.25,
@@ -1858,7 +1858,7 @@
    "data_gaps": [
     "تعرفه"
    ],
-   "score": 39.4,
+   "score": 39.3,
    "rank": 51,
    "rank_lo": 41,
    "rank_hi": 80
