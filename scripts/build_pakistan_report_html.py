@@ -1,25 +1,23 @@
 """گزارش تحلیلی بازار پاکستان: HTML خود کاربر → HTML با قالب مشترک گزارش‌های پلتفرم (CSS گزارش امارات).
 
-متن، جدول‌ها و پنج نمودار SVG عیناً از فایل کاربر می‌آید. تفاوت‌ها: ارقام فارسی می‌شوند، رنگ نمودارها به پالت قالب می‌رود، تصویر نقشه (که
-فقط در نسخه‌ی Word کاربر بود) در بخش ۸ می‌نشیند، و دو اصلاح متنی FIXES (ترتیب تأمین‌کنندگان؛ ارجاع به نقشه‌ی تعاملی که فایلش موجود نیست).
+متن، جدول‌ها و پنج نمودار SVG عیناً از فایل کاربر می‌آید. تفاوت‌ها: ارقام فارسی می‌شوند، رنگ نمودارها به پالت قالب می‌رود، نقشه‌ی تعاملی
+(scripts/build_pakistan_map.py؛ اول آن را اجرا کنید) در بخش ۸ می‌نشیند، و دو اصلاح متنی FIXES (ترتیب تأمین‌کنندگان؛ جمله‌ی ارجاع به نقشه).
 همان دو اصلاح در نسخه‌ی Word دانلودی هم اعمال می‌شود.
 
 اجرا:  python scripts/build_pakistan_report_html.py <in.html> <in.docx> <out.html> <out.docx>
 """
 from __future__ import annotations
 
-import base64
-import io
+import html
 import re
 import sys
-import zipfile
 from pathlib import Path
 
 import docx
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "reports" / "امارات" / "گزارش_تحلیلی_بازار_جوش_شیرین_امارات.html"
+MAP_HTML = ROOT / "web" / "public" / "country-maps" / "pakistan.html"
 FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 FIXES = [
     ("تایلند (13.7٪) و چین (15.4٪) هستند", "چین (15.4٪) و تایلند (13.7٪) هستند"),
@@ -27,7 +25,7 @@ FIXES = [
 ]
 KEEP = ["PSS 10-1979"]  # شماره‌ی استاندارد؛ ارقامش لاتین می‌ماند
 COLORS = {"#1f6f8b": "#2A5860", "#e07a2f": "#C9762E", "#4a9d6b": "#2F7D5A", "#5c6b7d": "#4B5A61", "#e3e9f0": "#EDE7DA"}
-MAP_CAPTION = "نقشه‌ی مبدأهای ایرانی، مرزها، بنادر، کارخانه‌ها و مراکز مصرف پاکستان (داده‌ی نقشه: OpenStreetMap)"
+MAP_CAPTION = "نقشه‌ی تعاملی مبدأهای ایرانی، مرزها، بنادر، کارخانه‌ها و مراکز مصرف پاکستان (داده‌ی نقشه: OpenStreetMap)"
 CSS_EXTRA = """  .kpi-row.five{ grid-template-columns: repeat(5, 1fr); }
   @media (max-width:900px){ .kpi-row.five{ grid-template-columns: repeat(2, 1fr); } }
   tbody td:first-child{ white-space:normal; min-width:110px; }
@@ -74,14 +72,10 @@ def main(src_html: str, src_docx: str, out_html: str, out_docx: str) -> None:
     main_part = main_part.replace('<p class="cap">', '<p class="src">')
     main_part = re.sub(r"<ul>", '<ul class="pts">', main_part)
 
-    # نقشه: تصویر داخل Word (بزرگ‌ترین تصویر سند)
-    with zipfile.ZipFile(src_docx) as z:
-        media = max((i for i in z.infolist() if i.filename.startswith("word/media/")), key=lambda i: i.file_size)
-        im = Image.open(io.BytesIO(z.read(media))).convert("RGB")
-    im.thumbnail((1400, 1400))
-    buf = io.BytesIO()
-    im.save(buf, "WEBP", quality=78)
-    fig = f'<figure><img alt="{MAP_CAPTION}" src="data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode()}"><figcaption>{MAP_CAPTION}</figcaption></figure>'
+    # نقشه‌ی تعاملی (scripts/build_pakistan_map.py)؛ نسخه‌ی Word همان تصویر ثابت کاربر را دارد
+    srcdoc = html.escape(MAP_HTML.read_text(encoding="utf-8"), quote=True)
+    fig = (f'<figure><iframe title="{MAP_CAPTION}" loading="lazy" style="width:100%;height:900px;border:0;border-radius:12px;background:#fff" '
+           f'srcdoc="{srcdoc}"></iframe><figcaption>{MAP_CAPTION}</figcaption></figure>')
     i = main_part.index("<h3>مسیرها و فاصله‌ها</h3>")
     j = main_part.index("</p>", i) + 4
     main_part = main_part[:j] + "@@MAP@@" + main_part[j:]
@@ -128,7 +122,7 @@ def main(src_html: str, src_docx: str, out_html: str, out_docx: str) -> None:
     assert done == len(FIXES), done
     d.core_properties.last_modified_by = ""
     d.save(out_docx)
-    print(f"{len(out)} بخش، {content.count('<table>')} جدول، {content.count('<svg')} نمودار، نقشه {len(buf.getvalue()) // 1024} کیلوبایت، HTML {Path(out_html).stat().st_size // 1024} کیلوبایت")
+    print(f"{len(out)} بخش، {content.count('<table>')} جدول، {content.count('<svg')} نمودار، HTML {Path(out_html).stat().st_size // 1024} کیلوبایت")
 
 
 if __name__ == "__main__":

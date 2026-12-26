@@ -3006,10 +3006,11 @@
         {
           "name": "گبد",
           "sub": "مرز ایران (ریمدان)",
-          "lat": 25.25,
+          "lat": 25.38,
           "lon": 61.65
         }
       ]
-    }
+    },
+    "interactive_map": "/country-maps/pakistan.html#khewra"
   }
 }
