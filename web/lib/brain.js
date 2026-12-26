@@ -113,7 +113,7 @@ export function compactDigest(digest) {
 const TRANSIENT_RE = /\b(429|500|502|503|504)\b|ECONNRESET|UND_ERR|EPIPE|اتصال برقرار نشد|مهلت مجاز|پاسخ خالی/;
 
 // attemptMs: سقف هر تلاش (پرسش تعاملی نباید با AI_TIMEOUT_MS=۱۵۰ثانیه چند دقیقه گیر کند)؛ budgetMs: سقف کل (همه‌ی تلاش‌ها).
-export async function askBrain({ apiKey, question, history, retrievedContext, salesContext, compact = false, attemptMs = null, budgetMs = null }) {
+export async function askBrain({ apiKey, question, history, retrievedContext, salesContext, compact = false, attemptMs = null, budgetMs = null, thinkingLevel = null }) {
   const fullDigest = getBrainDigest();
   if (!fullDigest) throw new Error("خلاصه‌ی جامع (data/brain/digest.md) پیدا نشد؛ اول scripts/build_brain.py را اجرا کنید.");
 
@@ -139,7 +139,7 @@ export async function askBrain({ apiKey, question, history, retrievedContext, sa
         systemInstruction: system,
         contents,
         // سقف بالا چون مدل پیش از جواب «فکر» می‌کند و آن هم از همین سقف مصرف می‌شود؛ جواب بریده نشود.
-        generationConfig: { temperature: 0.3, maxOutputTokens: 8192 },
+        generationConfig: { temperature: 0.3, maxOutputTokens: 8192, ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}) },
       });
       break;
     } catch (err) {

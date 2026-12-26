@@ -75,7 +75,7 @@ function CountryChip({ name }) {
 function formatUsdK(valueK) {
   if (valueK == null) return "—";
   const usd = valueK * 1000;
-  if (usd >= 1_000_000) return `${(usd / 1_000_000).toLocaleString("fa-IR", { maximumFractionDigits: 1 })} میلیون دلار`;
+  if (Math.abs(usd) >= 1_000_000) return `${(usd / 1_000_000).toLocaleString("fa-IR", { maximumFractionDigits: 1 })} میلیون دلار`;
   return `${Math.round(usd).toLocaleString("fa-IR")} دلار`;
 }
 

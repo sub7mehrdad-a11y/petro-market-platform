@@ -8,7 +8,7 @@ import PageHeader from "../components/PageHeader";
 function formatUsdK(valueK) {
   if (valueK == null) return null;
   const usd = valueK * 1000;
-  if (usd >= 1_000_000) return `${(usd / 1_000_000).toLocaleString("fa-IR", { maximumFractionDigits: 1 })} میلیون دلار`;
+  if (Math.abs(usd) >= 1_000_000) return `${(usd / 1_000_000).toLocaleString("fa-IR", { maximumFractionDigits: 1 })} میلیون دلار`;
   return `${Math.round(usd).toLocaleString("fa-IR")} دلار`;
 }
 
@@ -128,7 +128,7 @@ export default function CountriesClient({ countries }) {
 
       <p className="text-xs text-text-muted mb-4 leading-6">
         آمار تراز/قیمت از ITC Trade Map (۲۰۲۵) — یک رتبه‌بندی جهانی کلی، نه لزوماً رابطه‌ی
-        تجاری با ایران. «شریک تجاری» فقط برای کشورهایی که گزارش اختصاصی دارن (نشان کوچک
+        تجاری با ایران. «شریک تجاری» فقط برای کشورهایی که گزارش اختصاصی دارند (نشان کوچک
         روی کارت) واقعی و موجوده.
       </p>
 

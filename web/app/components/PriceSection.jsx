@@ -3,6 +3,7 @@
 import { useState } from "react";
 import PriceChart from "./PriceChart";
 import PriceHighlightCard from "./PriceHighlightCard";
+import { formatPrice, httpUrl, latestPricePerSource, priceCountryFa } from "@/lib/priceFormat";
 import { sourceDateFa, gregorianFa, jalaliFa } from "@/lib/dateFormat";
 
 const PRICE_TYPE_FA = { domestic: "داخلی", FOB: "FOB", CIF: "CIF" };
@@ -32,14 +33,17 @@ export default function PriceSection({ title, note, product, highlightSpecs, all
   const highlights = highlightSpecs.map((spec) => {
     const record = findLatest(rowsNewestFirst, product, spec.country, spec.priceType);
     return {
-      label: `${spec.country} · ${PRICE_TYPE_FA[spec.priceType] || spec.priceType}`,
+      label: `${priceCountryFa(spec.country)} · ${PRICE_TYPE_FA[spec.priceType] || spec.priceType}`,
       record,
       isStale: !!(record && latestBatchDate && record.batch_date !== latestBatchDate),
     };
   });
 
   const highlightKeys = new Set(highlightSpecs.map((s) => `${s.country}|${s.priceType}`));
-  const restRows = productRows.filter((r) => !highlightKeys.has(`${r.country_or_region}|${r.price_type}`));
+  // فقط آخرین قیمت هر کشور/منبع — نه همه‌ی روزها و نه روزهای بی‌عدد.
+  const restRows = latestPricePerSource(
+    productRows.filter((r) => !highlightKeys.has(`${r.country_or_region}|${r.price_type}`))
+  );
 
   // نمودار باید کل تاریخچه‌ی هر سری هایلایت‌شده رو نشون بده (روند)، نه فقط
   // آخرین عدد — قبلاً فقط h.record (تک‌رکورد جدیدترین) پاس داده می‌شد که باعث
@@ -56,7 +60,7 @@ export default function PriceSection({ title, note, product, highlightSpecs, all
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-4">
-        {highlights.map((h, i) => (
+        {highlights.filter((h) => h.record).map((h, i) => (
           <PriceHighlightCard key={i} label={h.label} record={h.record} isStale={h.isStale} />
         ))}
       </div>
@@ -69,7 +73,7 @@ export default function PriceSection({ title, note, product, highlightSpecs, all
             onClick={() => setShowMore((v) => !v)}
             className="text-sm text-primary hover:underline"
           >
-            {showMore ? "بستن جزئیات ▲" : `نمایش ${restRows.length} قیمت دیگر ▼`}
+            {showMore ? "بستن جزئیات ▲" : `نمایش ${restRows.length.toLocaleString("fa-IR")} قیمت دیگر ▼`}
           </button>
 
           {showMore && (
@@ -88,18 +92,18 @@ export default function PriceSection({ title, note, product, highlightSpecs, all
                 <tbody>
                   {restRows.map((r, i) => (
                     <tr key={i} className="border-b border-border align-top">
-                      <td className="py-2 pe-4 whitespace-nowrap">{r.country_or_region}</td>
+                      <td className="py-2 pe-4 whitespace-nowrap">{priceCountryFa(r.country_or_region)}</td>
                       <td className="py-2 pe-4 whitespace-nowrap">
                         <span className="inline-block rounded-full bg-canvas px-2 py-0.5 text-xs">
                           {PRICE_TYPE_FA[r.price_type] || r.price_type}
                         </span>
                       </td>
                       <td className="py-2 pe-4 whitespace-nowrap">
-                        {r.value != null ? `${r.value} ${r.currency}/${r.unit}` : "—"}
+                        {formatPrice(r)}
                       </td>
                       <td className="py-2 pe-4 whitespace-nowrap text-text-muted">{sourceDateFa(r.source_reported_date) || "—"}</td>
                       <td className="py-2 pe-4 whitespace-nowrap">
-                        {r.source_url ? (
+                        {httpUrl(r.source_url) ? (
                           <a href={r.source_url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                             {r.source_name}
                           </a>

@@ -21,6 +21,7 @@ const vazirmatn = localFont({
 const firaCode = localFont({
   variable: "--font-fira-code",
   display: "swap",
+  adjustFontFallback: false, // وگرنه Arial پیش از وزیرمتن می‌آید و ارقام فارسی جدول‌ها با قلم دیگری دیده می‌شوند
   src: [{ path: "./fonts/FiraCode-400.ttf", weight: "400 500", style: "normal" }],
 });
 

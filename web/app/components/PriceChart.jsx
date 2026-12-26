@@ -11,6 +11,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import { priceCountryFa, priceUnitFa } from "@/lib/priceFormat";
 import { CHART, CHART_GRID, CHART_TEXT } from "@/lib/chartTheme";
 
 // پالت دسته‌ای اعتبارسنجی‌شده (validate_palette.js، حالت light — همه‌ی چک‌ها PASS):
@@ -41,7 +42,7 @@ function groupByCurrency(rows) {
 // که رشته‌ای مرتب‌شون کنی ترتیب غلط می‌ده — مثلاً «August» قبل از «June» میاد).
 // source_reported_date فقط توی tooltip به‌عنوان اطلاعات تکمیلی نشون داده می‌شه.
 function buildSeries(rows) {
-  const seriesKey = (r) => `${r.country_or_region} · ${PRICE_TYPE_FA[r.price_type] || r.price_type}`;
+  const seriesKey = (r) => `${priceCountryFa(r.country_or_region)} · ${PRICE_TYPE_FA[r.price_type] || r.price_type}`;
   const byDate = new Map();
   const keys = new Set();
 
@@ -66,7 +67,7 @@ function CurrencyChart({ currency, unit, rows }) {
   return (
     <div className="mb-4 last:mb-0">
       <p className="text-xs text-text-muted mb-1">
-        بر حسب {CURRENCY_FA[currency] || currency} — {unit || "تن"}
+        بر حسب {CURRENCY_FA[currency] || currency} بر {priceUnitFa(unit)}
       </p>
       <div dir="ltr">
       <ResponsiveContainer width="100%" height={300}>
@@ -78,10 +79,10 @@ function CurrencyChart({ currency, unit, rows }) {
             label={{ value: currency, angle: -90, position: "insideLeft", fontSize: 11, fill: CHART_TEXT }}
           />
           <Tooltip wrapperStyle={{ direction: "rtl" }}
-            formatter={(value, name) => [`${value} ${currency}`, name]}
+            formatter={(value, name) => [`${value.toLocaleString("fa-IR")} ${CURRENCY_FA[currency] || currency}`, name]}
             labelFormatter={(date, payload) => {
               const reported = payload?.[0]?.payload?.[`${payload[0].name}__reported`];
-              return reported ? `تاریخ جمع‌آوری: ${gregorianFa(date)} (منبع: ${sourceDateFa(reported)})` : `تاریخ جمع‌آوری: ${date}`;
+              return reported ? `تاریخ جمع‌آوری: ${gregorianFa(date)} (منبع: ${sourceDateFa(reported)})` : `تاریخ جمع‌آوری: ${gregorianFa(date)}`;
             }}
           />
           <Legend wrapperStyle={{ fontSize: 12 }} />

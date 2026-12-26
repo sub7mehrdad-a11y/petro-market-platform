@@ -74,7 +74,9 @@ export async function POST(request) {
         retrievedContext: picked.map((p) => p.piece).join("\n\n"),
         salesContext: sales.text,
         attemptMs: 85000, // گوگل گاهی تا ~۶۰ ثانیه برای یک «ping» وقت می‌گیرد (۲۰۲۶-۱۱-۲۱)
-        budgetMs: 130000,
+        budgetMs: 75000, // اگر مغز نرسید، پاسخ ساده زودتر بیاید (پیش‌تر کاربر بیش از ۲ دقیقه منتظر می‌ماند)
+        // با «فکر» پیش‌فرض، پاسخ ~۳۵ ثانیه طول می‌کشید و اتصال بیکار لیارا←رله با ECONNRESET قطع می‌شد؛ low همان سؤال را ~۱۲ ثانیه جواب داد (۲۰۲۶-۱۲-۲۶).
+        thinkingLevel: "low",
       });
       return NextResponse.json({
         mode: "brain",

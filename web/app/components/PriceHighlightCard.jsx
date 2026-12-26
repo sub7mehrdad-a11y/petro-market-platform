@@ -1,4 +1,5 @@
 import { sourceDateFa, gregorianFa, jalaliFa } from "@/lib/dateFormat";
+import { formatPrice, httpUrl } from "@/lib/priceFormat";
 const PRICE_TYPE_FA = { domestic: "داخلی", FOB: "FOB", CIF: "CIF" };
 
 export default function PriceHighlightCard({ label, record, isStale }) {
@@ -21,10 +22,11 @@ export default function PriceHighlightCard({ label, record, isStale }) {
       {hasValue ? (
         <>
           <div className="text-xl font-bold text-text">
-            {record.value} <span className="text-sm font-normal text-text-muted">{record.currency}/{record.unit}</span>
+            {record.value.toLocaleString("fa-IR", { maximumFractionDigits: 2 })}{" "}
+            <span className="text-sm font-normal text-text-muted">{formatPrice(record).split(" ").slice(1).join(" ")}</span>
           </div>
           <div className="text-xs text-text-muted mt-1">
-            {record.source_url ? (
+            {httpUrl(record.source_url) ? (
               <a href={record.source_url} target="_blank" rel="noopener noreferrer" className="hover:underline text-primary">
                 {record.source_name}
               </a>
@@ -33,7 +35,7 @@ export default function PriceHighlightCard({ label, record, isStale }) {
           </div>
           {isStale && (
             <div className="text-[11px] text-primary mt-1.5 bg-primary-soft rounded px-1.5 py-0.5 inline-block">
-              امروز داده‌ی جدید در دسترس نبود — آخرین قیمت واقعی (تاریخ جمع‌آوری: {record.batch_date})
+              امروز داده‌ی جدید در دسترس نبود — آخرین قیمت واقعی (تاریخ جمع‌آوری: {gregorianFa(record.batch_date)})
             </div>
           )}
         </>

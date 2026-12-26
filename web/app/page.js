@@ -117,7 +117,7 @@ export default function DashboardPage() {
       <BrainAlerts />
 
       <p className="text-xs text-warning bg-warning-soft border border-warning rounded-md px-3 py-2 inline-block">
-        توجه: قیمت‌های «داخلی» (ارز محلی) و «CIF» با «FOB» دلاری قابل مقایسه‌ی مستقیم نیستن — نوع هر قیمت کنارش برچسب‌گذاری شده.
+        توجه: قیمت‌های «داخلی» (ارز محلی) و «CIF» با «FOB» دلاری قابل مقایسه‌ی مستقیم نیستند — نوع هر قیمت کنارش برچسب‌گذاری شده.
       </p>
 
       <PriceSection

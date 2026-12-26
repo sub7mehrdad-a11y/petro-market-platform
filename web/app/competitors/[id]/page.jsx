@@ -12,7 +12,7 @@ import CompetitorWatchFeed from "../../components/CompetitorWatchFeed";
 import ExportTrend from "../../components/ExportTrend";
 import SectionNav from "../../components/SectionNav";
 import PrintButton from "../../components/PrintButton";
-import { latestPricePerSource, formatPrice } from "@/lib/priceFormat";
+import { latestPricePerSource, formatPrice, productFa, priceTypeFa } from "@/lib/priceFormat";
 import { sortExhibitionsUpcomingFirst } from "@/lib/exhibitionDate";
 import { sourceDateFa, gregorianFa, jalaliFa } from "@/lib/dateFormat";
 
@@ -244,7 +244,7 @@ export default async function CompetitorPage({ params }) {
 
               {p.website && (
                 <a
-                  href={p.website}
+                  href={/^https?:\/\//i.test(p.website) ? p.website : `https://${p.website}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block mt-3 text-xs text-primary hover:underline"
@@ -560,7 +560,7 @@ export default async function CompetitorPage({ params }) {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {priceRows.slice(0, 6).map((p, i) => (
               <div key={i} className="rounded-lg border border-border border-s-4 border-s-primary bg-white shadow-sm p-3">
-                <div className="text-xs text-text-muted">{p.product} · {p.price_type}</div>
+                <div className="text-xs text-text-muted">{productFa(p.product)} · {priceTypeFa(p.price_type)}</div>
                 <div className="font-bold text-primary-hover">{formatPrice(p)}</div>
                 <div className="text-[11px] text-text-muted">{sourceDateFa(p.source_reported_date)}</div>
               </div>

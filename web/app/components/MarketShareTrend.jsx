@@ -35,7 +35,8 @@ function pctLabel(v) {
 
 function deltaLabel(v) {
   const sign = v > 0 ? "+" : "";
-  return `${sign}${v.toLocaleString("fa-IR")} واحد درصد`;
+  // LRM تا علامت مثبت/منفی کنار عدد بماند، نه آن طرف متن فارسی.
+  return `\u200E${sign}${v.toLocaleString("fa-IR")} واحد درصد`;
 }
 
 // جدول movers فقط می‌گه «کی رشد کرد، کی افت کرد» — سؤال کاربر یک قدم جلوتره:

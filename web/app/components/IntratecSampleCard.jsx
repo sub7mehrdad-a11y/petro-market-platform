@@ -71,7 +71,7 @@ export default function IntratecSampleCard({ records }) {
         ))}
       </div>
       <p className="text-[11px] text-text-muted mt-3">
-        این‌ها نمونه‌ی رایگان و محدود Intratec‌اند (نه سری کامل) و ممکن است ماه‌ها بدون تغییر بمانند؛ برای
+        این‌ها نمونه‌ی رایگان و محدود Intratec هستند (نه سری کامل) و ممکن است ماه‌ها بدون تغییر بمانند؛ برای
         قیمت روزانه، بخش‌های بالا را ببینید.
       </p>
     </section>

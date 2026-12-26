@@ -21,7 +21,7 @@ import SupplierBreakdown from "../../components/SupplierBreakdown";
 import MarketShareTrend from "../../components/MarketShareTrend";
 import ExportTrend from "../../components/ExportTrend";
 import IranExportSection from "../../components/IranExportSection";
-import { latestPricePerSource, formatPrice, unitFa } from "@/lib/priceFormat";
+import { latestPricePerSource, formatPrice, unitFa, productFa, priceTypeFa, httpUrl } from "@/lib/priceFormat";
 import { sortExhibitionsUpcomingFirst } from "@/lib/exhibitionDate";
 import { sourceDateFa, gregorianFa, jalaliFa } from "@/lib/dateFormat";
 
@@ -521,14 +521,14 @@ export default async function CountryPage({ params }) {
               <tbody>
                 {prices.map((p, i) => (
                   <tr key={i} className="border-b border-border">
-                    <td className="py-2 pe-4">{p.product}</td>
-                    <td className="py-2 pe-4">{p.price_type}</td>
+                    <td className="py-2 pe-4">{productFa(p.product)}</td>
+                    <td className="py-2 pe-4">{priceTypeFa(p.price_type)}</td>
                     <td className="py-2 pe-4">
                       {formatPrice(p)}
                     </td>
                     <td className="py-2 pe-4 text-text-muted">{sourceDateFa(p.source_reported_date)}</td>
                     <td className="py-2">
-                      {p.source_url ? (
+                      {httpUrl(p.source_url) ? (
                         <a href={p.source_url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                           {p.source_name}
                         </a>

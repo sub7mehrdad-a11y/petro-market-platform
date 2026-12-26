@@ -1,4 +1,4 @@
-import { formatPrice } from "@/lib/priceFormat";
+import { formatPrice, productFa } from "@/lib/priceFormat";
 import { sourceDateFa, gregorianFa, jalaliFa } from "@/lib/dateFormat";
 
 const PRICE_TYPE_FA = { domestic: "داخلی", FOB: "FOB", CIF: "CIF" };
@@ -19,7 +19,7 @@ export default function LivePriceBox({ prices }) {
         {prices.map((p, i) => (
           <div key={i} className="text-sm bg-white rounded-md px-3 py-2 border border-border">
             <div className="text-xs text-text-muted">
-              {p.product} · {PRICE_TYPE_FA[p.price_type] || p.price_type}
+              {productFa(p.product)} · {PRICE_TYPE_FA[p.price_type] || p.price_type}
             </div>
             <div className="font-bold text-primary-hover">
               {formatPrice(p)}
