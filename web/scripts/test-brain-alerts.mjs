@@ -48,7 +48,7 @@ assert.deepEqual(ex("واردات عراق ۴۲٫۵ هزار تن است"), [["�
 assert.deepEqual(ex("واردات: 100 تن (2021)، 200 تن (2022)", "کویت"), [["کویت", "imports_tons", 100, 2021], ["کویت", "imports_tons", 200, 2022]]);
 assert.deepEqual(ex("مصرف سرانه کویت حدود ۳۳۰ گرم است"), [["کویت", "per_capita_kg", 0.33, null]]);
 assert.deepEqual(ex("واردات آلمان ۵۰۰ تن بود"), [["آلمان", "imports_tons", 500, null]], "«مالی» و «عمان» داخل نام دیگر نیست");
-for (const t of ["واردات عراق از ترکیه ۶۷۱۵ تن بود", "واردات ثبت شده از کویت ۱۰۷۰ تن بود", "مصرف عراق ۳۰۰۰ تا ۴۰۰۰ تن است", "مصرف هر جلسه‌ی دیالیز در عراق ۲۴۰ تن در سال", "ظرفیت واردات عراق ۹۰۰ تن است", "امسال ۵۰۰ تن بود"]) assert.deepEqual(ex(t), [], t);
+for (const t of ["واردات عراق از ترکیه ۶۷۱۵ تن بود", "واردات ثبت شده از کویت ۱۰۷۰ تن بود", "مصرف عراق ۳۰۰۰ تا ۴۰۰۰ تن است", "مصرف هر جلسه‌ی دیالیز در عراق ۲۴۰ تن در سال", "ظرفیت واردات عراق ۹۰۰ تن است", "امسال ۵۰۰ تن بود", "واردات انگلستان با ۱۰۷۲ تن در عراق", "مصرف گندم عراق ۵ میلیون تن است"]) assert.deepEqual(ex(t), [], t);
 assert.deepEqual(RS.extractFigures("واردات عراق ۵۰۰ تن سیمان بود", { countryNames: names }), [], "گزارش غیر جوش شیرین");
 
 // ---------------- مقایسه
@@ -113,7 +113,7 @@ assert.ok(!/<|function ?\(/.test(ph.body.slice(0, 5000)));
 const q = "بیماران همودیالیز روسیه و نیاز گرید دارویی";
 assert.ok(SI.searchIndex(items, q, 6).some((i) => i.type === "report" && /دارویی|دیالیز/.test(i.title)));
 assert.match(SI.relevantPassage(ph.body, q, 1800), /روسیه/);
-assert.equal(SI.searchIndex(items, "مصرف سالانه جوش شیرین مصر برآورد", 6).filter((i) => i.id === "estimate:مصر").length, 1);
+assert.equal(SI.searchIndex(items, "مصرف سالانه جوش شیرین مصر برآورد", 30).filter((i) => i.id === "estimate:مصر").length, 1); // جست‌وجوی سایت ۳۰ نتیجه می‌دهد؛ دقت پاسخ مغز با retrieve پایین‌تر سنجیده می‌شود
 const top = (x, k = 3) => SI.retrieve(items, x, k).map((i) => i.id);
 assert.ok(top("مصر را هنوز پژوهش نکرده‌ایم. مصرف سالانه‌ی جوش شیرین آن را چقدر حدس می‌زنی و چقدر مطمئنی؟").includes("estimate:مصر"));
 assert.ok(top("بازار عمان چقدر است؟").includes("estimate:عمان"));

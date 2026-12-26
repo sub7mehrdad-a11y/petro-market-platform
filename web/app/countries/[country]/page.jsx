@@ -364,6 +364,12 @@ export default async function CountryPage({ params }) {
                         {realTrade.imports_note}
                       </p>
                     )}
+                    {profile?.tariff_note && (
+                      <div className="mt-2 pt-2 border-t border-border">
+                        <dt className="text-text-muted">تعرفه‌ی گمرکی (طبق گزارش)</dt>
+                        <dd className="text-xs leading-6 text-text mt-1">{profile.tariff_note}</dd>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <dl className="text-sm space-y-1.5">
