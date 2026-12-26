@@ -94,3 +94,16 @@ await assert.rejects(retryOnSocketError(async () => { sockCalls += 1; throw Obje
 assert.equal(sockCalls, 2, "فقط یک بار دوباره");
 assert.equal(isSocketError({ code: "ECONNRESET" }), true);
 console.log("✔ تست رله‌ی هوش مصنوعی گذشت");
+
+// --- خلاصه‌ی متمرکز برای پرسش: کوچک، با پرونده‌ی کشور نام‌برده و بدون بقیه ---
+{
+  const { focusedDigest, compactDigest, getBrainDigest } = await import("../lib/brain.js");
+  const a = (await import("node:assert/strict")).default;
+  const full = getBrainDigest();
+  const iraq = focusedDigest(full, "چرا عراق اولویت دارد؟");
+  a.ok(iraq.includes("### عراق — رتبه") && !iraq.includes("### کویت — رتبه"));
+  a.ok(focusedDigest(full, "ترکیه کجا قابل‌شکست است؟").includes("### ترکیه (turkey)"));
+  a.ok(focusedDigest(full, "کدام کشور جدید ارزش تحقیق دارد؟").includes("## ۶. رادار"));
+  a.equal(focusedDigest(full, "سلام"), compactDigest(full));
+  a.ok(focusedDigest(full, "عراق هند روسیه پاکستان کویت امارات").length < compactDigest(full).length + 11000);
+}

@@ -109,16 +109,33 @@ export function compactDigest(digest) {
   return i > 0 ? digest.slice(0, i) : digest.slice(0, 12000);
 }
 
+// خلاصه‌ی فشرده + فقط بخش‌های مربوط به سؤال (پرونده‌ی کشور/رقیبِ نام‌برده، و رادار برای «کشور جدید»).
+// خلاصه‌ی کامل ۱۳۵ کیلوبایت شده و از لیارا به رله نمی‌رسد؛ این حدود یک‌چهارم آن است.
+export function focusedDigest(digest, question, maxExtra = 10000) {
+  const q = ` ${String(question || "").replace(/[\u200c؟?،,.:؛()«»]/g, " ")} `;
+  const sections = digest.split(/\n(?=#{2,3} )/).slice(1);
+  let extra = "";
+  for (const s of sections) {
+    const head = s.split("\n", 1)[0];
+    const country = /^### ([^—(]+?)(?: — رتبه| \()/.exec(head)?.[1];
+    const hit = country
+      ? q.includes(` ${country} `) || q.includes(` ${country.split(" ")[0]} `)
+      : /^## ۶\./.test(head) && /جدید|تحقیق|گزارش بعدی|رادار/.test(q);
+    if (hit && extra.length + s.length <= maxExtra) extra += `\n\n${s}`;
+  }
+  return compactDigest(digest) + extra;
+}
+
 // خطاهای گذرا (تقاضای زیاد، قطع اتصال، مهلت) که تکرار با فاصله جوابشان را می‌دهد
 const TRANSIENT_RE = /\b(429|500|502|503|504)\b|ECONNRESET|UND_ERR|EPIPE|اتصال برقرار نشد|مهلت مجاز|پاسخ خالی/;
 
 // attemptMs: سقف هر تلاش (پرسش تعاملی نباید با AI_TIMEOUT_MS=۱۵۰ثانیه چند دقیقه گیر کند)؛ budgetMs: سقف کل (همه‌ی تلاش‌ها).
-export async function askBrain({ apiKey, question, history, retrievedContext, salesContext, compact = false, attemptMs = null, budgetMs = null, thinkingLevel = null }) {
+export async function askBrain({ apiKey, question, history, retrievedContext, salesContext, compact = false, focused = false, attemptMs = null, budgetMs = null, thinkingLevel = null }) {
   const fullDigest = getBrainDigest();
   if (!fullDigest) throw new Error("خلاصه‌ی جامع (data/brain/digest.md) پیدا نشد؛ اول scripts/build_brain.py را اجرا کنید.");
 
-  const digest = compact ? compactDigest(fullDigest) : fullDigest;
-  const system = `${BRAIN_SYSTEM_PROMPT}\n\n===== خلاصه‌ی جامع پلتفرم =====\n${digest}`;
+  const digest = compact ? compactDigest(fullDigest) : focused ? focusedDigest(fullDigest, question) : fullDigest;
+  const systemFor = (d) => `${BRAIN_SYSTEM_PROMPT}\n\n===== خلاصه‌ی جامع پلتفرم =====\n${d}`;
   const parts = [`سؤال: ${question}`];
   if (retrievedContext) parts.push(`===== قطعه‌های مرتبط (برای جزئیات بیشتر) =====\n${retrievedContext}`);
   if (salesContext) parts.push(`===== عملکرد فروش خودمان (محرمانه) =====\n${salesContext}`);
@@ -136,7 +153,8 @@ export async function askBrain({ apiKey, question, history, retrievedContext, sa
         timeoutMs: attemptMs ? (left !== null ? Math.max(8000, Math.min(attemptMs, left)) : attemptMs) : undefined,
         apiKey,
         model: BRAIN_MODEL,
-        systemInstruction: system,
+        // اگر بار اول قطع شد، تلاش بعدی با کوچک‌ترین بدنه می‌رود.
+        systemInstruction: systemFor(focused && attempt > 1 ? compactDigest(fullDigest) : digest),
         contents,
         // سقف بالا چون مدل پیش از جواب «فکر» می‌کند و آن هم از همین سقف مصرف می‌شود؛ جواب بریده نشود.
         generationConfig: { temperature: 0.3, maxOutputTokens: 8192, ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}) },
