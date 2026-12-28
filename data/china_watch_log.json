@@ -4638,5 +4638,58 @@
         "url": "https://www.container-news.com/"
       }
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "generated_at": "2026-12-28T14:52:28.768058+00:00",
+    "headline_fa": "سرمایه‌گذاری کلان شانگهای های‌هوا در توسعه‌ی ظرفیت و ارتقای سبز، رقابت در بازارهای دوردست را تشدید می‌کند",
+    "company_updates": [
+      {
+        "company": "Shandong Haihua Group",
+        "headline": "پروژه‌ی ۴.۸ میلیارد یونی برای ارتقای سبز خط تولید",
+        "summary": "این شرکت برای نوسازی تجهیزات قدیمی و اجرای واحد فرآیند ترکیبی قلیایی با ظرفیت یک میلیون تن در سال، سرمایه‌گذاری عظیمی جهت بهبود ساختار هزینه و دستیابی به پایداری محیط‌زیستی انجام می‌دهد.",
+        "source_url": "https://www.shandong-haihua.net/news.html"
+      },
+      {
+        "company": "Shandong Haihua Group",
+        "headline": "پیشرفت پایدار پروژه‌ی ۲۰۰ هزار تنی جوش شیرین",
+        "summary": "پروژه‌ی جدید تولید جوش شیرین این شرکت با سرمایه‌گذاری ۱۱۸ میلیون یوآن در حال پیشرفت بوده و طبق برنامه برای راه‌اندازی آزمایشی در سپتامبر آماده می‌شود.",
+        "source_url": "https://www.shandong-haihua.net/news.html"
+      }
+    ],
+    "logistics_updates": [
+      {
+        "headline": "نوسانات نرخ حمل کانتینری و تاثیر بازگشت ترافیک کانال سوئز",
+        "summary": "شاخص جهانی کانتینر در پی بازگشت تدریجی ترافیک از مسیر سوئز و پیش از تعطیلات گلدن ویک با نوسانات و افت‌های جزئی در برخی مسیرها مواجه شده است.",
+        "source_url": "https://gcaptain.com/tag/container-freight-rates/"
+      }
+    ],
+    "market_note": "تکادورزی رقبای بزرگی چون شانگهای های‌هوا در توسعه‌ی ظرفیت‌های جدید (خط ۲۰۰ هزار تنی جوش شیرین) و نوسازی ساختار هزینه‌ای از طریق پروژه‌های بزرگ «سبز»، فشار رقابتی را در بازارهای هدف دوردست (مانند آسیای جنوبی، آفریقا و آمریکای لاتین) افزایش می‌دهد. از سوی دیگر، ثبات نسبی و نوسانات کاهشی نرخ‌های حمل کانتینری دریایی از مبدأ آسیا، مزیت هزینه‌ی لجستیکی چین در ارسال محموله‌ها به بازارهای هدف دوردست را تا حدودی حفظ می‌کند. با توجه به قیمت پایه‌ی FOB ۲۵۰ دلاری ما و زمان بالای حمل دریایی چین، استراتژی سپهران شیمی باید بر چابکی تحویل در بازارهای منطقه‌ای نزدیک (که دسترسی چین سخت‌تر است) و تأکید بر ارزش افزوده در بازارهای دور تمرکزدستیابی داشته باشد.",
+    "sources": [
+      {
+        "name": "Shandong Haihua News",
+        "url": "https://www.shandong-haihua.net/news.html"
+      },
+      {
+        "name": "Shandong Haihua Product",
+        "url": "http://en.haihua.com.cn/product_1/4.html"
+      },
+      {
+        "name": "Hunan Yuhua Technology Group",
+        "url": "http://www.en.chinayuhuagroup.com/"
+      },
+      {
+        "name": "Global Times Business",
+        "url": "https://www.globaltimes.cn/business/"
+      },
+      {
+        "name": "gCaptain Container Freight Rates",
+        "url": "https://gcaptain.com/tag/container-freight-rates/"
+      },
+      {
+        "name": "Container News",
+        "url": "https://www.container-news.com/"
+      }
+    ]
   }
 ]

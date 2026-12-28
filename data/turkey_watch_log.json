@@ -4522,5 +4522,49 @@
         "url": "https://www.dailysabah.com/business"
       }
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "generated_at": "2026-12-28T14:46:00.091260+00:00",
+    "headline_fa": "هدف‌گذاری ترکیه و عراق برای راه‌اندازی پروژه «مسیر توسعه» در سال ۲۰۲۷",
+    "company_updates": [],
+    "logistics_updates": [
+      {
+        "headline": "برنامه‌ریزی ترکیه و عراق برای راه‌اندازی مسیر توسعه تا سال ۲۰۲۷",
+        "summary": "ترکیه و عراق در تلاش هستند تا پروژه ترانزیتی «مسیر توسعه» را در سال ۲۰۲۷ راه‌اندازی کنند تا نقش ترکیه در تجارت منطقه‌ای و ترانزیت کالا تقویت شود.",
+        "source_url": "https://www.hurriyetdailynews.com/index/economy"
+      }
+    ],
+    "market_note": "امروز هیچ خبر یا اطلاعیه‌ای درباره تغییرات ظرفیت، قیمت‌گذاری یا عملکرد مالی رقبای اصلی ترک (اتی سودا، کازان سودا و سودا سانایی) در متن‌های بررسی‌شده منتشر نشده است. تنها یافته‌ی مهم در بخش لجستیک، برنامه‌ریزی ترکیه برای عملیاتی‌سازی پروژه «مسیر توسعه» با عراق تا سال ۲۰۲۷ است. با توجه به قیمت پایه ۲۵۰ دلاری صادراتی ما و تسلط بیش از ۹۰ درصدی ترکیه بر بازار جوش شیرین عراق از مرز هابور، توسعه این کوریدور ترانزیتی در میان‌مدت می‌تواند هزینه‌های حمل زمینی ترکیه را کاهش داده و مزیت رقابتی آن را در بازار عراق دوچندان کند. در حال حاضر شرایط رقابتی تجاری تغییر ناگهانی نداشته است.",
+    "sources": [
+      {
+        "name": "WE Soda Media",
+        "url": "https://www.wesoda.com/media/"
+      },
+      {
+        "name": "WE Soda Investors",
+        "url": "https://www.wesoda.com/investors/"
+      },
+      {
+        "name": "Eti Soda",
+        "url": "https://www.etisoda.com/"
+      },
+      {
+        "name": "Kazan Soda",
+        "url": "https://www.kazansoda.com/"
+      },
+      {
+        "name": "UTİKAD",
+        "url": "https://www.utikad.org.tr/en"
+      },
+      {
+        "name": "Hürriyet Daily News",
+        "url": "https://www.hurriyetdailynews.com/index/economy"
+      },
+      {
+        "name": "Daily Sabah",
+        "url": "https://www.dailysabah.com/business"
+      }
+    ]
   }
 ]
