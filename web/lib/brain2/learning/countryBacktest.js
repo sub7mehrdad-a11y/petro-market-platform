@@ -18,8 +18,8 @@ import { brier, inInterval, relErr, round4, skill, surpriseInterval, surprisePro
 
 export const BACKTEST_SUFFIX = "@bt";
 export const LESSONS_SUFFIX = "+lessons";
-/** نسخه‌ی ورودی مدل. ۲ = سرنخ مدل GDP اضافه شد. نسخه‌های روش فقط با ردیف‌های هم‌ورودی مقایسه می‌شوند (countrySelfLearning). */
-export const INPUT_VERSION = 2;
+/** نسخه‌ی ورودی مدل. ۲ = سرنخ مدل GDP اضافه شد؛ ۳ = برآورد دوم از صنعت ساخت. نسخه‌های روش فقط با ردیف‌های هم‌ورودی مقایسه می‌شوند (countrySelfLearning). */
+export const INPUT_VERSION = 3;
 const fmtNum = (v) => (v === null || v === undefined ? "؟" : typeof v === "number" ? Number(v.toLocaleString("en-US", { maximumFractionDigits: 2 }).replace(/,/g, "")) : String(v));
 
 const dom = () => getDomain().countryBacktest;

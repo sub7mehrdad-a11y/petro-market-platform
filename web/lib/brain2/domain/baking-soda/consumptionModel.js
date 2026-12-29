@@ -1,13 +1,17 @@
 // تخمین مصرف سرانه از GDP سرانه: ln(kg) = a + b·ln(gdp). همان محاسبه‌ی scripts/consumption_model.py (آزمون برابری: test-brain-alerts.mjs).
 // اینجا روی جدولی که به آن داده می‌شود برازش می‌شود تا در آزمون بازپخش، کشور هدف هرگز در برازش نباشد (بدون نشت جواب).
 
+// با key = MANUFACTURING همان مدل «برآورد دوم» را از ارزش افزوده‌ی صنعت ساخت سرانه می‌سازد؛ فیلد gdp در نقطه‌ها یعنی مقدار همان شاخص.
+
 export const MIN_POINTS = 8;
+const GDP = "gdp_per_capita_usd";
+export const MANUFACTURING = "manufacturing_per_capita_usd";
 
 /** نقطه‌های برازش از جدول کشورهای پژوهش‌شده. skip: کشورهایی که رقم IndexBox دارند و سرانه‌ی گزارش ندارند (مثل برزیل). */
-export function modelPoints(table, skip = new Set()) {
+export function modelPoints(table, skip = new Set(), key = GDP) {
   const out = [];
   for (const r of table) {
-    const { population: pop, gdp_per_capita_usd: gdp } = r.indicators || {};
+    const { population: pop, [key]: gdp } = r.indicators || {};
     const t = r.truth || {};
     if (!(pop > 0) || !(gdp > 0)) continue;
     if (t.per_capita_kg > 0) out.push({ country: r.country, gdp, kg: t.per_capita_kg });
@@ -39,10 +43,10 @@ export function looRatios(pts) {
 }
 
 /** برآورد برای یک کشور از روی «کشورهای دیگر»: {kg, tons, lo, hi} یا null. */
-export function estimateConsumption(row, others, skip) {
-  const { population: pop, gdp_per_capita_usd: gdp } = row.indicators || {};
+export function estimateConsumption(row, others, skip, key = GDP) {
+  const { population: pop, [key]: gdp } = row.indicators || {};
   if (!(pop > 0) || !(gdp > 0)) return null;
-  const pts = modelPoints(others.filter((o) => o.country !== row.country), skip);
+  const pts = modelPoints(others.filter((o) => o.country !== row.country), skip, key);
   const m = fitModel(pts);
   if (!m) return null;
   const errs = looRatios(pts).filter((r) => r.ratio).map((r) => Math.log(r.ratio) ** 2);

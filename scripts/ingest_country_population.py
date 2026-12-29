@@ -30,6 +30,7 @@ ingest ها) نگاشت می‌کنیم.
 """
 
 import os
+import sys
 import json
 import urllib.request
 
@@ -42,6 +43,11 @@ POP_URL = "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?mrv=1&
 URBAN_PCT_URL = "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?mrv=1&format=json&per_page=400"
 GDP_PER_CAPITA_URL = "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?mrnev=1&format=json&per_page=400"
 GDP_TOTAL_URL = "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?mrnev=1&format=json&per_page=400"
+
+# ارزش افزوده‌ی صنعت ساخت (کل، دلار جاری)؛ سرانه = تقسیم بر جمعیت همان سال. فقط برای برآورد دوم مصرف (consumption_model.py)
+MANUFACTURING_URL = "https://api.worldbank.org/v2/country/all/indicator/NV.IND.MANF.CD?mrnev=1&format=json&per_page=400"
+POP_HISTORY_URL = "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2015:2035&format=json&per_page=20000"
+MANUFACTURING_MAX_AGE = 5  # سال نسبت به سال GDP؛ رقم کهنه‌تر کنار گذاشته می‌شود
 
 # HIC=High income, UMC/LMC=Upper/Lower-middle income, LIC=Low income (طبقه‌بندی رسمی World Bank)
 INCOME_TO_TIER = {
@@ -76,7 +82,35 @@ def merge_indicator(result, real_countries, iso2_to_fa, rows, value_key, year_ke
     return matched
 
 
-def main():
+def add_manufacturing(result, real_countries, iso2_to_fa):
+    """manufacturing_per_capita_usd (دلار، گردشده) و سالش را برای کشورهای دارای رقم تازه می‌گذارد."""
+    pop = {(r["countryiso3code"], r["date"]): r["value"] for r in fetch_json(POP_HISTORY_URL)[1] if r.get("value")}
+    for v in result.values():
+        v.pop("manufacturing_per_capita_usd", None)
+        v.pop("manufacturing_year", None)
+    n = 0
+    for row in fetch_json(MANUFACTURING_URL)[1]:
+        iso3, value = row.get("countryiso3code"), row.get("value")
+        people = pop.get((iso3, row.get("date")))
+        if iso3 not in real_countries or not value or value <= 0 or not people:
+            continue
+        rec = result.get(iso2_to_fa.get(real_countries[iso3]["iso2Code"].lower()))
+        year = int(row["date"])
+        if not rec or (rec.get("gdp_per_capita_year") or 0) - year > MANUFACTURING_MAX_AGE:
+            continue
+        rec["manufacturing_per_capita_usd"] = round(value / people)
+        rec["manufacturing_year"] = year
+        n += 1
+    return n
+
+
+def save(result):
+    os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
+
+
+def main(only_manufacturing=False):
     with open(NAME_MAP_FILE, "r", encoding="utf-8") as f:
         name_map = json.load(f)
     # iso2 (کوچک) -> نام فارسی، برای نگاشت معکوس
@@ -86,6 +120,13 @@ def main():
     _meta, countries = fetch_json(COUNTRY_LIST_URL)
     real_countries = {c["id"]: c for c in countries if c["region"]["value"] != "Aggregates"}
     print(f"[OK] {len(real_countries)} کشور واقعی (غیر از تجمیع‌های منطقه‌ای).")
+
+    if only_manufacturing:  # بقیه‌ی شاخص‌های ثبت‌شده دست نمی‌خورد
+        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+            result = json.load(f)
+        print(f"[OK] صنعت ساخت سرانه: {add_manufacturing(result, real_countries, iso2_to_fa)} کشور.")
+        save(result)
+        return
 
     print("[INFO] گرفتن آمار جمعیت (آخرین سال موجود هر کشور) ...")
     _meta2, pop_rows = fetch_json(POP_URL)
@@ -128,12 +169,11 @@ def main():
     n = merge_indicator(result, real_countries, iso2_to_fa, gdp_total_rows, "gdp_total_usd", "gdp_total_year")
     print(f"[OK] {n} کشور.")
 
-    os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
+    print(f"[OK] صنعت ساخت سرانه: {add_manufacturing(result, real_countries, iso2_to_fa)} کشور.")
+    save(result)
 
     print(f"\n[DONE] جمعیت {len(result)} کشور در {OUTPUT_FILE} ذخیره شد.")
 
 
 if __name__ == "__main__":
-    main()
+    main(only_manufacturing="--only-manufacturing" in sys.argv)

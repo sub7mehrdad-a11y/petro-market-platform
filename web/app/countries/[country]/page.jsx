@@ -206,6 +206,11 @@ export default async function CountryPage({ params }) {
             value: gdpEstimate.kg.toLocaleString("fa-IR"),
             unit: "کیلوگرم/نفر",
           },
+          !realTrade && !supply && useGdp && gdpEstimate.industry && {
+            label: `برآورد دوم از صنعت ساخت (بازه ${gdpEstimate.industry.lo.toLocaleString("fa-IR")} تا ${gdpEstimate.industry.hi.toLocaleString("fa-IR")})`,
+            value: gdpEstimate.industry.tons.toLocaleString("fa-IR"),
+            unit: "تن/سال",
+          },
           !realTrade && !supply && perCapita?.estimated_tons != null && {
             label: perCapita.is_population_based
               ? `برآورد بازار مصرف (${TIER_FA[perCapita.tier] || "بر پایه‌ی جمعیت"})`

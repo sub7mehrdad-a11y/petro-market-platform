@@ -24,6 +24,11 @@ const pts = CM.modelPoints(table, BT.indexboxCountries());
 assert.deepEqual(pts.map((p) => p.country).sort(), py.points.map((p) => p.country).sort());
 const m = CM.fitModel(pts);
 assert.ok(Math.abs(m.a - py.a) < 1e-6 && Math.abs(m.b - py.b) < 1e-6, `${m.a},${m.b} ≠ ${py.a},${py.b}`);
+const ptsI = CM.modelPoints(table, BT.indexboxCountries(), CM.MANUFACTURING);
+assert.deepEqual(ptsI.map((p) => p.country).sort(), py.industry.points.map((p) => p.country).sort());
+const mi = CM.fitModel(ptsI);
+assert.ok(Math.abs(mi.a - py.industry.a) < 1e-6 && Math.abs(mi.b - py.industry.b) < 1e-6, "برآورد دوم: پایتون و جاوااسکریپت یکی‌اند");
+assert.ok(py.estimates["مصر"].industry.lo < py.estimates["مصر"].industry.tons);
 assert.ok(py.error.model_median_pct < py.error.baseline_median_pct, "مدل باید از حدس ساده بهتر باشد");
 for (const c of ["آلمان", "چین", "ژاپن"]) assert.ok(!py.estimates[c], `${c}: خارج از دامنه‌ی مدل`);
 assert.ok(py.estimates["مصر"].lo < py.estimates["مصر"].tons && py.estimates["عمان"]);
@@ -31,6 +36,9 @@ assert.ok(py.estimates["مصر"].lo < py.estimates["مصر"].tons && py.estimate
 const kw = table.find((r) => r.country === "کویت");
 const h1 = BT.modelHint(kw, table);
 assert.match(h1, /مدل GDP/);
+assert.match(h1, /برآورد دوم از صنعت ساخت/);
+assert.ok(!/undefined|NaN|null/.test(h1));
+assert.ok(!/برآورد دوم/.test(BT.modelHint({ ...kw, indicators: { ...kw.indicators, manufacturing_per_capita_usd: null } }, table)), "بدون رقم صنعت: فقط برآورد اصلی");
 assert.equal(BT.modelHint(kw, table.map((r) => (r === kw ? { ...r, truth: { ...r.truth, per_capita_kg: 99 } } : r))), h1);
 assert.equal(CM.estimateConsumption(kw, table.slice(0, 3)), null, "نقطه‌ی کم: بدون برآورد");
 
@@ -38,6 +46,7 @@ assert.equal(CM.estimateConsumption(kw, table.slice(0, 3)), null, "نقطه‌ی
 const digest = fs.readFileSync(path.join(REAL, "brain", "digest.md"), "utf-8");
 assert.match(digest, /## ۱۱\. دانش مرجع/);
 assert.match(digest, /## ۱۲\. برآورد مصرف/);
+assert.match(digest, /- برآورد دوم: مصرف سرانه/);
 assert.match(digest, /۴٬۹۹۳/);
 
 // ---------------- خواندن عدد از متن گزارش

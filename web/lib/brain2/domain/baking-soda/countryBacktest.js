@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { estimateConsumption } from "./consumptionModel";
+import { MANUFACTURING, estimateConsumption } from "./consumptionModel";
 
 // آزمون بازپخش کشورها — بخش دامنه‌ی جوش‌شیرین: هدف‌های قابل‌پیش‌بینی، استخراج «مقدار واقعی» از پروفایل کشورِ پژوهش‌شده،
 // شاخص‌های عمومی کشور و خط مبنای «میانه‌ی کشورهای دیگر». موتور اجرا و سنجش در هسته است (learning/countryBacktest.js).
@@ -70,7 +70,7 @@ function truthOf(profile, pop, suppliers) {
   };
 }
 
-const indicatorsOf = (pop) => (pop ? { population: pop.population ?? null, income_level: pop.income_level ?? null, tier: pop.tier ?? null, urban_pct: num(pop.urban_pct) !== null ? Math.round(pop.urban_pct * 10) / 10 : null, gdp_per_capita_usd: num(pop.gdp_per_capita_usd) !== null ? Math.round(pop.gdp_per_capita_usd) : null } : {});
+const indicatorsOf = (pop) => (pop ? { population: pop.population ?? null, income_level: pop.income_level ?? null, tier: pop.tier ?? null, urban_pct: num(pop.urban_pct) !== null ? Math.round(pop.urban_pct * 10) / 10 : null, gdp_per_capita_usd: num(pop.gdp_per_capita_usd) !== null ? Math.round(pop.gdp_per_capita_usd) : null, manufacturing_per_capita_usd: num(pop.manufacturing_per_capita_usd) } : {});
 
 /** شاخص‌های عمومی یک کشور (جمعیت، درآمد…) برای پیش‌بینی پیش از پژوهش؛ null اگر در داده‌ی جهانی نیست. */
 export function indicatorsFor(country) {
@@ -104,7 +104,9 @@ export const indexboxCountries = () => new Set((readJson("per_capita_consumption
 export function modelHint(row, others) {
   const e = estimateConsumption(row, others, indexboxCountries());
   if (!e) return "";
-  return `برآورد مدل GDP (برازش روی کشورهای دیگرِ پژوهش‌شده): مصرف سرانه حدود ${e.kg} کیلوگرم؛ مصرف کل حدود ${e.tons} تن (بازه‌ی ۸۰٪: ${e.lo} تا ${e.hi}). این فقط نقطه‌ی شروع است: خطای میانه‌اش حدود یک‌چهارم است و گاهی تا سه برابر اشتباه می‌کند؛ با کشورهای مشابه، تولید داخلی و صادرات مجدد تعدیل کن. برای کشور صنعتی پردرآمد خارج از خلیج فارس معتبر نیست.`;
+  const i = estimateConsumption(row, others, indexboxCountries(), MANUFACTURING);
+  const second = i ? `\nبرآورد دوم از صنعت ساخت (ارزش افزوده‌ی سرانه ${row.indicators.manufacturing_per_capita_usd} دلار): مصرف سرانه حدود ${i.kg} کیلوگرم؛ مصرف کل حدود ${i.tons} تن (بازه‌ی ۸۰٪: ${i.lo} تا ${i.hi}). روی کشورهای پژوهش‌شده کمی دقیق‌تر بوده، ولی در مقیاس جهان نه؛ نزدیکی دو برآورد دلیل اطمینان نیست، چون درآمد و صنعت با هم بالا می‌روند. برای کشور صنعتی پردرآمد خارج از خلیج فارس این هم معتبر نیست.` : "";
+  return `برآورد مدل GDP (برازش روی کشورهای دیگرِ پژوهش‌شده): مصرف سرانه حدود ${e.kg} کیلوگرم؛ مصرف کل حدود ${e.tons} تن (بازه‌ی ۸۰٪: ${e.lo} تا ${e.hi}). این فقط نقطه‌ی شروع است: خطای میانه‌اش حدود یک‌چهارم است و گاهی تا سه برابر اشتباه می‌کند؛ با کشورهای مشابه، تولید داخلی و صادرات مجدد تعدیل کن. برای کشور صنعتی پردرآمد خارج از خلیج فارس معتبر نیست.${second}`;
 }
 
 /** خط مبنا (میانه‌ی کشورهای دیگرِ دارای مقدار) برای هر هدف؛ null اگر محاسبه‌شدنی نیست. others بدون کشور هدف است. */

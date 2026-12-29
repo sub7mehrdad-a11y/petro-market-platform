@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T00:23:21+00:00",
+ "generated_at": "2026-12-29T08:52:43+00:00",
  "weights": {
   "size": 0.4,
   "proximity": 0.25,
@@ -35,7 +35,13 @@
     "kg": 0.28,
     "tons": 32771,
     "lo": 15655,
-    "hi": 68604
+    "hi": 68604,
+    "industry": {
+     "kg": 0.33,
+     "tons": 38738,
+     "lo": 20404,
+     "hi": 73548
+    }
    },
    "distance_km": 1626,
    "avg_supplier_distance_km": 2643.0,
@@ -72,7 +78,13 @@
     "kg": 0.59,
     "tons": 3261,
     "lo": 1558,
-    "hi": 6826
+    "hi": 6826,
+    "industry": {
+     "kg": 0.56,
+     "tons": 3096,
+     "lo": 1630,
+     "hi": 5877
+    }
    },
    "distance_km": 460,
    "avg_supplier_distance_km": 3996.0,
@@ -109,7 +121,13 @@
     "kg": 0.38,
     "tons": 24451,
     "lo": 11680,
-    "hi": 51186
+    "hi": 51186,
+    "industry": {
+     "kg": 0.41,
+     "tons": 26529,
+     "lo": 13973,
+     "hi": 50367
+    }
    },
    "distance_km": 6547,
    "avg_supplier_distance_km": 7667.0,
@@ -146,7 +164,13 @@
     "kg": 0.4,
     "tons": 4058,
     "lo": 1938,
-    "hi": 8495
+    "hi": 8495,
+    "industry": {
+     "kg": 0.33,
+     "tons": 3342,
+     "lo": 1760,
+     "hi": 6345
+    }
    },
    "distance_km": 234,
    "avg_supplier_distance_km": 1386.0,
@@ -183,7 +207,13 @@
     "kg": 0.26,
     "tons": 45335,
     "lo": 21656,
-    "hi": 94905
+    "hi": 94905,
+    "industry": {
+     "kg": 0.36,
+     "tons": 63778,
+     "lo": 33592,
+     "hi": 121088
+    }
    },
    "distance_km": 3137,
    "avg_supplier_distance_km": 2849.0,
@@ -220,7 +250,13 @@
     "kg": 0.36,
     "tons": 14030,
     "lo": 6702,
-    "hi": 29371
+    "hi": 29371,
+    "industry": {
+     "kg": 0.33,
+     "tons": 12868,
+     "lo": 6778,
+     "hi": 24431
+    }
    },
    "distance_km": 1968,
    "avg_supplier_distance_km": 1943.0,
@@ -257,7 +293,13 @@
     "kg": 0.31,
     "tons": 36569,
     "lo": 17469,
-    "hi": 76553
+    "hi": 76553,
+    "industry": {
+     "kg": 0.38,
+     "tons": 43941,
+     "lo": 23144,
+     "hi": 83426
+    }
    },
    "distance_km": 6374,
    "avg_supplier_distance_km": 5574.0,
@@ -294,7 +336,13 @@
     "kg": 0.34,
     "tons": 96813,
     "lo": 46247,
-    "hi": 202668
+    "hi": 202668,
+    "industry": {
+     "kg": 0.44,
+     "tons": 126264,
+     "lo": 66504,
+     "hi": 239722
+    }
    },
    "distance_km": 6579,
    "avg_supplier_distance_km": 5125.0,
@@ -331,7 +379,13 @@
     "kg": 0.5,
     "tons": 17994,
     "lo": 8596,
-    "hi": 37668
+    "hi": 37668,
+    "industry": {
+     "kg": 0.68,
+     "tons": 24429,
+     "lo": 12867,
+     "hi": 46381
+    }
    },
    "distance_km": 5513,
    "avg_supplier_distance_km": 5092.0,
@@ -368,7 +422,13 @@
     "kg": 0.33,
     "tons": 1032,
     "lo": 493,
-    "hi": 2161
+    "hi": 2161,
+    "industry": {
+     "kg": 0.34,
+     "tons": 1047,
+     "lo": 552,
+     "hi": 1989
+    }
    },
    "distance_km": 6764,
    "avg_supplier_distance_km": 8115.0,
@@ -405,7 +465,13 @@
     "kg": 0.33,
     "tons": 12605,
     "lo": 6021,
-    "hi": 26388
+    "hi": 26388,
+    "industry": {
+     "kg": 0.39,
+     "tons": 14899,
+     "lo": 7848,
+     "hi": 28288
+    }
    },
    "distance_km": 4949,
    "avg_supplier_distance_km": 3938.0,
@@ -442,7 +508,13 @@
     "kg": 0.34,
     "tons": 34443,
     "lo": 16453,
-    "hi": 72103
+    "hi": 72103,
+    "industry": {
+     "kg": 0.49,
+     "tons": 49559,
+     "lo": 26103,
+     "hi": 94093
+    }
    },
    "distance_km": 4634,
    "avg_supplier_distance_km": 2612.0,
@@ -479,7 +551,13 @@
     "kg": 0.19,
     "tons": 45079,
     "lo": 21534,
-    "hi": 94369
+    "hi": 94369,
+    "industry": {
+     "kg": 0.18,
+     "tons": 43506,
+     "lo": 22915,
+     "hi": 82600
+    }
    },
    "distance_km": 4838,
    "avg_supplier_distance_km": 10856.0,
@@ -548,7 +626,13 @@
     "kg": 0.36,
     "tons": 17292,
     "lo": 8260,
-    "hi": 36198
+    "hi": 36198,
+    "industry": {
+     "kg": 0.35,
+     "tons": 16761,
+     "lo": 8828,
+     "hi": 31822
+    }
    },
    "distance_km": 4000,
    "avg_supplier_distance_km": 4075.0,
@@ -617,7 +701,13 @@
     "kg": 0.45,
     "tons": 4113,
     "lo": 1965,
-    "hi": 8609
+    "hi": 8609,
+    "industry": {
+     "kg": 0.6,
+     "tons": 5448,
+     "lo": 2869,
+     "hi": 10343
+    }
    },
    "distance_km": 2363,
    "avg_supplier_distance_km": 6693.0,
@@ -656,7 +746,13 @@
     "kg": 0.53,
     "tons": 24151,
     "lo": 11537,
-    "hi": 50557
+    "hi": 50557,
+    "industry": {
+     "kg": 0.59,
+     "tons": 26959,
+     "lo": 14200,
+     "hi": 51184
+    }
    },
    "distance_km": 13274,
    "avg_supplier_distance_km": 11687.0,
@@ -693,7 +789,13 @@
     "kg": 0.21,
     "tons": 11276,
     "lo": 5387,
-    "hi": 23605
+    "hi": 23605,
+    "industry": {
+     "kg": 0.31,
+     "tons": 16814,
+     "lo": 8856,
+     "hi": 31924
+    }
    },
    "distance_km": 3720,
    "avg_supplier_distance_km": 1372.0,
@@ -730,7 +832,13 @@
     "kg": 0.34,
     "tons": 7337,
     "lo": 3505,
-    "hi": 15360
+    "hi": 15360,
+    "industry": {
+     "kg": 0.42,
+     "tons": 9175,
+     "lo": 4833,
+     "hi": 17419
+    }
    },
    "distance_km": 3357,
    "avg_supplier_distance_km": 4507.0,
@@ -767,7 +875,13 @@
     "kg": 0.37,
     "tons": 2168,
     "lo": 1036,
-    "hi": 4539
+    "hi": 4539,
+    "industry": {
+     "kg": 0.14,
+     "tons": 839,
+     "lo": 442,
+     "hi": 1593
+    }
    },
    "distance_km": 1253,
    "avg_supplier_distance_km": 2978.0,
@@ -804,7 +918,13 @@
     "kg": 0.15,
     "tons": 3299,
     "lo": 1576,
-    "hi": 6906
+    "hi": 6906,
+    "industry": {
+     "kg": 0.15,
+     "tons": 3321,
+     "lo": 1749,
+     "hi": 6305
+    }
    },
    "distance_km": 5117,
    "avg_supplier_distance_km": 10148.0,
@@ -841,7 +961,13 @@
     "kg": 0.38,
     "tons": 7057,
     "lo": 3371,
-    "hi": 14774
+    "hi": 14774,
+    "industry": {
+     "kg": 0.42,
+     "tons": 7935,
+     "lo": 4179,
+     "hi": 15065
+    }
    },
    "distance_km": 12759,
    "avg_supplier_distance_km": 9645.0,
@@ -878,7 +1004,13 @@
     "kg": 0.47,
     "tons": 5373,
     "lo": 2566,
-    "hi": 11247
+    "hi": 11247,
+    "industry": {
+     "kg": 0.5,
+     "tons": 5814,
+     "lo": 3062,
+     "hi": 11038
+    }
    },
    "distance_km": 11034,
    "avg_supplier_distance_km": 10954.0,
@@ -915,7 +1047,13 @@
     "kg": 0.33,
     "tons": 4045,
     "lo": 1932,
-    "hi": 8467
+    "hi": 8467,
+    "industry": {
+     "kg": 0.38,
+     "tons": 4716,
+     "lo": 2484,
+     "hi": 8954
+    }
    },
    "distance_km": 3385,
    "avg_supplier_distance_km": 1910.0,
@@ -952,7 +1090,13 @@
     "kg": 0.53,
     "tons": 3484,
     "lo": 1664,
-    "hi": 7293
+    "hi": 7293,
+    "industry": {
+     "kg": 0.58,
+     "tons": 3768,
+     "lo": 1984,
+     "hi": 7153
+    }
    },
    "distance_km": 2451,
    "avg_supplier_distance_km": 1416.0,
@@ -1021,7 +1165,13 @@
     "kg": 0.14,
     "tons": 4641,
     "lo": 2217,
-    "hi": 9716
+    "hi": 9716,
+    "industry": {
+     "kg": 0.16,
+     "tons": 5255,
+     "lo": 2768,
+     "hi": 9977
+    }
    },
    "distance_km": 5419,
    "avg_supplier_distance_km": 9404.0,
@@ -1090,7 +1240,13 @@
     "kg": 1.01,
     "tons": 2988,
     "lo": 1428,
-    "hi": 6256
+    "hi": 6256,
+    "industry": {
+     "kg": 0.9,
+     "tons": 2664,
+     "lo": 1403,
+     "hi": 5058
+    }
    },
    "distance_km": 414,
    "avg_supplier_distance_km": 4390.0,
@@ -1127,7 +1283,13 @@
     "kg": 0.44,
     "tons": 1739,
     "lo": 831,
-    "hi": 3641
+    "hi": 3641,
+    "industry": {
+     "kg": 0.42,
+     "tons": 1637,
+     "lo": 862,
+     "hi": 3108
+    }
    },
    "distance_km": 503,
    "avg_supplier_distance_km": 1328.0,
@@ -1164,7 +1326,13 @@
     "kg": 0.19,
     "tons": 9693,
     "lo": 4630,
-    "hi": 20292
+    "hi": 20292,
+    "industry": {
+     "kg": 0.23,
+     "tons": 11663,
+     "lo": 6143,
+     "hi": 22144
+    }
    },
    "distance_km": 3730,
    "avg_supplier_distance_km": 7706.0,
@@ -1233,7 +1401,13 @@
     "kg": 0.27,
     "tons": 4653,
     "lo": 2223,
-    "hi": 9740
+    "hi": 9740,
+    "industry": {
+     "kg": 0.34,
+     "tons": 5727,
+     "lo": 3016,
+     "hi": 10873
+    }
    },
    "distance_km": 5621,
    "avg_supplier_distance_km": 5934.0,
@@ -1270,7 +1444,13 @@
     "kg": 0.28,
     "tons": 10871,
     "lo": 5193,
-    "hi": 22757
+    "hi": 22757,
+    "industry": {
+     "kg": 0.25,
+     "tons": 9568,
+     "lo": 5039,
+     "hi": 18165
+    }
    },
    "distance_km": 5740,
    "avg_supplier_distance_km": 6465.0,
@@ -1307,7 +1487,13 @@
     "kg": 0.23,
     "tons": 6890,
     "lo": 3291,
-    "hi": 14424
+    "hi": 14424,
+    "industry": {
+     "kg": 0.27,
+     "tons": 7962,
+     "lo": 4194,
+     "hi": 15117
+    }
    },
    "distance_km": 4848,
    "avg_supplier_distance_km": 7797.0,
@@ -1378,7 +1564,13 @@
     "kg": 0.21,
     "tons": 6167,
     "lo": 2946,
-    "hi": 12909
+    "hi": 12909,
+    "industry": {
+     "kg": 0.16,
+     "tons": 4880,
+     "lo": 2570,
+     "hi": 9265
+    }
    },
    "distance_km": 2470,
    "avg_supplier_distance_km": 1398.0,
@@ -1520,7 +1712,13 @@
     "kg": 0.39,
     "tons": 7127,
     "lo": 3405,
-    "hi": 14921
+    "hi": 14921,
+    "industry": {
+     "kg": 0.44,
+     "tons": 8010,
+     "lo": 4219,
+     "hi": 15208
+    }
    },
    "distance_km": 13184,
    "avg_supplier_distance_km": 10348.0,
@@ -1625,7 +1823,13 @@
     "kg": 0.23,
     "tons": 4350,
     "lo": 2078,
-    "hi": 9106
+    "hi": 9106,
+    "industry": {
+     "kg": 0.26,
+     "tons": 4829,
+     "lo": 2544,
+     "hi": 9168
+    }
    },
    "distance_km": 6873,
    "avg_supplier_distance_km": 9020.0,
@@ -1662,7 +1866,13 @@
     "kg": 0.17,
     "tons": 23007,
     "lo": 10990,
-    "hi": 48163
+    "hi": 48163,
+    "industry": {
+     "kg": 0.13,
+     "tons": 17117,
+     "lo": 9016,
+     "hi": 32498
+    }
    },
    "distance_km": 2552,
    "avg_supplier_distance_km": 7136.0,
@@ -1731,7 +1941,13 @@
     "kg": 0.24,
     "tons": 1281,
     "lo": 612,
-    "hi": 2682
+    "hi": 2682,
+    "industry": {
+     "kg": 0.21,
+     "tons": 1130,
+     "lo": 595,
+     "hi": 2145
+    }
    },
    "distance_km": 6559,
    "avg_supplier_distance_km": 5225.0,
@@ -1768,7 +1984,13 @@
     "kg": 0.27,
     "tons": 4799,
     "lo": 2292,
-    "hi": 10046
+    "hi": 10046,
+    "industry": {
+     "kg": 0.42,
+     "tons": 7451,
+     "lo": 3924,
+     "hi": 14146
+    }
    },
    "distance_km": 5172,
    "avg_supplier_distance_km": 2587.0,
@@ -1805,7 +2027,13 @@
     "kg": 0.29,
     "tons": 3244,
     "lo": 1550,
-    "hi": 6792
+    "hi": 6792,
+    "industry": {
+     "kg": 0.35,
+     "tons": 3875,
+     "lo": 2041,
+     "hi": 7357
+    }
    },
    "distance_km": 12524,
    "avg_supplier_distance_km": 7119.0,
@@ -1858,7 +2086,7 @@
    "data_gaps": [
     "تعرفه"
    ],
-   "score": 39.3,
+   "score": 39.4,
    "rank": 51,
    "rank_lo": 41,
    "rank_hi": 80
@@ -1917,7 +2145,13 @@
     "kg": 0.51,
     "tons": 67536,
     "lo": 32261,
-    "hi": 141380
+    "hi": 141380,
+    "industry": {
+     "kg": 0.67,
+     "tons": 88115,
+     "lo": 46411,
+     "hi": 167294
+    }
    },
    "distance_km": 12767,
    "avg_supplier_distance_km": 2024.0,
@@ -1993,7 +2227,13 @@
     "kg": 0.28,
     "tons": 9925,
     "lo": 4741,
-    "hi": 20776
+    "hi": 20776,
+    "industry": {
+     "kg": 0.29,
+     "tons": 10182,
+     "lo": 5363,
+     "hi": 19332
+    }
    },
    "distance_km": 5755,
    "avg_supplier_distance_km": 9680.0,
@@ -2030,7 +2270,13 @@
     "kg": 0.28,
     "tons": 9014,
     "lo": 4306,
-    "hi": 18869
+    "hi": 18869,
+    "industry": {
+     "kg": 0.31,
+     "tons": 9997,
+     "lo": 5265,
+     "hi": 18979
+    }
    },
    "distance_km": 6120,
    "avg_supplier_distance_km": 8458.0,
@@ -2067,7 +2313,13 @@
     "kg": 0.2,
     "tons": 4286,
     "lo": 2047,
-    "hi": 8972
+    "hi": 8972,
+    "industry": {
+     "kg": 0.2,
+     "tons": 4321,
+     "lo": 2276,
+     "hi": 8203
+    }
    },
    "distance_km": 5496,
    "avg_supplier_distance_km": 7917.0,
@@ -2104,7 +2356,13 @@
     "kg": 0.39,
     "tons": 2717,
     "lo": 1298,
-    "hi": 5689
+    "hi": 5689,
+    "industry": {
+     "kg": 0.51,
+     "tons": 3548,
+     "lo": 1869,
+     "hi": 6737
+    }
    },
    "distance_km": 12833,
    "avg_supplier_distance_km": 10897.0,
@@ -2215,7 +2473,13 @@
     "kg": 0.42,
     "tons": 994,
     "lo": 475,
-    "hi": 2082
+    "hi": 2082,
+    "industry": {
+     "kg": 0.38,
+     "tons": 885,
+     "lo": 466,
+     "hi": 1681
+    }
    },
    "distance_km": 1886,
    "avg_supplier_distance_km": 1615.0,
@@ -2454,7 +2718,13 @@
     "kg": 0.36,
     "tons": 2275,
     "lo": 1087,
-    "hi": 4763
+    "hi": 4763,
+    "industry": {
+     "kg": 0.4,
+     "tons": 2524,
+     "lo": 1329,
+     "hi": 4792
+    }
    },
    "distance_km": 12762,
    "avg_supplier_distance_km": 10717.0,
@@ -2593,7 +2863,13 @@
     "kg": 0.14,
     "tons": 5145,
     "lo": 2458,
-    "hi": 10770
+    "hi": 10770,
+    "industry": {
+     "kg": 0.13,
+     "tons": 4591,
+     "lo": 2418,
+     "hi": 8716
+    }
    },
    "distance_km": 6412,
    "avg_supplier_distance_km": 7173.0,
@@ -2696,7 +2972,13 @@
     "kg": 0.23,
     "tons": 3412,
     "lo": 1630,
-    "hi": 7144
+    "hi": 7144,
+    "industry": {
+     "kg": 0.26,
+     "tons": 3945,
+     "lo": 2078,
+     "hi": 7490
+    }
    },
    "distance_km": 6786,
    "avg_supplier_distance_km": 7529.0,
@@ -2801,7 +3083,13 @@
     "kg": 0.26,
     "tons": 3119,
     "lo": 1490,
-    "hi": 6528
+    "hi": 6528,
+    "industry": {
+     "kg": 0.35,
+     "tons": 4207,
+     "lo": 2216,
+     "hi": 7987
+    }
    },
    "distance_km": 11207,
    "avg_supplier_distance_km": 9729.0,
@@ -2838,7 +3126,13 @@
     "kg": 0.21,
     "tons": 3183,
     "lo": 1520,
-    "hi": 6662
+    "hi": 6662,
+    "industry": {
+     "kg": 0.23,
+     "tons": 3400,
+     "lo": 1791,
+     "hi": 6455
+    }
    },
    "distance_km": 5440,
    "avg_supplier_distance_km": 8708.0,
@@ -2979,7 +3273,13 @@
     "kg": 0.34,
     "tons": 4293,
     "lo": 2051,
-    "hi": 8988
+    "hi": 8988,
+    "industry": {
+     "kg": 0.36,
+     "tons": 4552,
+     "lo": 2398,
+     "hi": 8643
+    }
    },
    "distance_km": 13109,
    "avg_supplier_distance_km": 9614.0,
@@ -3118,7 +3418,13 @@
     "kg": 0.44,
     "tons": 4815,
     "lo": 2300,
-    "hi": 10080
+    "hi": 10080,
+    "industry": {
+     "kg": 0.46,
+     "tons": 5041,
+     "lo": 2655,
+     "hi": 9571
+    }
    },
    "distance_km": 11490,
    "avg_supplier_distance_km": 7043.0,
@@ -3225,7 +3531,13 @@
     "kg": 0.18,
     "tons": 3703,
     "lo": 1769,
-    "hi": 7752
+    "hi": 7752,
+    "industry": {
+     "kg": 0.16,
+     "tons": 3443,
+     "lo": 1813,
+     "hi": 6537
+    }
    },
    "distance_km": 3969,
    "avg_supplier_distance_km": 4871.0,
@@ -3266,7 +3578,13 @@
     "kg": 0.41,
     "tons": 29346,
     "lo": 14018,
-    "hi": 61433
+    "hi": 61433,
+    "industry": {
+     "kg": 0.58,
+     "tons": 41337,
+     "lo": 21773,
+     "hi": 78482
+    }
    },
    "distance_km": 4655,
    "avg_supplier_distance_km": 3931.0,
@@ -3303,7 +3621,13 @@
     "kg": 0.16,
     "tons": 18060,
     "lo": 8627,
-    "hi": 37806
+    "hi": 37806,
+    "industry": {
+     "kg": 0.16,
+     "tons": 17505,
+     "lo": 9220,
+     "hi": 33235
+    }
    },
    "distance_km": 5209,
    "avg_supplier_distance_km": 9434.0,
@@ -3408,7 +3732,13 @@
     "kg": 0.18,
     "tons": 4450,
     "lo": 2126,
-    "hi": 9315
+    "hi": 9315,
+    "industry": {
+     "kg": 0.16,
+     "tons": 3946,
+     "lo": 2079,
+     "hi": 7493
+    }
    },
    "distance_km": 5475,
    "avg_supplier_distance_km": 5075.0,
@@ -3445,7 +3775,13 @@
     "kg": 0.28,
     "tons": 1962,
     "lo": 937,
-    "hi": 4108
+    "hi": 4108,
+    "industry": {
+     "kg": 0.31,
+     "tons": 2194,
+     "lo": 1156,
+     "hi": 4165
+    }
    },
    "distance_km": 12714,
    "avg_supplier_distance_km": 13048.0,
@@ -3618,7 +3954,13 @@
     "kg": 0.16,
     "tons": 4397,
     "lo": 2100,
-    "hi": 9204
+    "hi": 9204,
+    "industry": {
+     "kg": 0.14,
+     "tons": 4005,
+     "lo": 2109,
+     "hi": 7604
+    }
    },
    "distance_km": 5069,
    "avg_supplier_distance_km": 3619.0,
@@ -3655,7 +3997,13 @@
     "kg": 0.19,
     "tons": 4733,
     "lo": 2261,
-    "hi": 9907
+    "hi": 9907,
+    "industry": {
+     "kg": 0.17,
+     "tons": 4374,
+     "lo": 2304,
+     "hi": 8304
+    }
    },
    "distance_km": 5977,
    "avg_supplier_distance_km": 1893.0,

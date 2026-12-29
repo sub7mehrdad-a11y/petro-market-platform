@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:23:21+00:00",
+  "generated_at": "2026-12-29T08:52:43+00:00",
   "candidates": [
     {
       "country": "مصر",
@@ -19,7 +19,13 @@
         "kg": 0.28,
         "tons": 32771,
         "lo": 15655,
-        "hi": 68604
+        "hi": 68604,
+        "industry": {
+          "kg": 0.33,
+          "tons": 38738,
+          "lo": 20404,
+          "hi": 73548
+        }
       },
       "distance_km": 1626,
       "avg_supplier_distance_km": 2643.0,
@@ -56,7 +62,13 @@
         "kg": 0.59,
         "tons": 3261,
         "lo": 1558,
-        "hi": 6826
+        "hi": 6826,
+        "industry": {
+          "kg": 0.56,
+          "tons": 3096,
+          "lo": 1630,
+          "hi": 5877
+        }
       },
       "distance_km": 460,
       "avg_supplier_distance_km": 3996.0,
@@ -93,7 +105,13 @@
         "kg": 0.38,
         "tons": 24451,
         "lo": 11680,
-        "hi": 51186
+        "hi": 51186,
+        "industry": {
+          "kg": 0.41,
+          "tons": 26529,
+          "lo": 13973,
+          "hi": 50367
+        }
       },
       "distance_km": 6547,
       "avg_supplier_distance_km": 7667.0,
@@ -130,7 +148,13 @@
         "kg": 0.4,
         "tons": 4058,
         "lo": 1938,
-        "hi": 8495
+        "hi": 8495,
+        "industry": {
+          "kg": 0.33,
+          "tons": 3342,
+          "lo": 1760,
+          "hi": 6345
+        }
       },
       "distance_km": 234,
       "avg_supplier_distance_km": 1386.0,
@@ -167,7 +191,13 @@
         "kg": 0.26,
         "tons": 45335,
         "lo": 21656,
-        "hi": 94905
+        "hi": 94905,
+        "industry": {
+          "kg": 0.36,
+          "tons": 63778,
+          "lo": 33592,
+          "hi": 121088
+        }
       },
       "distance_km": 3137,
       "avg_supplier_distance_km": 2849.0,
@@ -204,7 +234,13 @@
         "kg": 0.36,
         "tons": 14030,
         "lo": 6702,
-        "hi": 29371
+        "hi": 29371,
+        "industry": {
+          "kg": 0.33,
+          "tons": 12868,
+          "lo": 6778,
+          "hi": 24431
+        }
       },
       "distance_km": 1968,
       "avg_supplier_distance_km": 1943.0,
@@ -241,7 +277,13 @@
         "kg": 0.31,
         "tons": 36569,
         "lo": 17469,
-        "hi": 76553
+        "hi": 76553,
+        "industry": {
+          "kg": 0.38,
+          "tons": 43941,
+          "lo": 23144,
+          "hi": 83426
+        }
       },
       "distance_km": 6374,
       "avg_supplier_distance_km": 5574.0,
@@ -278,7 +320,13 @@
         "kg": 0.34,
         "tons": 96813,
         "lo": 46247,
-        "hi": 202668
+        "hi": 202668,
+        "industry": {
+          "kg": 0.44,
+          "tons": 126264,
+          "lo": 66504,
+          "hi": 239722
+        }
       },
       "distance_km": 6579,
       "avg_supplier_distance_km": 5125.0,
@@ -315,7 +363,13 @@
         "kg": 0.5,
         "tons": 17994,
         "lo": 8596,
-        "hi": 37668
+        "hi": 37668,
+        "industry": {
+          "kg": 0.68,
+          "tons": 24429,
+          "lo": 12867,
+          "hi": 46381
+        }
       },
       "distance_km": 5513,
       "avg_supplier_distance_km": 5092.0,
@@ -352,7 +406,13 @@
         "kg": 0.33,
         "tons": 1032,
         "lo": 493,
-        "hi": 2161
+        "hi": 2161,
+        "industry": {
+          "kg": 0.34,
+          "tons": 1047,
+          "lo": 552,
+          "hi": 1989
+        }
       },
       "distance_km": 6764,
       "avg_supplier_distance_km": 8115.0,
@@ -389,7 +449,13 @@
         "kg": 0.33,
         "tons": 12605,
         "lo": 6021,
-        "hi": 26388
+        "hi": 26388,
+        "industry": {
+          "kg": 0.39,
+          "tons": 14899,
+          "lo": 7848,
+          "hi": 28288
+        }
       },
       "distance_km": 4949,
       "avg_supplier_distance_km": 3938.0,
@@ -426,7 +492,13 @@
         "kg": 0.34,
         "tons": 34443,
         "lo": 16453,
-        "hi": 72103
+        "hi": 72103,
+        "industry": {
+          "kg": 0.49,
+          "tons": 49559,
+          "lo": 26103,
+          "hi": 94093
+        }
       },
       "distance_km": 4634,
       "avg_supplier_distance_km": 2612.0,
@@ -463,7 +535,13 @@
         "kg": 0.19,
         "tons": 45079,
         "lo": 21534,
-        "hi": 94369
+        "hi": 94369,
+        "industry": {
+          "kg": 0.18,
+          "tons": 43506,
+          "lo": 22915,
+          "hi": 82600
+        }
       },
       "distance_km": 4838,
       "avg_supplier_distance_km": 10856.0,
@@ -532,7 +610,13 @@
         "kg": 0.36,
         "tons": 17292,
         "lo": 8260,
-        "hi": 36198
+        "hi": 36198,
+        "industry": {
+          "kg": 0.35,
+          "tons": 16761,
+          "lo": 8828,
+          "hi": 31822
+        }
       },
       "distance_km": 4000,
       "avg_supplier_distance_km": 4075.0,

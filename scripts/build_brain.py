@@ -688,14 +688,22 @@ def gdp_section(radar):
         f"خطای میانه با کنارگذاشتن خود کشور {e['model_median_pct']}٪ (حدس ساده‌ی میانه: {e['baseline_median_pct']}٪)؛ {e['within_2x']} از {e['n']} کشور در محدوده‌ی نصف تا دو برابر."
     )
     L.append("- کاربرد: فقط حدس اولیه برای کشوری که گزارش ندارد؛ همیشه با بازه و عنوان «برآورد» گفته شود. رقم گزارش کشور بر آن مقدم است. برای کشورهای صنعتی پردرآمد (به‌جز خلیج فارس) و چین معتبر نیست و برآوردی داده نمی‌شود.")
+    ind = gdp_model.get("industry")
+    if ind:
+        ie = ind["error"]
+        L.append(
+            f"- برآورد دوم: مصرف سرانه = {math.exp(ind['a']):.5f} × (ارزش افزوده‌ی صنعت ساخت سرانه، دلار)^{ind['b']:.2f}؛ خطای میانه {ie['model_median_pct']}٪ روی {ie['n']} کشور "
+            f"(برآورد GDP روی همان کشورها: {ie['gdp_same_countries_pct']}٪). در آزمون جهانی بهتر از GDP نبود؛ پس کنار آن بیاید نه به‌جای آن. نزدیکی یا دوری دو برآورد نشانه‌ی درستی یا نادرستی نیست."
+        )
     off = sorted((p for p in gdp_model["points"] if not 0.4 < p["loo_kg"] / p["kg"] < 2.5), key=lambda p: p["country"])
     if off:
         L.append("- استثناهای شناخته‌شده: " + "، ".join(f"{p['country']} (گزارش {p['kg']:.2f}، مدل {p['loo_kg']:.2f} کیلوگرم)" for p in off))
     for r in radar:
         v = gdp_model["estimates"].get(r["country"])
         if v:
+            sec = f"؛ برآورد دوم از صنعت ساخت {fmt(v['industry']['tons'])} تن" if v.get("industry") else ""
             over = "؛ واردات از سقف برآورد بیشتر است: مصرف صنعتی خاص یا صادرات مجدد را بررسی کن" if (r["import_tons"] or 0) > v["hi"] else ""
-            L.append(f"  - {r['country']}: مصرف برآوردی {fmt(v['tons'])} تن (بازه‌ی ۸۰٪: {fmt(v['lo'])} تا {fmt(v['hi'])})؛ واردات ثبت‌شده {fmt(r['import_tons'])} تن{over}")
+            L.append(f"  - {r['country']}: مصرف برآوردی {fmt(v['tons'])} تن (بازه‌ی ۸۰٪: {fmt(v['lo'])} تا {fmt(v['hi'])}){sec}؛ واردات ثبت‌شده {fmt(r['import_tons'])} تن{over}")
     return L
 
 

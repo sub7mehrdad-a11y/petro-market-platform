@@ -6,6 +6,9 @@
 - کشورهای IndexBox (غرب، چین) عمداً کنار گذاشته شده‌اند: مصرف صنعتی/FGD دارند و خطای میانه را از ۲۶٪ به ۵۴٪ می‌برند.
 - خطا با کنارگذاشتن خود کشور (leave-one-out) سنجیده می‌شود؛ بازه‌ی ۸۰٪ از همان خطا می‌آید.
 
+برآورد دوم (industry): همان مدل با «ارزش افزوده‌ی صنعت ساخت سرانه» (بانک جهانی) به‌جای GDP. فقط کنار برآورد اصلی می‌آید و جایش را نمی‌گیرد:
+روی کشورهای خودمان خطای کمتری دارد، ولی روی واردات سرانه‌ی ۱۱۳ کشور بهتر نبود. اختلاف دو برآورد هم نشانه‌ی خطا نیست (همبستگی ≈ ۰)، پس هشدار نمی‌سازد.
+
 همین محاسبه در web/lib/brain2/domain/baking-soda/consumptionModel.js هست (test-brain-alerts.mjs برابری را می‌سنجد).
 """
 
@@ -39,11 +42,12 @@ def imports_tons(prof):
     return None
 
 
-def points(profiles, population, indexbox):
+def points(profiles, population, indexbox, key="gdp_per_capita_usd"):
+    """نقطه‌های برازش؛ gdp = مقدار شاخص key (برای برآورد دوم: صنعت ساخت سرانه)."""
     out = []
     for c, prof in profiles.items():
         p = population.get(c) or {}
-        pop, gdp = _num(p.get("population")), _num(p.get("gdp_per_capita_usd"))
+        pop, gdp = _num(p.get("population")), _num(p.get(key))
         if not pop or not gdp:
             continue
         gdp = math.floor(gdp + 0.5)
@@ -75,8 +79,23 @@ def _median(v):
 
 
 def build(profiles, population, indexbox, stamp=None):
-    """خروجی JSON مدل، یا None اگر نقطه‌ی کافی نباشد."""
-    pts = points(profiles, population, indexbox)
+    """خروجی JSON مدل، یا None اگر نقطه‌ی کافی نباشد. برآورد دوم زیر industry و estimates[کشور].industry."""
+    out = _build(profiles, population, indexbox, "gdp_per_capita_usd")
+    if not out:
+        return None
+    ind = _build(profiles, population, indexbox, "manufacturing_per_capita_usd")
+    if ind:
+        for c, e in ind.pop("estimates").items():
+            if c in out["estimates"]:
+                out["estimates"][c]["industry"] = e
+        # خطای برآورد اصلی روی همان کشورها، تا مقایسه‌ی دو خطا منصفانه باشد
+        same = {p["country"] for p in ind["points"]}
+        ind["error"]["gdp_same_countries_pct"] = round(100 * _median([abs(p["loo_kg"] / p["kg"] - 1) for p in out["points"] if p["country"] in same]))
+    return {"_note": "ساخته‌ی scripts/consumption_model.py؛ دستی ویرایش نشود. برآورد است، نه آمار.", "generated_at": stamp, **out, "industry": ind}
+
+
+def _build(profiles, population, indexbox, key):
+    pts = points(profiles, population, indexbox, key)
     if len(pts) < 8:
         return None
     loo, base = [], []
@@ -90,15 +109,14 @@ def build(profiles, population, indexbox, stamp=None):
     coef = fit(pts)
     est, known = {}, {p["country"] for p in pts}
     for c, p in population.items():
-        pop, gdp = _num(p.get("population")), _num(p.get("gdp_per_capita_usd"))
+        pop, gdp = _num(p.get("population")), _num(p.get(key))
         if not pop or not gdp or c in indexbox or (p.get("income_level") == "High income" and c not in GULF and c not in known):
             continue
         kg = predict(coef, gdp)
         tons = kg * pop / 1000
         est[c] = {"kg": round(kg, 2), "tons": round(tons), "lo": round(tons / f80), "hi": round(tons * f80)}
     return {
-        "_note": "ساخته‌ی scripts/consumption_model.py؛ دستی ویرایش نشود. برآورد است، نه آمار.",
-        "generated_at": stamp, "a": coef[0], "b": coef[1], "sd_log": sd, "factor80": f80,
+        "a": coef[0], "b": coef[1], "sd_log": sd, "factor80": f80,
         "error": {"n": len(pts), "model_median_pct": round(100 * _median([abs(r - 1) for r in loo])), "baseline_median_pct": round(100 * _median([abs(r - 1) for r in base])),
                   "within_2x": sum(1 for r in loo if 0.5 < r < 2)},
         "points": pts, "estimates": est,

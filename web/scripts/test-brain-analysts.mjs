@@ -47,7 +47,7 @@ cl("چین", "trade_map.exports.quantity", 123456, "trade_map_2025", { unit: "To
 cl("چین", "per_capita_kg", 1.1, "trade_map_2025", { unit: "kg", period: "2025" });
 cl("کنیا", "total_import_volume", 777, "profile:کنیا", { unit: "تن", period: "2025" });
 const sig = (text, source, day, extra = {}) => cl("بازار", "signal", text, source, { period: day, qualifiers: { headline: text, i: 0 }, confidence: 0.3, ...extra });
-sig("بانک مرکزی چین برای مهار رشد یوآن اقدام کرد", "news:r", "2026-11-08");
+sig("بانک مرکزی چین برای مهار رشد یوآن اقدام کرد", "news:r", "2026-11-08", { confidence: 0.4 }); // کمی بالاتر از ۸۰ خبر انبوه پایین، تا ترتیب الفبایی نتیجه را عوض نکند
 sig("افت قیمت کربنات سدیم در بازار چین به زیر ۱۰۰۰ یوان", "news:s", "2026-11-07", { confidence: 0.6 });
 sig("افت قیمت کربنات سدیم در بازار چین به زیر ۱۰۰۰ یوان (قدیمی)", "news:s", "2026-06-01", { confidence: 0.6, qualifiers: { headline: "old", i: 1 } });
 sig("مسابقات فوتبال لیگ برتر برگزار شد", "news:r", "2026-11-08", { qualifiers: { headline: "x", i: 2 } });   // نامرتبط
