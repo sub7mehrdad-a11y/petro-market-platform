@@ -37,7 +37,7 @@ export default function MarketAnalysisCard({ data }) {
         </p>
       )}
       <dl>
-        <Row label="واردات سالانه‌ی کشور (تحلیل جامع)">{data.total_imports_t != null ? `${fa(data.total_imports_t)} تن` : null}</Row>
+        <Row label={`واردات سالانه‌ی کشور (${data.imports_period || "تحلیل جامع"})`}>{data.total_imports_t != null ? `${fa(data.total_imports_t)} تن` : null}</Row>
         <Row label="جریان فعلی ایران (گمرک، سالانه‌شده)">{data.iran_flow_t != null ? `${fa(data.iran_flow_t)} تن` : null}</Row>
         <Row label="پتانسیل واردات از ایران">{data.iran_potential_t != null ? `${fa(data.iran_potential_t)} تن` : null}</Row>
         <Row label="ضریب دسترسی مسیر">{acc ? `${nf.format(acc.factor)} — ${ACCESS_FA[acc.class] || acc.class}${acc.inferred ? " (برآورد از نوع مسیر)" : ""}` : null}</Row>

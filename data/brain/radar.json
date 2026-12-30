@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-29T08:52:43+00:00",
+  "generated_at": "2026-12-30T08:29:39+00:00",
   "candidates": [
     {
       "country": "مصر",
       "name_en": "Egypt",
       "iso2": "eg",
       "components": {
-        "size": 0.899,
+        "size": 0.901,
         "proximity": 0.674,
         "tariff": 0.642,
         "growth": 0.2,
@@ -16,15 +16,15 @@
       "import_tons": 39042.0,
       "export_tons": 3957.0,
       "est_consumption": {
-        "kg": 0.28,
-        "tons": 32771,
-        "lo": 15655,
-        "hi": 68604,
+        "kg": 0.29,
+        "tons": 33791,
+        "lo": 15922,
+        "hi": 71714,
         "industry": {
-          "kg": 0.33,
-          "tons": 38738,
-          "lo": 20404,
-          "hi": 73548
+          "kg": 0.34,
+          "tons": 39771,
+          "lo": 20491,
+          "hi": 77190
         }
       },
       "distance_km": 1626,
@@ -49,7 +49,7 @@
       "name_en": "Oman",
       "iso2": "om",
       "components": {
-        "size": 0.415,
+        "size": 0.414,
         "proximity": 0.91,
         "tariff": 0.585,
         "growth": 0.557,
@@ -59,15 +59,15 @@
       "import_tons": 3835.0,
       "export_tons": 32.0,
       "est_consumption": {
-        "kg": 0.59,
-        "tons": 3261,
-        "lo": 1558,
-        "hi": 6826,
+        "kg": 0.58,
+        "tons": 3195,
+        "lo": 1506,
+        "hi": 6781,
         "industry": {
           "kg": 0.56,
-          "tons": 3096,
-          "lo": 1630,
-          "hi": 5877
+          "tons": 3054,
+          "lo": 1574,
+          "hi": 5928
         }
       },
       "distance_km": 460,
@@ -103,14 +103,14 @@
       "export_tons": 3355.0,
       "est_consumption": {
         "kg": 0.38,
-        "tons": 24451,
-        "lo": 11680,
-        "hi": 51186,
+        "tons": 24695,
+        "lo": 11636,
+        "hi": 52409,
         "industry": {
           "kg": 0.41,
-          "tons": 26529,
-          "lo": 13973,
-          "hi": 50367
+          "tons": 26791,
+          "lo": 13803,
+          "hi": 51998
         }
       },
       "distance_km": 6547,
@@ -135,7 +135,7 @@
       "name_en": "Azerbaijan",
       "iso2": "az",
       "components": {
-        "size": 0.436,
+        "size": 0.437,
         "proximity": 0.908,
         "tariff": 0.72,
         "growth": 0.286,
@@ -146,14 +146,14 @@
       "export_tons": null,
       "est_consumption": {
         "kg": 0.4,
-        "tons": 4058,
-        "lo": 1938,
-        "hi": 8495,
+        "tons": 4085,
+        "lo": 1925,
+        "hi": 8670,
         "industry": {
           "kg": 0.33,
-          "tons": 3342,
-          "lo": 1760,
-          "hi": 6345
+          "tons": 3432,
+          "lo": 1768,
+          "hi": 6661
         }
       },
       "distance_km": 234,
@@ -178,7 +178,7 @@
       "name_en": "Bangladesh",
       "iso2": "bd",
       "components": {
-        "size": 0.899,
+        "size": 0.901,
         "proximity": 0.477,
         "tariff": 0.426,
         "growth": 0.314,
@@ -188,15 +188,15 @@
       "import_tons": 33804.0,
       "export_tons": null,
       "est_consumption": {
-        "kg": 0.26,
-        "tons": 45335,
-        "lo": 21656,
-        "hi": 94905,
+        "kg": 0.27,
+        "tons": 46966,
+        "lo": 22130,
+        "hi": 99676,
         "industry": {
-          "kg": 0.36,
-          "tons": 63778,
-          "lo": 33592,
-          "hi": 121088
+          "kg": 0.37,
+          "tons": 64982,
+          "lo": 33480,
+          "hi": 126123
         }
       },
       "distance_km": 3137,
@@ -211,7 +211,7 @@
       "companies_in_bank": 24,
       "reports": 0,
       "data_gaps": [],
-      "score": 61.2,
+      "score": 61.3,
       "rank": 5,
       "rank_lo": 2,
       "rank_hi": 10
@@ -221,7 +221,7 @@
       "name_en": "Ukraine",
       "iso2": "ua",
       "components": {
-        "size": 0.794,
+        "size": 0.795,
         "proximity": 0.584,
         "tariff": 0.588,
         "growth": 0.2,
@@ -232,14 +232,14 @@
       "export_tons": 263.0,
       "est_consumption": {
         "kg": 0.36,
-        "tons": 14030,
-        "lo": 6702,
-        "hi": 29371,
+        "tons": 14216,
+        "lo": 6698,
+        "hi": 30169,
         "industry": {
-          "kg": 0.33,
-          "tons": 12868,
-          "lo": 6778,
-          "hi": 24431
+          "kg": 0.34,
+          "tons": 13202,
+          "lo": 6802,
+          "hi": 25625
         }
       },
       "distance_km": 1968,
@@ -254,7 +254,7 @@
       "companies_in_bank": 22,
       "reports": 0,
       "data_gaps": [],
-      "score": 60.3,
+      "score": 60.4,
       "rank": 6,
       "rank_lo": 4,
       "rank_hi": 11
@@ -264,7 +264,7 @@
       "name_en": "Philippines",
       "iso2": "ph",
       "components": {
-        "size": 0.874,
+        "size": 0.875,
         "proximity": 0.233,
         "tariff": 0.72,
         "growth": 0.286,
@@ -274,15 +274,15 @@
       "import_tons": 31312.0,
       "export_tons": 21.0,
       "est_consumption": {
-        "kg": 0.31,
-        "tons": 36569,
-        "lo": 17469,
-        "hi": 76553,
+        "kg": 0.32,
+        "tons": 37398,
+        "lo": 17622,
+        "hi": 79369,
         "industry": {
           "kg": 0.38,
-          "tons": 43941,
-          "lo": 23144,
-          "hi": 83426
+          "tons": 44653,
+          "lo": 23007,
+          "hi": 86667
         }
       },
       "distance_km": 6374,
@@ -318,14 +318,14 @@
       "export_tons": 25.0,
       "est_consumption": {
         "kg": 0.34,
-        "tons": 96813,
-        "lo": 46247,
-        "hi": 202668,
+        "tons": 98487,
+        "lo": 46406,
+        "hi": 209018,
         "industry": {
           "kg": 0.44,
-          "tons": 126264,
-          "lo": 66504,
-          "hi": 239722
+          "tons": 126807,
+          "lo": 65334,
+          "hi": 246117
         }
       },
       "distance_km": 6579,
@@ -361,14 +361,14 @@
       "export_tons": 2429.0,
       "est_consumption": {
         "kg": 0.5,
-        "tons": 17994,
-        "lo": 8596,
-        "hi": 37668,
+        "tons": 17835,
+        "lo": 8404,
+        "hi": 37851,
         "industry": {
-          "kg": 0.68,
-          "tons": 24429,
-          "lo": 12867,
-          "hi": 46381
+          "kg": 0.66,
+          "tons": 23774,
+          "lo": 12249,
+          "hi": 46143
         }
       },
       "distance_km": 5513,
@@ -393,7 +393,7 @@
       "name_en": "Namibia",
       "iso2": "na",
       "components": {
-        "size": 0.551,
+        "size": 0.552,
         "proximity": 0.273,
         "tariff": 0.72,
         "growth": 1.0,
@@ -403,15 +403,15 @@
       "import_tons": 15904.0,
       "export_tons": null,
       "est_consumption": {
-        "kg": 0.33,
-        "tons": 1032,
-        "lo": 493,
-        "hi": 2161,
+        "kg": 0.34,
+        "tons": 1051,
+        "lo": 495,
+        "hi": 2231,
         "industry": {
-          "kg": 0.34,
-          "tons": 1047,
-          "lo": 552,
-          "hi": 1989
+          "kg": 0.35,
+          "tons": 1073,
+          "lo": 553,
+          "hi": 2082
         }
       },
       "distance_km": 6764,
@@ -436,7 +436,7 @@
       "name_en": "Morocco",
       "iso2": "ma",
       "components": {
-        "size": 0.749,
+        "size": 0.75,
         "proximity": 0.309,
         "tariff": 0.669,
         "growth": 0.2,
@@ -447,14 +447,14 @@
       "export_tons": 45.0,
       "est_consumption": {
         "kg": 0.33,
-        "tons": 12605,
-        "lo": 6021,
-        "hi": 26388,
+        "tons": 12851,
+        "lo": 6055,
+        "hi": 27274,
         "industry": {
           "kg": 0.39,
-          "tons": 14899,
-          "lo": 7848,
-          "hi": 28288
+          "tons": 15108,
+          "lo": 7784,
+          "hi": 29322
         }
       },
       "distance_km": 4949,
@@ -469,7 +469,7 @@
       "companies_in_bank": 6,
       "reports": 0,
       "data_gaps": [],
-      "score": 58.5,
+      "score": 58.6,
       "rank": 11,
       "rank_lo": 6,
       "rank_hi": 14
@@ -479,7 +479,7 @@
       "name_en": "Viet Nam",
       "iso2": "vn",
       "components": {
-        "size": 0.965,
+        "size": 0.966,
         "proximity": 0.294,
         "tariff": 0.582,
         "growth": 0.271,
@@ -490,14 +490,14 @@
       "export_tons": 470.0,
       "est_consumption": {
         "kg": 0.34,
-        "tons": 34443,
-        "lo": 16453,
-        "hi": 72103,
+        "tons": 35038,
+        "lo": 16509,
+        "hi": 74359,
         "industry": {
           "kg": 0.49,
-          "tons": 49559,
-          "lo": 26103,
-          "hi": 94093
+          "tons": 49414,
+          "lo": 25459,
+          "hi": 95906
         }
       },
       "distance_km": 4634,
@@ -512,7 +512,7 @@
       "companies_in_bank": 19,
       "reports": 0,
       "data_gaps": [],
-      "score": 58.4,
+      "score": 58.5,
       "rank": 12,
       "rank_lo": 5,
       "rank_hi": 22
@@ -522,7 +522,7 @@
       "name_en": "Nigeria",
       "iso2": "ng",
       "components": {
-        "size": 0.726,
+        "size": 0.73,
         "proximity": 0.443,
         "tariff": 0.579,
         "growth": 0.414,
@@ -532,15 +532,15 @@
       "import_tons": 10437.0,
       "export_tons": 153.0,
       "est_consumption": {
-        "kg": 0.19,
-        "tons": 45079,
-        "lo": 21534,
-        "hi": 94369,
+        "kg": 0.2,
+        "tons": 47670,
+        "lo": 22462,
+        "hi": 101169,
         "industry": {
-          "kg": 0.18,
-          "tons": 43506,
-          "lo": 22915,
-          "hi": 82600
+          "kg": 0.2,
+          "tons": 46606,
+          "lo": 24013,
+          "hi": 90457
         }
       },
       "distance_km": 4838,
@@ -555,9 +555,9 @@
       "companies_in_bank": 1,
       "reports": 0,
       "data_gaps": [],
-      "score": 56.6,
+      "score": 56.8,
       "rank": 13,
-      "rank_lo": 11,
+      "rank_lo": 10,
       "rank_hi": 17
     },
     {
@@ -607,15 +607,15 @@
       "import_tons": 11749.0,
       "export_tons": 0.0,
       "est_consumption": {
-        "kg": 0.36,
-        "tons": 17292,
-        "lo": 8260,
-        "hi": 36198,
+        "kg": 0.37,
+        "tons": 17505,
+        "lo": 8248,
+        "hi": 37150,
         "industry": {
-          "kg": 0.35,
-          "tons": 16761,
-          "lo": 8828,
-          "hi": 31822
+          "kg": 0.36,
+          "tons": 17111,
+          "lo": 8816,
+          "hi": 33211
         }
       },
       "distance_km": 4000,

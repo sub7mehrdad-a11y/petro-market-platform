@@ -135,8 +135,13 @@ export default async function CountryPage({ params }) {
             unit: "دلار/تن",
           },
           realTrade && {
-            label: "حجم واردات واقعی (۲۰۲۵، نه رقم ناقص ITC)",
+            label: `حجم واردات واقعی (${realTrade.imports_period || "۲۰۲۵، نه رقم ناقص ITC"})`,
             value: realTrade.imports_tons.toLocaleString("fa-IR"),
+            unit: "تن",
+          },
+          realTrade?.imports_estimate && {
+            label: `واردات ${realTrade.imports_estimate.period} (برآورد)`,
+            value: realTrade.imports_estimate.tons.toLocaleString("fa-IR"),
             unit: "تن",
           },
           supplierHhi && {
@@ -359,7 +364,7 @@ export default async function CountryPage({ params }) {
                   // حجم اصلاح‌شده هم‌خونی ندارن.
                   <div className="text-sm">
                     <div className="flex justify-between gap-2 mb-2">
-                      <dt className="text-text-muted">حجم واقعی</dt>
+                      <dt className="text-text-muted">حجم واقعی{realTrade.imports_period ? ` (${realTrade.imports_period})` : ""}</dt>
                       <dd className="font-bold text-text">
                         {realTrade.imports_tons.toLocaleString("fa-IR")} تن
                       </dd>

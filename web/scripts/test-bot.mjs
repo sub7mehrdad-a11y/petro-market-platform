@@ -74,6 +74,9 @@ while (queue.length) {
 }
 assert.ok(seen.size > 25, String(seen.size));
 assert.match((await say(1, "عراق"))[0].text, /واردات سالانه/);
+r = (await say(1, "افغانستان"))[0].text;
+assert.match(r, /۸٬۱۰۵/, "عدد ثبت‌شده با سالش");
+assert.match(r, /برآورد/);
 assert.match((await say(1, "ناکجا"))[0].text, /پیدا نشد/);
 await tap(1, "t:daily");
 assert.ok(S.activeMember(1).daily);

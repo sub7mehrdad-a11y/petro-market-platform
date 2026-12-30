@@ -81,7 +81,8 @@ export function countryView(country) {
   const perCapita = ss.per_capita_kg ?? (consumption && pop?.population ? (consumption * 1000) / pop.population : null);
   const rank = markets().findIndex((m) => m.country === country);
   const stats = [
-    tons != null && { label: "واردات سالانه", value: faNum(tons), unit: "تن" },
+    tons != null && { label: rt.imports_period ? `واردات ${rt.imports_period}` : "واردات سالانه", value: faNum(tons), unit: "تن" },
+    rt.imports_estimate && { label: `واردات ${rt.imports_estimate.period} (برآورد)`, value: faNum(rt.imports_estimate.tons), unit: "تن" },
     consumption != null && { label: "مصرف سالانه", value: faNum(consumption), unit: "تن" },
     perCapita != null && { label: "مصرف سرانه", value: faNum(perCapita * 1000), unit: "گرم" },
     imp?.unit_value_usd != null && { label: "ارزش واحد واردات", value: faNum(imp.unit_value_usd), unit: "دلار/تن" },

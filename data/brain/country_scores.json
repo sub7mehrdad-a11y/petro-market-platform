@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:52:43+00:00",
+  "generated_at": "2026-12-30T08:29:39+00:00",
   "digest_version": "s4-2026-12-25",
   "config": "data/brain/scoring_config.json",
   "weights": {
@@ -202,6 +202,57 @@
       "rank": 3
     },
     {
+      "country": "افغانستان",
+      "score": 62.5,
+      "tier": "A",
+      "components": {
+        "market_size": 0.58,
+        "price_room": 0.4,
+        "competition": 1.0,
+        "proximity": 0.96,
+        "growth": 0.27,
+        "tariff_and_union": 0.42
+      },
+      "notes": {
+        "market_size": "واردات حدود 8,105 تن (گزارش اختصاصی)",
+        "price_room": "ارزش واحد واردات 299 دلار/تن (CIF-محور؛ با قیمت فوب مقایسه نمی‌شود)",
+        "competition": "سهم ترکیه+چین+روسیه 0٪، سهم ایران 65٪ (منبع: تفکیک گزارش اختصاصی)",
+        "proximity": "210 کیلومتر از ایران (برآورد هوایی تا نزدیک‌ترین مرز/بندر ایران)",
+        "growth": "رشد ۵‌ساله‌ی حجم واردات +9٪",
+        "tariff_and_union": "تعرفه نامشخص"
+      },
+      "strengths": [
+        "رقابت کم",
+        "نزدیک به ایران"
+      ],
+      "weaknesses": [
+        "رشد کند",
+        "ارزش واحد واردات پایین"
+      ],
+      "flags": [
+        "distance_estimated"
+      ],
+      "data_gaps": [],
+      "raw": {
+        "import_tons": 8105,
+        "distance_km": 210,
+        "unit_value_usd": 299.0
+      },
+      "pool": {
+        "companies": 1,
+        "with_email": 1,
+        "grades": [
+          [
+            "خوراکی",
+            1
+          ]
+        ],
+        "sent": 0
+      },
+      "pool_depth": 0.0,
+      "rank": 4
+    },
+    {
       "country": "عربستان سعودی",
       "score": 60.4,
       "tier": "B",
@@ -261,57 +312,6 @@
         "sent": 0
       },
       "pool_depth": 0.5,
-      "rank": 4
-    },
-    {
-      "country": "افغانستان",
-      "score": 60.2,
-      "tier": "B",
-      "components": {
-        "market_size": 0.51,
-        "price_room": 0.4,
-        "competition": 1.0,
-        "proximity": 0.96,
-        "growth": 0.27,
-        "tariff_and_union": 0.42
-      },
-      "notes": {
-        "market_size": "واردات حدود 5,689 تن (گزارش اختصاصی)",
-        "price_room": "ارزش واحد واردات 299 دلار/تن (CIF-محور؛ با قیمت فوب مقایسه نمی‌شود)",
-        "competition": "سهم ترکیه+چین+روسیه 0٪، سهم ایران 65٪ (منبع: تفکیک گزارش اختصاصی)",
-        "proximity": "210 کیلومتر از ایران (برآورد هوایی تا نزدیک‌ترین مرز/بندر ایران)",
-        "growth": "رشد ۵‌ساله‌ی حجم واردات +9٪",
-        "tariff_and_union": "تعرفه نامشخص"
-      },
-      "strengths": [
-        "رقابت کم",
-        "نزدیک به ایران"
-      ],
-      "weaknesses": [
-        "رشد کند",
-        "ارزش واحد واردات پایین"
-      ],
-      "flags": [
-        "distance_estimated"
-      ],
-      "data_gaps": [],
-      "raw": {
-        "import_tons": 5689,
-        "distance_km": 210,
-        "unit_value_usd": 299.0
-      },
-      "pool": {
-        "companies": 1,
-        "with_email": 1,
-        "grades": [
-          [
-            "خوراکی",
-            1
-          ]
-        ],
-        "sent": 0
-      },
-      "pool_depth": 0.0,
       "rank": 5
     },
     {
