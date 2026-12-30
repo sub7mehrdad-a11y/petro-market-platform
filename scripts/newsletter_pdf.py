@@ -85,7 +85,8 @@ def price_table(rows):
         p = r["pct_change"]
         change = "—" if p is None else "بدون تغییر" if p == 0 else f"{num(abs(p), 1)}٪ {'افزایش' if p > 0 else 'کاهش'}"
         c = [r["source_name"] or "", change, num(r["value"]), r["price_type_fa"], COUNTRY.get(r["country"], r["country"])]
-        cells.append([para(x, style(8.5, INK, i in (2, 4), TA_CENTER), widths[i] - 8) for i, x in enumerate(c)])
+        tone = HexColor("#176C4C" if p > 0 else "#A52E4A") if p else INK  # افزایش سبز، کاهش قرمز (مثل سایت و مینی‌اپ)
+        cells.append([para(x, style(8.5, tone if i == 1 else INK, i in (1, 2, 4), TA_CENTER), widths[i] - 8) for i, x in enumerate(c)])
     t = Table(cells, colWidths=widths, repeatRows=1)
     t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), NAVY), ("ROWBACKGROUNDS", (0, 1), (-1, -1), [white, SOFT]), ("LINEBELOW", (0, 1), (-1, -1), 0.4, LINE),
                            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]))
