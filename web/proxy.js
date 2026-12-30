@@ -18,16 +18,17 @@ import { isBrainAdmin } from "@/lib/brain2/access";
 
 // مسیرهایی که بدون لاگین هم باید در دسترس باشن (صفحه‌ی لاگین خودش + API
 // لاگین/خروج) — وگرنه کاربر هیچ‌وقت نمی‌تونه وارد شه.
-const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/auth/logout"];
+// /bot-app و /api/bot-app: مینی‌اپ تلگرام؛ کوکی سایت ندارد و خود API با امضای تلگرام + عضویت ربات سنجیده می‌شود (lib/bot/webapp.js).
+const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/auth/logout", "/bot-app", "/api/bot-app"];
 
 // مسیرهایی که فقط نقش «بازرگانی» بهشون دسترسی داره — نقش «مشاهده‌گر»
 // (مثلاً مدیران) حتی با لاگین معتبر هم از این‌ها رد می‌شه.
 // /private-reports: گزارش‌های محرمانه‌ی آرشیو (اعداد فروش/هزینه) — مثل خود فروش فقط بازرگانی.
-const COMMERCIAL_ONLY_PREFIXES = ["/outreach", "/api/outreach", "/sales", "/api/sales", "/brain", "/api/brain", "/private-reports", "/api/private-reports"];
+const COMMERCIAL_ONLY_PREFIXES = ["/outreach", "/api/outreach", "/sales", "/api/sales", "/brain", "/api/brain", "/private-reports", "/api/private-reports", "/newsletter", "/api/newsletter"];
 
 // بخش‌های «آموزش مغز» (مهارت‌سنجی، یادگیری، پیش‌بینی، بازبینی، حافظه) فقط برای مدیر مغز (BRAIN_ADMINS؛ پیش‌فرض «admin»).
 // همکاران بازرگانی فقط «مغز پلتفرم» (/ask) و «تحلیل فروش» را می‌بینند.
-const BRAIN_ADMIN_PREFIXES = ["/brain", "/api/brain"];
+const BRAIN_ADMIN_PREFIXES = ["/brain", "/api/brain", "/newsletter", "/api/newsletter"];
 
 function isBrainAdminOnly(pathname) {
   return BRAIN_ADMIN_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));

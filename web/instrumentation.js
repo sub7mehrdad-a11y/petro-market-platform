@@ -16,5 +16,7 @@ export async function register() {
     startMemoryAuto();
     const { startScoringAuto } = await import("./lib/brain2/scoringAuto.js");
     startScoringAuto();
+    const { startBot } = await import("./lib/bot/runner.js");
+    startBot();
   }
 }

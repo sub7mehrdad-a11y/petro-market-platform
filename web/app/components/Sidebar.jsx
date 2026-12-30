@@ -57,6 +57,7 @@ function buildNavGroups(showOutreach, role, brainAdmin) {
               ? [
                   { href: "/brain/skill", label: "مهارت‌سنجی", icon: IconSearch },
                   { href: "/brain/learning", label: "یادگیری مغز (مدیر)", icon: IconSearch },
+                  { href: "/newsletter", label: "ربات و خبرنامه", icon: IconMail },
                 ]
               : []),
             ...(showOutreach ? [{ href: "/outreach", label: "ایمیل معرفی", icon: IconMail }] : []),
@@ -178,7 +179,7 @@ export default function AppShell({ children, footer }) {
   }, []);
 
   useEffect(() => {
-    if (pathname === "/login") return;
+    if (pathname === "/login" || pathname === "/bot-app") return;
     fetch("/api/auth/me")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => setSession(data))
@@ -229,7 +230,7 @@ export default function AppShell({ children, footer }) {
   }
 
   // صفحه‌ی ورود باید تنها و بدون ناوبری باشد (لینک بخش‌ها را قبل از احراز نشان نمی‌دهیم).
-  if (pathname === "/login") return <>{children}</>;
+  if (pathname === "/login" || pathname === "/bot-app") return <>{children}</>;
 
   const groups = buildNavGroups(session?.outreachEnabled === true, session?.role, session?.brainAdmin === true);
   const sidebarInner = (isCollapsed, onNavigate) => (
