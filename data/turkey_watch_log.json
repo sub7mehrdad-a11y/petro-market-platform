@@ -4680,5 +4680,49 @@
         "url": "https://www.dailysabah.com/business"
       }
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "generated_at": "2027-01-01T13:55:18.479735+00:00",
+    "headline_fa": "عدم تغییر در وضعیت رقبای ترک و تاکید بر توسعه دالان تجاری عراق",
+    "company_updates": [],
+    "logistics_updates": [
+      {
+        "headline": "برنامه‌ریزی ترکیه برای ارتقای نقش خود در تجارت جهانی از طریق دالان عراق",
+        "summary": "بر اساس عناوین خبری بخش اقتصاد ترکیه، این کشور در صدد است تا با توسعه و بهره‌گیری از دالان تجاری عراق، سهم و نقش خود را در مبادلات تجاری منطقه افزایش دهد.",
+        "source_url": "https://www.hurriyetdailynews.com/index/economy"
+      }
+    ],
+    "market_note": "در اطلاعات و متن‌های بررسی‌شده‌ی امروز، هیچ خبر یا اطلاعیه‌ی جدیدی درباره تغییر ظرفیت تولید، قیمت‌گذاری یا گزارش‌های مالی شرکت‌های رقیب (اتی‌سودا و کازان‌سودا) دیده نمی‌شود. با این حال، اشاره به برنامه‌ی ترکیه برای توسعه «دالان تجاری با عراق» از جنبه لجستیکی اهمیت دارد. با توجه به سهم بالای ۹۰ درصدی ترکیه از بازار جوش شیرین عراق و مزیت هزینه‌ی تولید پایین آن‌ها (استخراج طبیعی ترونا)، هرگونه بهبود در زیرساخت‌های حمل‌ونقل زمینی ترکیه به سمت عراق می‌تواند فشار رقابتی بر صادرات ما (با قیمت پایه صادراتی ۲۵۰ دلار بر تن) را افزایش دهد. بنابراین در غیاب اخبار جدید قیمتی، رصد دقیق تحولات مسیرهای ترانزیتی ترکیه-عراق توصیه می‌شود.",
+    "sources": [
+      {
+        "name": "WE Soda Media",
+        "url": "https://www.wesoda.com/media/"
+      },
+      {
+        "name": "WE Soda Investors",
+        "url": "https://www.wesoda.com/investors/"
+      },
+      {
+        "name": "Eti Soda Homepage",
+        "url": "https://www.etisoda.com/"
+      },
+      {
+        "name": "Kazan Soda Homepage",
+        "url": "https://www.kazansoda.com/"
+      },
+      {
+        "name": "UTIKAD",
+        "url": "https://www.utikad.org.tr/en"
+      },
+      {
+        "name": "Hürriyet Daily News Economy",
+        "url": "https://www.hurriyetdailynews.com/index/economy"
+      },
+      {
+        "name": "Daily Sabah Business",
+        "url": "https://www.dailysabah.com/business"
+      }
+    ]
   }
 ]

@@ -3,40 +3,40 @@
     "ok": true,
     "exit_code": 0,
     "timed_out": false,
-    "started_at": "2026-12-31T13:20:26.932423+00:00",
-    "finished_at": "2026-12-31T13:22:34.320403+00:00",
-    "output_tail": "[OK] fetched https://www.echemi.com/productsInformation/pd20150901033-sodium-bicarbonate.html (552 chars)\n[OK] fetched https://www.chemanalyst.com/Pricing-data/sodium-bicarbonate-1186 (6000 chars)\n[OK] fetched https://www.procurementresource.com/resource-center/sodium-bicarbonate-price-trends (6000 chars)\n[OK] fetched https://tradingeconomics.com/commodity/soda-ash (6000 chars)\n[OK] fetched https://www.chemanalyst.com/Pricing-data/soda-ash-76 (6000 chars)\n[OK] fetched https://www.procurementresource.com/resource-center/soda-ash-price-trends (6000 chars)\n[OK] fetched https://flagma.ru/ (137 chars)\n[OK] fetched https://www.soda.ru/ru/ (1579 chars)\n[MODEL] gemini-3.6-flash در 122 ثانیه پاسخ داد.\n[DEDUP] ('sodium bicarbonate', 'Germany', 'CIF'): 2 رکورد هم‌پوشان → نگه‌داشتن Procurement Resource (November 2026)\n[INFO] 1 رکورد هم‌پوشان در همین اجرا حذف شد.\n[OK] 16/20 رکورد با عدد واقعی ثبت شد.\n"
+    "started_at": "2027-01-01T13:51:06.169793+00:00",
+    "finished_at": "2027-01-01T13:52:09.154641+00:00",
+    "output_tail": "[OK] fetched https://www.echemi.com/productsInformation/pd20150901033-sodium-bicarbonate.html (552 chars)\n[OK] fetched https://www.chemanalyst.com/Pricing-data/sodium-bicarbonate-1186 (6000 chars)\n[OK] fetched https://www.procurementresource.com/resource-center/sodium-bicarbonate-price-trends (6000 chars)\n[OK] fetched https://tradingeconomics.com/commodity/soda-ash (6000 chars)\n[OK] fetched https://www.chemanalyst.com/Pricing-data/soda-ash-76 (6000 chars)\n[OK] fetched https://www.procurementresource.com/resource-center/soda-ash-price-trends (6000 chars)\n[OK] fetched https://flagma.ru/ (137 chars)\n[OK] fetched https://www.soda.ru/ru/ (1579 chars)\n[MODEL] gemini-3.6-flash در 59 ثانیه پاسخ داد.\n[OK] 5/9 رکورد با عدد واقعی ثبت شد.\n"
   },
   "news": {
     "ok": true,
     "exit_code": 0,
     "timed_out": false,
-    "started_at": "2026-12-31T13:22:34.363813+00:00",
-    "finished_at": "2026-12-31T13:23:58.361204+00:00",
-    "output_tail": "[OK] fetched https://www.dailysabah.com/business (7354 chars)\n[OK] fetched https://tradingeconomics.com/commodity/soda-ash (6714 chars)\n[OK] fetched https://chemxplore.com/countries/turkey (6414 chars)\n[OK] fetched https://www.chemeurope.com/en/news/ (12000 chars)\n[OK] fetched https://oilprice.com/Latest-Energy-News/World-News/ (12000 chars)\n[OK] fetched https://www.freightos.com/freightos-baltic-index/ (12000 chars)\n[OK] fetched https://www.drewry.co.uk/world-container-index (12000 chars)\n[OK] fetched https://tradingeconomics.com/commodity/baltic (10766 chars)\n[OK] fetched https://rupec.ru/ (3685 chars)\n[OK] fetched https://rccnews.ru/ (3984 chars)\n[OK] fetched https://www.soda.ru/ru/ (1579 chars)\n[OK] fetched https://www.rzd-partner.ru/ (8827 chars)\n[OK] fetched https://trans.ru/ (3231 chars)\n[OK] fetched https://flagma.ru/ (137 chars)\n[OK] fetched https://www.caixinglobal.com/ (12000 chars)\n[OK] fetched https://www.scmp.com/business (7453 chars)\n[OK] fetched https://www.globaltimes.cn/ (5304 chars)\n[OK] fetched http://www.news.cn/english/ (4120 chars)\n[OK] fetched http://english.customs.gov.cn/newsroom/news (2044 chars)\n[OK] fetched https://economic.mfa.ir/ (11881 chars)\n[OK] RSS Container News: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS The Loadstar: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS Splash247: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS Hellenic Shipping News: 12 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS gCaptain: 12 آیتم خوانده شد، 5 آیتم مرتبط\n[MODEL] gemini-3.6-flash در 48 ثانیه پاسخ داد.\n[INFO] مدل 2 آیتم برگرداند.\n[OK] ثبت شد [ترانزیت، کرایه‌ی حمل و لجستیک]: افزایش ۵ تا ۱۰ درصدی عوارض ترانزیت کانال سوئز از مارس ۲۰۲۷\n[OK] ثبت شد [انرژی، ارز و ژئوپلیتیک]: جهش ۵.۷ درصدی قیمت نفت در پی افزایش تنش‌های آمریکا و ایران\n[OK] مجموعاً 2 خبر تازه‌ی 2026-12-31 ذخیره شد.\n"
+    "started_at": "2027-01-01T13:52:09.200944+00:00",
+    "finished_at": "2027-01-01T13:54:29.435506+00:00",
+    "output_tail": "[OK] fetched https://www.dailysabah.com/business (7285 chars)\n[OK] fetched https://tradingeconomics.com/commodity/soda-ash (6700 chars)\n[OK] fetched https://chemxplore.com/countries/turkey (6414 chars)\n[RETRY] https://www.chemeurope.com/en/news/\n[WARN] failed to fetch https://www.chemeurope.com/en/news/: <urlopen error [Errno 104] Connection reset by peer>\n[OK] fetched https://oilprice.com/Latest-Energy-News/World-News/ (12000 chars)\n[OK] fetched https://www.freightos.com/freightos-baltic-index/ (12000 chars)\n[OK] fetched https://www.drewry.co.uk/world-container-index (12000 chars)\n[OK] fetched https://tradingeconomics.com/commodity/baltic (10755 chars)\n[OK] fetched https://rupec.ru/ (3726 chars)\n[OK] fetched https://rccnews.ru/ (3982 chars)\n[OK] fetched https://www.soda.ru/ru/ (1579 chars)\n[OK] fetched https://www.rzd-partner.ru/ (8162 chars)\n[OK] fetched https://trans.ru/ (3231 chars)\n[OK] fetched https://flagma.ru/ (137 chars)\n[OK] fetched https://www.caixinglobal.com/ (12000 chars)\n[OK] fetched https://www.scmp.com/business (7365 chars)\n[OK] fetched https://www.globaltimes.cn/ (5242 chars)\n[OK] fetched http://www.news.cn/english/ (4084 chars)\n[OK] fetched http://english.customs.gov.cn/newsroom/news (2044 chars)\n[OK] fetched https://economic.mfa.ir/ (11881 chars)\n[OK] RSS Container News: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS The Loadstar: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS Splash247: 10 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS Hellenic Shipping News: 12 آیتم خوانده شد، 5 آیتم مرتبط\n[OK] RSS gCaptain: 12 آیتم خوانده شد، 5 آیتم مرتبط\n[MODEL] gemini-3.6-flash در 110 ثانیه پاسخ داد.\n[INFO] مدل 3 آیتم برگرداند.\n[OK] ثبت شد [صنعت جوش شیرین و رقبا]: تثبیت شاخص مدیران خرید صنعتی چین در ۴۹.۵ واحد و تداوم فشار صادراتی\n[OK] ثبت شد [ترانزیت، کرایه‌ی حمل و لجستیک]: جهش ۷۲.۶ درصدی شاخص فله‌ی خشک بالتیک در پایان سال ۲۰۲۶\n[OK] ثبت شد [انرژی، ارز و ژئوپلیتیک]: هشدار حوثی‌ها به بنادر البحر الاحمر عربستان و انفجار نفتکش‌ها در هرمز\n[OK] مجموعاً 3 خبر تازه‌ی 2027-01-01 ذخیره شد.\n"
   },
   "turkey": {
     "ok": true,
     "exit_code": 0,
     "timed_out": false,
-    "started_at": "2026-12-31T13:23:58.406447+00:00",
-    "finished_at": "2026-12-31T13:24:52.518728+00:00",
-    "output_tail": "--- منابع شرکتی ---\n[OK] fetched https://www.wesoda.com/media/ (2485 chars)\n[OK] fetched https://www.wesoda.com/investors/ (2609 chars)\n[OK] fetched https://www.etisoda.com/ (2036 chars)\n[OK] fetched https://www.kazansoda.com/ (2059 chars)\n--- منابع لجستیک/اقتصاد ---\n[OK] fetched https://www.utikad.org.tr/en (3638 chars)\n[OK] fetched https://www.hurriyetdailynews.com/index/economy (3440 chars)\n[OK] fetched https://www.dailysabah.com/business (5000 chars)\n[MODEL] gemini-3.6-flash در 47 ثانیه پاسخ داد.\n\n[OK] رصد ترکیه 2026-12-31 ذخیره شد — 0 خبر شرکتی، 2 خبر لجستیکی.\n"
+    "started_at": "2027-01-01T13:54:29.486272+00:00",
+    "finished_at": "2027-01-01T13:55:18.694906+00:00",
+    "output_tail": "--- منابع شرکتی ---\n[OK] fetched https://www.wesoda.com/media/ (2485 chars)\n[OK] fetched https://www.wesoda.com/investors/ (2609 chars)\n[OK] fetched https://www.etisoda.com/ (2036 chars)\n[OK] fetched https://www.kazansoda.com/ (2059 chars)\n--- منابع لجستیک/اقتصاد ---\n[OK] fetched https://www.utikad.org.tr/en (3638 chars)\n[OK] fetched https://www.hurriyetdailynews.com/index/economy (3464 chars)\n[OK] fetched https://www.dailysabah.com/business (5000 chars)\n[MODEL] gemini-3.6-flash در 42 ثانیه پاسخ داد.\n\n[OK] رصد ترکیه 2027-01-01 ذخیره شد — 0 خبر شرکتی، 1 خبر لجستیکی.\n"
   },
   "china": {
     "ok": true,
     "exit_code": 0,
     "timed_out": false,
-    "started_at": "2026-12-31T13:24:52.561795+00:00",
-    "finished_at": "2026-12-31T13:26:56.369769+00:00",
-    "output_tail": "--- منابع شرکتی ---\n[OK] fetched https://www.shandong-haihua.net/news.html (5000 chars)\n[OK] fetched http://en.haihua.com.cn/product_1/4.html (5000 chars)\n[OK] fetched http://www.en.chinayuhuagroup.com/ (4895 chars)\n--- منابع لجستیک/اقتصاد صادراتی ---\n[OK] fetched https://www.globaltimes.cn/business/ (5000 chars)\n[OK] fetched https://gcaptain.com/tag/container-freight-rates/ (5000 chars)\n[OK] fetched https://www.container-news.com/ (5000 chars)\n[MODEL] gemini-3.6-flash در 113 ثانیه پاسخ داد.\n\n[OK] رصد چین 2026-12-31 ذخیره شد — 3 خبر شرکتی، 2 خبر لجستیکی.\n"
+    "started_at": "2027-01-01T13:55:18.739562+00:00",
+    "finished_at": "2027-01-01T13:56:17.337363+00:00",
+    "output_tail": "--- منابع شرکتی ---\n[OK] fetched https://www.shandong-haihua.net/news.html (5000 chars)\n[OK] fetched http://en.haihua.com.cn/product_1/4.html (5000 chars)\n[WARN] failed to fetch http://www.en.chinayuhuagroup.com/: HTTP Error 503: Service Unavailable\n--- منابع لجستیک/اقتصاد صادراتی ---\n[OK] fetched https://www.globaltimes.cn/business/ (5000 chars)\n[OK] fetched https://gcaptain.com/tag/container-freight-rates/ (5000 chars)\n[OK] fetched https://www.container-news.com/ (5000 chars)\n[MODEL] gemini-3.6-flash در 49 ثانیه پاسخ داد.\n\n[OK] رصد چین 2027-01-01 ذخیره شد — 1 خبر شرکتی، 1 خبر لجستیکی.\n"
   },
   "transit": {
     "ok": true,
     "exit_code": 0,
     "timed_out": false,
-    "started_at": "2026-12-31T13:26:56.412644+00:00",
-    "finished_at": "2026-12-31T13:27:02.167717+00:00",
-    "output_tail": "[OK] amintara50: 6 پست استخراج شد\n[OK] jadeh_app: 8 پست استخراج شد\n\n[DONE] 14 پست (12 با قیمت صریح) در /home/runner/work/petro-market-platform/petro-market-platform/data/transit_log.json ذخیره شد.\n"
+    "started_at": "2027-01-01T13:56:17.382908+00:00",
+    "finished_at": "2027-01-01T13:56:22.437829+00:00",
+    "output_tail": "[OK] amintara50: 7 پست استخراج شد\n[OK] jadeh_app: 8 پست استخراج شد\n\n[DONE] 15 پست (13 با قیمت صریح) در /home/runner/work/petro-market-platform/petro-market-platform/data/transit_log.json ذخیره شد.\n"
   }
 }
