@@ -15,5 +15,22 @@
       "china_food_grade_domestic_spot_exw": -1,
       "middle_east_turkey_fob_export": -2
     }
+  },
+  {
+    "checked_at": "2027-01-01T05:35:00Z",
+    "source_url": "https://www.intratec.us/solutions/primary-commodity-prices/commodity/sodium-bicarbonate-prices",
+    "reported_month": "May 2026",
+    "prices_usd_per_mt": {
+      "us_fob_export": 826,
+      "europe_germany_fob_export": 475,
+      "china_food_grade_domestic_spot_exw": 182,
+      "middle_east_turkey_fob_export": 312
+    },
+    "mom_change_pct": {
+      "us_fob_export": -5,
+      "europe_germany_fob_export": 4,
+      "china_food_grade_domestic_spot_exw": 0.6,
+      "middle_east_turkey_fob_export": -3
+    }
   }
 ]
